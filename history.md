@@ -16,3 +16,14 @@ All of this happened on 24 December 2026, before the first release.
 - **Is it new?** We found no earlier report of this bug. Read on 24 December 2026: the bug page of the arcade game on tcrf.net (by a person, since it refuses programs; four entries, none about the score), the
   annotated Ms. Pac-Man disassembly in BleuLlama/GameDocs, the disassembly on cubeman.org, Don Hodges' articles (archive copies), an article on debigare.com, the first pages of a thread of 2008 on classicarcadegaming.com,
   and parts of an archived Wikipedia talk page. An article on perfectpacman.com, read later that day, lists unverified claims of 1982 and 1983 far above 3,333,360 and no score error. Not opened: the Fandom wiki. A second search that evening covered YouTube (21 searches), the web (31) and GitHub (9), with the same result. A search that finds nothing does not prove that nobody knows it.
+
+## Dragster
+
+Before this result was published.
+
+- **"Legal" was missing from short versions of the claim.** A false start crosses the line in less than 5.57 s. The statement always excluded it; the
+  wording now says so everywhere, together with "NTSC" and "in the model".
+- **Two gaps in the written rules** that we started from: Reset does not clear the engine speed, and the race ends when the clock overflows. Both were
+  found by reading the program and closed. The answer did not change.
+- **Tone about earlier work.** A first text called the statement of the 2022 Coq project false. What we can say is that our transcription of it fails in our
+  model, because of false starts. The project now stands first under earlier work.

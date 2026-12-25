@@ -1,6 +1,6 @@
 # Tool-assisted games and findings about real video games
 
-This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
+This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
 
 ## Arcade Pac-Man: 3,337,960 points on one coin
 
@@ -31,18 +31,40 @@ MAME opens a window, and a recorded game plays by itself. After 11 minutes and 5
 
 This is the beginning of our second game, which ends with 3,335,360 points. In the game with 3,337,960 points the same happens on level 16, 24 minutes and 45 seconds after power-on.
 
+## Other results
+
+### Dragster on the Atari 2600: 5.57 seconds is the limit
+
+**On the NTSC cartridge no legal race is faster than 5.57 seconds, and 5.57 can be reached.** Status: PROVED (kernel only), for our model of the console. Legal means: neither a false start nor a blown engine. The limit was known before from calculations and searches by others.
+Another machine-checked proof of it, [maxproske/rattle-dragster](https://github.com/maxproske/rattle-dragster), appeared on 24 December 2026 (US time), before this page.
+
+[All about it](dragster/README.md) | [the paper, five pages](dragster/paper.pdf) | [the exact statement](dragster/Statement.lean)
+
+## How to check a proof
+
+The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine was tested, not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.
+
+You need [elan](https://github.com/leanprover/elan), which installs the right Lean by itself, and your own copy of the game in the folder `rom`. The script checks its SHA-1, builds the proof, and compares statement and axioms with the text files in `checks/`.
+
+| | command | your copy of the game | time on our PC |
+|---|---|---|---|
+| Dragster, the limit | `cd dragster && sh check.sh` | `rom/dragster_ntsc.a26` | 197 s with 4 threads and 4.5 GB; more threads need more memory |
+| Dragster, also a race that reaches it | `cd dragster && sh check.sh exact` | the same | another 22 minutes, 3 threads, about 6 GB |
+
+The build folders `.lake/` contain the bytes of your game. Git ignores them; do not share them.
+
 ## Files for all results
 
 | | |
 |---|---|
 | [STATEMENTS.md](STATEMENTS.md) | every claim in one sentence, with its status and its main limit |
-| [FILES.md](FILES.md) | size and SHA-256 of the recordings |
+| [FILES.md](FILES.md) | size and SHA-256 of recordings, movies and tables |
 | [history.md](history.md) | what was wrong on the way |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | the work of others |
 
 ## Credits
 
-A project by jfulfo and Claude. jfulfo chose the direction and the games, supplied their own copies of the games and made the decisions. Claude, an AI model by Anthropic working as several agents, wrote the emulators, the searches, the tests and the texts. The project is independent: Anthropic and the makers of the games and of MAME have nothing to do with it.
+A project by jfulfo and Claude. jfulfo chose the direction and the games, supplied their own copies of the games and made the decisions. Claude, an AI model by Anthropic working as several agents, wrote the emulators, the searches, the proofs, the tests and the texts. The project is independent: Anthropic and the makers of the games and of MAME have nothing to do with it.
 Thanks to the authors of MAME; each folder names the others whose work we used.
 
 Our own files are under [Apache-2.0](LICENSE). The games belong to their owners. How to cite: [CITATION.cff](CITATION.cff).

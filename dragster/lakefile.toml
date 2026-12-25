@@ -1,0 +1,36 @@
+name = "dragster"
+defaultTargets = ["Dragster"]
+
+[[lean_lib]]
+name = "Dragster"
+
+# Needs your own cartridge dump in rom/; see README.md. The file is declared as an input, so that Lake checks
+# everything again when its contents change. (Lake does not notice this by itself.)
+[[lean_lib]]
+name = "Cartridge"
+needs = ["rom"]
+
+[[input_file]]
+name = "rom"
+path = "rom/dragster_ntsc.a26"
+
+# The one-page statement; needs the dump too.
+[[lean_lib]]
+name = "Statement"
+
+# Two whole races run by the kernel; slow, so not built by default; see README.md.
+[[lean_lib]]
+name = "CartridgeRuns"
+globs = ["CartridgeRuns.+"]
+
+# The bound together with a race that reaches it; needs CartridgeRuns.
+[[lean_lib]]
+name = "StatementExact"
+
+[[lean_exe]]
+name = "sst"
+root = "checks.SstMain"
+
+[[lean_exe]]
+name = "lockstep"
+root = "checks.LockstepMain"

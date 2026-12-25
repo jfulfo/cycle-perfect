@@ -1,0 +1,71 @@
+Dragster.legal_finish_needs_167 : ∀ (s : Dragster.Start) (inputs : Nat → Dragster.Input) (n : Nat),
+  Dragster.LegalFinish s inputs n → 167 ≤ (Dragster.run s inputs n).clock
+Dragster.fastest_legal : ∀ (f cd : Nat) (rpm : Fin 32),
+  cd ∈ [157, 158] →
+    Dragster.FastestLegal { frame := f, countdown := cd, rpm := rpm }
+      (if f / 2 % 8 = 5 ∨ f / 2 % 8 = 6 then 168 else 167)
+Dragster.displayed_time_at_least_557 : ∀ (s : Dragster.Start) (inputs : Nat → Dragster.Input) (n : Nat),
+  Dragster.LegalFinish s inputs n →
+    557 ≤ Dragster.displayedHundredths (Dragster.run s inputs n).clock ∧
+      Dragster.displayedHundredths (Dragster.run s inputs n).clock ≠ 551 ∧
+        Dragster.displayedHundredths (Dragster.run s inputs n).clock ≠ 554
+Dragster.displayed_time_557_possible : Dragster.LegalFinish { frame := 0, countdown := 158, rpm := 0 }
+    (Dragster.play Dragster.best0) 246 ∧
+  Dragster.displayedHundredths
+      (Dragster.run { frame := 0, countdown := 158, rpm := 0 } (Dragster.play Dragster.best0) 246).clock =
+    557
+Dragster.Cartridge.ntsc_sha1 : Dragster.Sha1.sha1 Dragster.Cartridge.ntsc 32 =
+  846632709644300528953474206607637124178921974073
+@Dragster.Cartridge.always_safe : ∀ {s t : Dragster.Atari.State},
+  Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s →
+    Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t →
+      Dragster.Cartridge.Safe t ∧ ∀ (io : Dragster.Atari.Io), Dragster.Atari.next Dragster.Cartridge.ntsc io t ≠ none
+@Dragster.Cartridge.no_legal_finish_under_557 : ∀ {s t : Dragster.Atari.State} {p : Nat},
+  Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s →
+    Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t →
+      Dragster.Cartridge.LegalFinishAt t p →
+        Dragster.Cartridge.ClockValid t.ram p ∧ 55778 ≤ Dragster.Cartridge.time t.ram p
+@Dragster.Cartridge.finished_clock_at_least_557 : ∀ {s t : Dragster.Atari.State} {p : Nat},
+  Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s →
+    Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t →
+      t.cpu.pc = 61990 →
+        p < 2 →
+          t.ram (82 + p) ≠ 0 →
+            t.ram (84 + p) = 0 →
+              t.ram (51 + p) = 170 ∨ Dragster.Cartridge.ClockValid t.ram p ∧ 55778 ≤ Dragster.Cartridge.time t.ram p
+structure Dragster.Cartridge.LegalFinishAt (t : Dragster.Atari.State) (p : Nat) : Prop
+number of parameters: 2
+fields:
+  Dragster.Cartridge.LegalFinishAt.pc : t.cpu.pc = 62366
+  Dragster.Cartridge.LegalFinishAt.taken : t.cpu.z = false
+  Dragster.Cartridge.LegalFinishAt.player : t.cpu.x = p
+  Dragster.Cartridge.LegalFinishAt.noPicture : t.ram (84 + p) = 0
+constructor:
+  Dragster.Cartridge.LegalFinishAt.mk {t : Dragster.Atari.State} {p : Nat} (pc : t.cpu.pc = 62366)
+    (taken : t.cpu.z = false) (player : t.cpu.x = p) (noPicture : t.ram (84 + p) = 0) :
+    Dragster.Cartridge.LegalFinishAt t p
+def Dragster.Atari.PowerOn : Nat → Dragster.Atari.State → Prop :=
+fun rom s => s.Bytes ∧ s.cpu.pc = Dragster.Atari.romByte rom 2044 + 256 * Dragster.Atari.romByte rom 2045
+inductive Dragster.Atari.Reachable : Nat → Dragster.Atari.State → Dragster.Atari.State → Prop
+number of parameters: 2
+constructors:
+Dragster.Atari.Reachable.refl : ∀ {rom : Nat} {s : Dragster.Atari.State}, Dragster.Atari.Reachable rom s s
+Dragster.Atari.Reachable.next : ∀ {rom : Nat} {s t u : Dragster.Atari.State} (io : Dragster.Atari.Io),
+  Dragster.Atari.Reachable rom s t → Dragster.Atari.next rom io t = some u → Dragster.Atari.Reachable rom s u
+no_legal_dragster_under_557 : Dragster.Sha1.sha1 Dragster.Cartridge.ntsc 32 =
+    846632709644300528953474206607637124178921974073 ∧
+  ∀ (s t : Dragster.Atari.State) (p : Nat),
+    Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s →
+      Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t →
+        Dragster.Cartridge.LegalFinishAt t p →
+          Dragster.Cartridge.ClockValid t.ram p ∧ 55778 ≤ Dragster.Cartridge.time t.ram p
+'Dragster.legal_finish_needs_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.fastest_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.displayed_time_at_least_557' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.displayed_time_557_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.false_start_finishes_in_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.Cartridge.ntsc_sha1' depends on axioms: [propext, Classical.choice]
+'Dragster.Cartridge.always_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.Cartridge.no_legal_finish_under_557' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.Cartridge.finished_clock_at_least_557' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_legal_dragster_under_557' depends on axioms: [propext, Classical.choice, Quot.sound]

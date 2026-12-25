@@ -1,6 +1,6 @@
-# The recordings
+# Recordings, movies and tables
 
-Everything that you need to replay the games, except your own copies of them. None of these files contains bytes of a game. The headers of the MAME recordings (`.inp`) contain the
+Everything that you need to replay the games and check the proofs, except your own copies of the games. None of these files contains bytes of a game. The headers of the MAME recordings (`.inp`) contain the
 date and time of the recording.
 
 To compare the hashes: `awk '$1 == "|" && $6 ~ /^[0-9a-f]+$/ && length($6) == 64 {print $6 "  " $2}' FILES.md | sha256sum -c -`
@@ -27,3 +27,20 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 | pac-man/recordings/pacman-plus-9800.inp | 322692 | 8c93ecc6ada2fd94c0bcbf7274e7c67230900efffb537e9db3e7cb87c785ae97 | recording |
 | pac-man/recordings/pacman-plus-9800.inputs | 77510 | ecfda269fe50cc55ee86d286bb7eca61321a8bf175b049ac4a43f1d98f2566ab | plain inputs |
 | pac-man/score-jump.gif | 667659 | 99fed8d64efd34251e2e268a087e5d45a78c67584187274a355f585b8458a1fa | a short clip, not needed for a replay: the game with 3,337,960 points, frames 89,790 to 90,130, by MAME's snapshot function, with captions; it stops for a moment before and after the jump |
+
+## Dragster
+
+Certificates: tables that the proof reads. `tools/gen_cert.py` makes them again.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| dragster/Dragster/Cert/P0.lean | 348578 | 9691c355bafbff222ea0f7c6c08115d0b88f2a070bdd3cbac75b9d47736d2580 | the bound |
+| dragster/Dragster/Cert/P1.lean | 341801 | f187b9e3dfaf5f1f706f5d55bc2c15e4be30609d2339c45b7ec66b104f0d62de | the bound |
+| dragster/Dragster/Cert/P2.lean | 345568 | 624c62525a8accdc07d022ccd3a0361fa1a729424bd38167b055b17ecb21582e | the bound |
+| dragster/Dragster/Cert/P3.lean | 346831 | a3e4f440dd62e944a63e486ee422f27e61bd60e6af5fb8efc78bb9d2dbe94acd | the bound |
+| dragster/Dragster/Cert/P4.lean | 340244 | d8da6530c9f1fd0eedac0b987df6750c4d44e3bc78018b20039a37906732921e | the bound |
+| dragster/Dragster/Cert/P5.lean | 338319 | 6d5ce037ea25cb649b774d0af5f2b16fe1f352865aef461b5762b5097e35f0d2 | the bound |
+| dragster/Dragster/Cert/P6.lean | 355161 | cd1d4264a56ddcce526db4f2114bec6bebf5d3afc881ce8cd39527ba0cdb5c67 | the bound |
+| dragster/Dragster/Cert/P7.lean | 356542 | b7ed997228861261d802ed92d1204d6280a0ad04db32eb1cda241e1a733ed156 | the bound |
+| dragster/Dragster/Cert/Q4.lean | 735080 | 45c0eb94316ad20d090f7d99cc7a1f4e54519697bc7ee54f6d0795cb989a46f9 | the bound |
+| dragster/Dragster/Cert/Q5.lean | 756381 | 2293aba64109e190253d2927117f9e8bb73ff7101fa2118baa064936577e5762 | the bound |

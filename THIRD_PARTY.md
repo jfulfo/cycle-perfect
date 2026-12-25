@@ -1,6 +1,6 @@
 # The work of others
 
-The [LICENSE](LICENSE) covers our own files. We know of no file here with content copied from others.
+The [LICENSE](LICENSE) covers our own files. Content that comes from others is named below for each result; we know of no other.
 
 ## Pac-Man
 
@@ -9,3 +9,27 @@ The emulator and the searches are not in this repository; the recordings do not 
 
 **The game.** No ROM, disassembly or memory dump is included; one short clip ([pac-man/score-jump.gif](pac-man/score-jump.gif)) shows the screen of the game. The license does not cover the game's graphics in it. The recordings are lists of coin, button and joystick inputs, and contain no bytes of the game.
 Pac-Man is a trademark of its owner. The name is used only to say what the results are about.
+
+## Dragster
+
+**The rules of Dragster**, from [c0ntracode/dragster-breakdown](https://github.com/c0ntracode/dragster-breakdown), MIT licence. `dragster/Dragster/Rules.lean` is a transcription into Lean of that project's
+`docs/FINDINGS.md` and `dragster/model.py`, with two corrections. `dragster/tools/gen_cert.py`, `gen_best.py` and `measure.c` state the same rules again, and the tables in `dragster/Dragster/Cert/` were computed with them.
+
+> MIT License
+>
+> Copyright (c) 2026 c0ntra
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including
+> without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to
+> the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+> NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+> SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+**One statement in `dragster/CartridgeRuns/Result.lean`** (`Claim`, `clockAsWritten`, `clockAsMeant`) restates in Lean, for our model, what
+[finegeometer/coq-atari-emulator](https://github.com/finegeometer/coq-atari-emulator) states in Coq. No Coq code was copied. We saw no licence in that repository on 24 December 2026.
+
+**The game.** No ROM is included; you need your own copy for the check. Dragster is a trademark of its owner; the name is used only to say what the theorem is about.

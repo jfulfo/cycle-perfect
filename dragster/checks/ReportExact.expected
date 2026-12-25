@@ -1,0 +1,26 @@
+Dragster.Runs.legal_557_reached : ∃ s t,
+  Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s ∧
+    Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t ∧
+      Dragster.Cartridge.LegalFinishAt t 0 ∧
+        Dragster.Cartridge.ClockValid t.ram 0 ∧ Dragster.Cartridge.time t.ram 0 = 55778
+Dragster.Runs.false_start_reached : ∃ s t,
+  Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s ∧
+    Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t ∧
+      t.cpu.pc = 62366 ∧
+        t.cpu.z = false ∧
+          t.cpu.x = 0 ∧
+            t.ram 84 = 29 ∧
+              Dragster.Cartridge.time t.ram 0 = 33734 ∧ t.ram 15 = 0 ∧ t.ram 52 = 3 ∧ t.ram 54 = 52 ∧ t.ram 56 = 0
+best_legal_dragster_is_557 : (∀ (s t : Dragster.Atari.State) (p : Nat),
+    Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s →
+      Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t →
+        Dragster.Cartridge.LegalFinishAt t p → 55778 ≤ Dragster.Cartridge.time t.ram p) ∧
+  ∃ s t,
+    Dragster.Atari.PowerOn Dragster.Cartridge.ntsc s ∧
+      Dragster.Atari.Reachable Dragster.Cartridge.ntsc s t ∧
+        Dragster.Cartridge.LegalFinishAt t 0 ∧ Dragster.Cartridge.time t.ram 0 = 55778
+'Dragster.Runs.legal_557_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.Runs.false_start_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.Runs.claim_as_written_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dragster.Runs.claim_as_meant_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'best_legal_dragster_is_557' depends on axioms: [propext, Classical.choice, Quot.sound]

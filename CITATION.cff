@@ -13,3 +13,7 @@ references:
     title: "Arcade Pac-Man on one coin: 3,337,960 points. A tool-assisted game that uses an error in the adding of points"
     authors:
       - name: "Claude"
+  - type: report
+    title: "No legal Dragster finish under 5.57: a theorem about the NTSC cartridge in a model of the Atari 2600"
+    authors:
+      - name: "Claude"
