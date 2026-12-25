@@ -2,13 +2,13 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
 
-## Arcade Pac-Man: 3,350,560 points on one coin
+## Arcade Pac-Man: 3,355,660 points on one coin
 
-**A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,350,560 points on one coin, beating the record score of 3,333,360 by 17,200.** It uses a bug that sometimes makes the game add points wrongly, here five times.
+**A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,355,660 points on one coin, beating the record score of 3,333,360 by 22,300.** It uses a bug that sometimes makes the game add points wrongly, here five times.
 
-The first version of this page, on 24 December 2026, had 3,337,960 with one wrong addition; [that game is still here](pac-man/README.md#one-coin-one-wrong-addition-3337960).
+The first version of this page, on 24 December 2026, had 3,337,960 with one wrong addition, the second 3,350,560 with five; [both games are still here](pac-man/README.md#the-game-before-3350560).
 
-![The five wrong additions, on levels 9, 12, 15, 16 and 18: each time Pac-Man eats an energizer and a ghost, and the score goes up by 10,050 instead of 250](pac-man/score-jump.gif)
+![The five wrong additions, on levels 9, 12, 13, 15 and 18: each time Pac-Man eats an energizer and a ghost, and the score goes up by 10,050 instead of 250](pac-man/score-jump.gif)
 
 [All about it](pac-man/README.md) | [the paper, seven pages](pac-man/paper.pdf) | [the recordings](pac-man/recordings)
 
@@ -31,7 +31,7 @@ On Windows run this in Git Bash, which comes with [Git](https://git-scm.com), an
 
 MAME opens a window, and a recorded game plays by itself. After 11 minutes and 54 seconds, on level 8, Pac-Man eats the second energizer of the level at 109,950 points. He gets 50 points for it and 200 for the ghost behind him, so the score should become 110,200. **It jumps to 120,000.** Then close the window.
 
-This is the beginning of another of our games, which ends with 3,335,360 points. In the game with 3,350,560 points the same happens on levels 9, 12, 15, 16 and 18, for the first time 13 minutes and 44 seconds after power-on.
+This is the beginning of another of our games, which ends with 3,335,360 points. In the game with 3,355,660 points the same happens on levels 9, 12, 13, 15 and 18, for the first time 13 minutes and 25 seconds after power-on.
 
 ## Other results
 

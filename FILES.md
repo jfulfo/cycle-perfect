@@ -11,7 +11,13 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 
 | file | bytes | SHA-256 | what |
 |---|---:|---|---|
-| pac-man/recordings/pacman-one-coin-3350560.inputs.gz | 20273 | 21394b3694bbfde6a6ca99e95d2befad7a45700f3550ce5182d767f3e80086a7 | plain inputs, one coin, 3,350,560 points |
+| pac-man/recordings/pacman-one-coin-3355660.inputs.gz | 20537 | 4d93c4119b7903389c2e2cd5a662a2e964f892c104ddd79d654826a8d8a9815c | plain inputs, one coin, 3,355,660 points |
+| pac-man/recordings/pacman-one-coin-control-3345860.inputs.gz | 20538 | 91a4ede6a8f6831ccf2d3292239b78bc4dfec1d8bf23a665fb28550082ffd32c | control of it, 3,345,860 points |
+| pac-man/recordings/pacman-one-coin-control-3336060.inputs.gz | 20537 | c1fe6da345ca3318655b0265cc15005c7cb8cdf3e9cc8566ea54def2c5b23016 | control of it, 3,336,060 points |
+| pac-man/recordings/pacman-one-coin-control-3326260.inputs.gz | 20534 | 4c43076fb2844a726f7d7976aa57cc8f1080b3905efefb7fbac55f0b9184eb2d | control of it, 3,326,260 points |
+| pac-man/recordings/pacman-one-coin-control-3316460.inputs.gz | 20534 | 4d97fabf5af7813e95e3fd5a3bedf7f7a591dc049794f99563b4ffb0aeb007fb | control of it, 3,316,460 points |
+| pac-man/recordings/pacman-one-coin-control-3306660.inputs.gz | 20533 | b0cb2c42ca312b6847c1881ae260f316daa24ae2a49dd9003f24a895a6ce8cbc | control of it, 3,306,660 points |
+| pac-man/recordings/pacman-one-coin-3350560.inputs.gz | 20273 | 21394b3694bbfde6a6ca99e95d2befad7a45700f3550ce5182d767f3e80086a7 | plain inputs, the game before, one coin, 3,350,560 points |
 | pac-man/recordings/pacman-one-coin-control-3340760.inputs.gz | 20273 | 6e169c3631cb4a477cf7e99e867871345398798bb4bb59ae564d642ca87288b5 | control of it, 3,340,760 points |
 | pac-man/recordings/pacman-one-coin-control-3330960.inputs.gz | 20270 | 1ac13437323a3c6db0c96fc0f7ea6f62dd95f79bffa1caf09289845bbfd06416 | control of it, 3,330,960 points |
 | pac-man/recordings/pacman-one-coin-control-3321160.inputs.gz | 20271 | 67bcba3d787fb80ce70b031c5aeb18e5314fca50c77e032d2b97f5a502c726ae | control of it, 3,321,160 points |
@@ -32,7 +38,7 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 | pac-man/recordings/pacman-minus-10000.inputs | 72350 | 0aba97203bc41d7ed0926709b0fe9fb8c99888fd9fec729bd804a637f2db1c40 | plain inputs |
 | pac-man/recordings/pacman-plus-9800.inp | 322692 | 8c93ecc6ada2fd94c0bcbf7274e7c67230900efffb537e9db3e7cb87c785ae97 | recording |
 | pac-man/recordings/pacman-plus-9800.inputs | 77510 | ecfda269fe50cc55ee86d286bb7eca61321a8bf175b049ac4a43f1d98f2566ab | plain inputs |
-| pac-man/score-jump.gif | 774631 | 0ced95bc6d8c697ffc6bec1f12f264d1f7c648a536583480008c56b7e26855c1 | a short clip, not needed for a replay: the five wrong additions of the game with 3,350,560 points, one after the other, by MAME's snapshot function, with captions; it stops for a moment before and after each jump |
+| pac-man/score-jump.gif | 748643 | 437563350a682dc3350ae8e5fa571e7f060dd89a836bed8cbe3fcdacb69cacc3 | a short clip, not needed for a replay: the five wrong additions of the game with 3,355,660 points, one after the other, by MAME's snapshot function, with captions; it stops for a moment before and after each jump |
 
 ## Dragster
 
