@@ -79,3 +79,11 @@ The game with 2,030,800 points, for MAME 0.289.
 | donkey-kong-score/movies/score_2m.in | 876308 | 758f6709e2f4adde6553017c9738418687f430a95ea2911de33e3ebdbc5c8e24 | plain inputs, two bytes for each frame |
 | donkey-kong-score/movies/score_2m.inp | 3904850 | dd8a3427133d306aaab9427eb2e19523f2af15cca4aaed070745599bcd3d3ecf | recording by MAME of the same game |
 | donkey-kong-score/movies/score_2m_awards.txt | 113733 | 74d78d722455bc5daaed2bf46adcc330a3133588c0c9064e39b81cb9421cfd1f | MAME's log of every award: frame, hundreds of points, score in memory before it |
+
+## Punch-Out!!
+
+A movie for BizHawk, built on the work of McHazard, see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| punch-out/movies/punch-out-real-time.bk2 | 38116 | 0b764d4d5d5151eb60ae35db4f2c96b4499a336d3d09232df1f42eb903bc22a2 | the list of buttons |

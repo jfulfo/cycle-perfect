@@ -53,3 +53,11 @@ Game Boy and Tetris are trademarks of their owners. The names are used only to s
 **Used, not copied.** The idea of staying on the first screen is Kosmic's, and the way to hold the barrels back is described in [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t); see [the README](donkey-kong-score/README.md#what-is-not-ours). No text or program of theirs is here.
 
 **The game.** No ROM is included. The movies contain inputs, and the list of awards contains points and frame numbers; none of them has bytes of the game. Donkey Kong is a trademark of its owner; the name is used only to say what the result is about.
+
+## Punch-Out!!
+
+**The Punch-Out!! movie** `punch-out/movies/punch-out-real-time.bk2` is a changed version of [NES Mike Tyson's Punch Out!! (USA)](https://tasvideos.org/4226M) by McHazard ([submission 6741S](https://tasvideos.org/6741S)). TASVideos says of itself: "All content on the site is under the Creative Commons
+Attribution 2.0 license" ([site licence](https://tasvideos.org/SiteLicense), read on 24 December 2026; [the licence](https://creativecommons.org/licenses/by/2.0/)). The buttons up to picture 30,600 are McHazard's without a change. From there on we changed them: the ends of the second fights against Piston Honda (after an idea that p0008874 described) and against Don Flamenco are new, and the other later fights are McHazard's
+with adapted buttons. The author line in the file says so. McHazard has not endorsed the change.
+
+**The game.** No ROM is included. The movie is a list of button presses. Mike Tyson's Punch-Out!! is a trademark of its owner; the name is used only to say what the result is about.

@@ -82,3 +82,11 @@ Before this result was published.
 - **A search that went on from an old state.** After stepping back, the first version of the final search could go on from a state that no longer belonged to its list of inputs. It reported a good run, but in the replay a barrel came at frame 15,974 and Jumpman died at 16,389. The error was corrected and that part made again. Since then the search compares its own replay with what it found.
 - **The target moved.** At first we compared with the best human score, 1,272,800. Then we found the tool-assisted game of October 2026 with 2,010,900 points, and the run went on past that.
 - **The idea is not ours.** The first text named only a forum topic as its source. A later search showed Kosmic's videos and the public note on holding barrels back. Since then we claim only the demonstration.
+
+## Punch-Out!!
+
+Before this result was published.
+
+- **51 pictures became 32.** The new second fight against Don Flamenco ends 51 pictures earlier. After the last hit the game waits for a counter with a period of 16 pictures, and after Macho Man for a longer one, so only 32 arrive at the end.
+- **32 became 336.** A description by p0008874 of another end of the second fight against Piston Honda led to a new version. That fight ends 775 pictures earlier, and 336 pictures are left at the end of the game. On the game's clocks the movie lost more by this: 28.8 seconds instead of 7.8 altogether.
+- **Faster and slower.** The movie saves real time and loses time on the game's clocks. The published run puts the clocks first, so the text does not say that ours is the better run.
