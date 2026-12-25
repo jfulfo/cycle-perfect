@@ -5,13 +5,11 @@
 #   gain  19,970 -> 29,970 on level 5, 10 min 39 s
 #   loss  19,970 -> 10,170 on level 5, 9 min 57 s
 # One coin, no coins during play. The plain inputs go through the input ports, by scores.lua. Only watch and report; for onecoin there is a recording by MAME too, for fast:
-#   best     a whole game, 3,355,660 points, coin 12 s after power-on, 4 h 50 min; five wrong additions, on levels 9, 12, 13, 15 and 18
-#   best4   control: 5 joystick inputs changed; 3,345,860 points
-#   best3   control: 9 joystick inputs changed; 3,336,060 points
-#   best2   control: 14 joystick inputs changed; 3,326,260 points
-#   best1   control: 19 joystick inputs changed; 3,316,460 points
-#   best0   control: 24 joystick inputs changed; 3,306,660 points
-#   former   the game before, 3,350,560 points, coin 12 s after power-on, 4 h 49 min; five wrong additions, on levels 9, 12, 15, 16 and 18
+#   best     a whole game, 3,368,860 points, coin 12 s after power-on, 4 h 50 min; seven wrong additions, on levels 9, 12, 13, 16 and 18, twice on 16 and 18
+#   best6, best5, best4, best3, best2, best1, best0   its controls, 1, 6, 11, 12, 25, 26 and 31 joystick inputs changed: 3,359,060, 3,349,260, 3,339,460, 3,329,660, 3,319,860, 3,310,060 and 3,300,260 points
+#   five     an earlier game, 3,355,660 points, coin 12 s after power-on, 4 h 50 min; five wrong additions, on levels 9, 12, 13, 15 and 18
+#   five4, five3, five2, five1, five0   its controls: 3,345,860, 3,336,060, 3,326,260, 3,316,460 and 3,306,660 points
+#   former   a still earlier game, 3,350,560 points, coin 12 s after power-on, 4 h 49 min; five wrong additions, on levels 9, 12, 15, 16 and 18
 #   former4, former3, former2, former1, former0   its controls: 3,340,760, 3,330,960, 3,321,160, 3,311,360 and 3,301,560 points
 #   short    the game with 3,335,360 points up to its wrong addition, 109,950 -> 120,000 on level 8, 11 min 54 s
 #   onecoin  a whole game, 3,337,960 points, coin 12 s after power-on, 4 h 48 min; one wrong addition, on level 16, after 24 min 45 s
@@ -36,12 +34,20 @@ case $2 in
   control) rec=pacman-one-coin-control-3328160; end=17260; from=744; plain=1 ;;
   second) rec=pacman-one-coin-3335360; end=17310; from=732; plain=1 ;;
   secondcontrol) rec=pacman-one-coin-control-3325560; end=17310; from=750; plain=1 ;;
-  best) rec=pacman-one-coin-3355660; end=17425; from=700; plain=1 ;;
-  best4) rec=pacman-one-coin-control-3345860; end=17425; from=700; plain=1 ;;
-  best3) rec=pacman-one-coin-control-3336060; end=17425; from=700; plain=1 ;;
-  best2) rec=pacman-one-coin-control-3326260; end=17425; from=700; plain=1 ;;
-  best1) rec=pacman-one-coin-control-3316460; end=17425; from=700; plain=1 ;;
-  best0) rec=pacman-one-coin-control-3306660; end=17425; from=700; plain=1 ;;
+  best) rec=pacman-one-coin-3368860; end=17461; from=700; plain=1 ;;
+  best6) rec=pacman-one-coin-control-3359060; end=17461; from=700; plain=1 ;;
+  best5) rec=pacman-one-coin-control-3349260; end=17461; from=700; plain=1 ;;
+  best4) rec=pacman-one-coin-control-3339460; end=17461; from=700; plain=1 ;;
+  best3) rec=pacman-one-coin-control-3329660; end=17461; from=700; plain=1 ;;
+  best2) rec=pacman-one-coin-control-3319860; end=17461; from=700; plain=1 ;;
+  best1) rec=pacman-one-coin-control-3310060; end=17461; from=700; plain=1 ;;
+  best0) rec=pacman-one-coin-control-3300260; end=17461; from=700; plain=1 ;;
+  five) rec=pacman-one-coin-3355660; end=17425; from=700; plain=1 ;;
+  five4) rec=pacman-one-coin-control-3345860; end=17425; from=700; plain=1 ;;
+  five3) rec=pacman-one-coin-control-3336060; end=17425; from=700; plain=1 ;;
+  five2) rec=pacman-one-coin-control-3326260; end=17425; from=700; plain=1 ;;
+  five1) rec=pacman-one-coin-control-3316460; end=17425; from=700; plain=1 ;;
+  five0) rec=pacman-one-coin-control-3306660; end=17425; from=700; plain=1 ;;
   former) rec=pacman-one-coin-3350560; end=17360; from=735; plain=1 ;;
   former4) rec=pacman-one-coin-control-3340760; end=17360; from=735; plain=1 ;;
   former3) rec=pacman-one-coin-control-3330960; end=17360; from=735; plain=1 ;;
@@ -51,7 +57,7 @@ case $2 in
   perfect) rec=pacman-one-coin-perfect-3333360; end=17246; from=600; plain=1 ;;
   *) new= ;;
 esac
-[ -n "$MAME" ] && [ -n "$ROMS" ] && [ -n "$new" ] || { sed -n 2,27p "$0"; exit 1; }
+[ -n "$MAME" ] && [ -n "$ROMS" ] && [ -n "$new" ] || { sed -n 2,25p "$0"; exit 1; }
 [ ! -e "$new" ] || { echo "$new exists already; use a new folder, so that no old settings are read"; exit 1; }
 (cd "$here" && sha256sum -c SHA256SUMS) || exit 1
 if [ -n "$plain" ]; then
