@@ -78,13 +78,12 @@ Recordings for MAME 0.289. The proof does not use them. It makes its tables from
 
 ## Donkey Kong, the first screen
 
-The game with 2,030,800 points, for MAME 0.289.
+The game with 3,002,800 points, for MAME 0.289.
 
 | file | bytes | SHA-256 | what |
 |---|---:|---|---|
-| donkey-kong-score/movies/score_2m.in | 876308 | 758f6709e2f4adde6553017c9738418687f430a95ea2911de33e3ebdbc5c8e24 | plain inputs, two bytes for each frame |
-| donkey-kong-score/movies/score_2m.inp | 3904850 | dd8a3427133d306aaab9427eb2e19523f2af15cca4aaed070745599bcd3d3ecf | recording by MAME of the same game |
-| donkey-kong-score/movies/score_2m_awards.txt | 113733 | 74d78d722455bc5daaed2bf46adcc330a3133588c0c9064e39b81cb9421cfd1f | MAME's log of every award: frame, hundreds of points, score in memory before it |
+| donkey-kong-score/movies/score_3m.in | 1291028 | 3b3723764e4ba1b6159b9db3591a20d0001b3db198305e0cf27061d3979e733f | plain inputs, two bytes for each frame |
+| donkey-kong-score/movies/score_3m_awards.txt | 168813 | 6dc922bcb8af08bf54ea60515a70268d2a2a238abf0e6a51295accf0c1f33a21 | MAME's log of every award: frame, hundreds of points, score in memory before it |
 
 ## Punch-Out!!
 

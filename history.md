@@ -80,7 +80,7 @@ Before this result was published. "Reviewer" is the agent whose only task was to
 Before this result was published.
 
 - **A search that went on from an old state.** After stepping back, the first version of the final search could go on from a state that no longer belonged to its list of inputs. It reported a good run, but in the replay a barrel came at frame 15,974 and Jumpman died at 16,389. The error was corrected and that part made again. Since then the search compares its own replay with what it found.
-- **The target moved.** At first we compared with the best human score, 1,272,800. Then we found the tool-assisted game of October 2026 with 2,010,900 points, and the run went on past that.
+- **The target moved.** At first we compared with the best human score, 1,272,800. Then we found the tool-assisted game of October 2026 with 2,010,900 points, and the run went on past that. The first public version, on 25 December, had 2,030,800 points after two hours; the same run was then carried on to 3,002,800.
 - **The idea is not ours.** The first text named only a forum topic as its source. A later search showed Kosmic's videos and the public note on holding barrels back. Since then we claim only the demonstration.
 
 ## Punch-Out!!
