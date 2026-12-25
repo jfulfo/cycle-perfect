@@ -6,9 +6,9 @@ This project looks at the original programs of video games, byte by byte, for th
 
 **A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,350,560 points on one coin, beating the record score of 3,333,360 by 17,200.** It uses a bug that sometimes makes the game add points wrongly, here five times.
 
-The first version of this page, on 24 December 2026, had 3,337,960 with one wrong addition; [that game is still here](pac-man/README.md#one-coin-one-wrong-addition-3337960). The clip shows it.
+The first version of this page, on 24 December 2026, had 3,337,960 with one wrong addition; [that game is still here](pac-man/README.md#one-coin-one-wrong-addition-3337960).
 
-![Pac-Man, level 16: at 279,990 points he eats an energizer and a ghost, and the score goes to 290,040 instead of 280,240](pac-man/score-jump.gif)
+![The five wrong additions, on levels 9, 12, 15, 16 and 18: each time Pac-Man eats an energizer and a ghost, and the score goes up by 10,050 instead of 250](pac-man/score-jump.gif)
 
 [All about it](pac-man/README.md) | [the paper, seven pages](pac-man/paper.pdf) | [the recordings](pac-man/recordings)
 
