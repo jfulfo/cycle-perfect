@@ -58,6 +58,8 @@ Game Boy and Tetris are trademarks of their owners. The names are used only to s
 
 **Used, not copied.** The idea of staying on the first screen is Kosmic's, and the way to hold the barrels back is described in [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t); see [the README](donkey-kong-score/README.md#what-is-not-ours). No text or program of theirs is here.
 
+**The drawing of the board**, Nintendo TKG4-13 (sheets CPU and VIDEO), was read [at the Internet Archive](https://archive.org/details/arcademanual_Donkey_Kong_Schematics_TKG4) for the model in `donkey-kong-score/loop/real.cpp`. No part of it is here.
+
 **The game.** No ROM is included. The movies contain inputs, and the list of awards contains points and frame numbers; none of them has bytes of the game. Donkey Kong is a trademark of its owner; the name is used only to say what the result is about.
 
 ## Punch-Out!!

@@ -50,7 +50,9 @@ Played on the same program (MAME set `pacman`), without the bug.
 
 | claim | label | main limit |
 |---|---|---|
-| A tool-assisted game of the unchanged program (US set 1) scores 3,002,800 points on the first screen, from power-on, on one coin. | TESTED | In stock MAME 0.289 only. The recording ends because we stopped it, not because something in the game did. We know of no upper limit to the score this way, but that it can go on without end in MAME is not proved. The idea and the way to hold the barrels back are the work of others. No human record. |
+| A tool-assisted game of the unchanged program (US set 1) scores 3,002,800 points on the first screen, from power-on, on one coin. | TESTED | In stock MAME 0.289 only. The recording ends because we stopped it, not because something in the game did. There is no known upper limit to the score this way; for MAME there is no proof that it can go on without end. The idea and the way to hold the barrels back are the work of others. No human record. |
+| In our model of the arcade board, a tool-assisted round of 589,824 frames on the first screen adds 1,000,000 points and ends in the same complete state in which it began, 1,082,291 frames after power-on. | TESTED | Not in MAME and not shown on a real board. Five rounds were played. It holds for one setting of two clocks that the drawing of the board leaves open, and for 1.9 % of the moments at which the reset can end. No formal proof for this model. |
+| In a simpler model, without the waits at the video memory, 329,992 frames and then any number n of rounds of 589,824 frames end in one and the same state, with 1,153,500 + n x 2,000,000 points added. | PROVED (trusts compiler) | Only for the simpler model. It says nothing about the round above, MAME or a real board. |
 
 ## Punch-Out!!
 

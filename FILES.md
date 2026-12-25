@@ -112,6 +112,10 @@ The game with 3,002,800 points, for MAME 0.289.
 |---|---:|---|---|
 | donkey-kong-score/movies/score_3m.in | 1291028 | 3b3723764e4ba1b6159b9db3591a20d0001b3db198305e0cf27061d3979e733f | plain inputs, two bytes for each frame |
 | donkey-kong-score/movies/score_3m_awards.txt | 168813 | 6dc922bcb8af08bf54ea60515a70268d2a2a238abf0e6a51295accf0c1f33a21 | MAME's log of every award: frame, hundreds of points, score in memory before it |
+| donkey-kong-score/loop/movies/loop_a.in.xz | 184820 | 68c6bf5870e2339de68ff6be836f9dfeadb99d028b0aebfa6cfeb2d094772c05 | for our model of the board, not for MAME: plain inputs from power-on, the last 589,824 frames are the round |
+| donkey-kong-score/loop/movies/loop_b.in.xz | 184500 | fc9713a51c64926151dbefe3f4e316ba559822bab230215e3405ce0c80235b92 | the same, found with other random numbers |
+| donkey-kong-score/loop/proof/start.txt | 332571 | 9cadce6e78225c4231e3986ee709cd82530f6753b2a1aa0c0a09b67cbe5d8ba0 | for the simpler model of the Lean proof: the way to the round, one letter for each frame |
+| donkey-kong-score/loop/proof/lap.txt | 594432 | d845686c9f3212e985e4ed11aa5e350a17aedc44da8bc119a976a3e97ab60101 | the same: the round |
 
 ## Punch-Out!!
 

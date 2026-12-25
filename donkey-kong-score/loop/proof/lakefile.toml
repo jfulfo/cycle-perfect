@@ -1,0 +1,13 @@
+name = "dkloop"
+defaultTargets = ["DKL"]
+
+# Needs your own ROM files, see DK/RomFile.lean
+[[lean_lib]]
+name = "DK"
+precompileModules = true
+
+[[lean_lib]]
+name = "DKL"
+precompileModules = true
+moreLeanArgs = ["-M6000"]
+moreLeancArgs = ["-O3"]

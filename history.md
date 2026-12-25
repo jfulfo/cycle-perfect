@@ -90,6 +90,9 @@ Before this result was published.
 - **A search that went on from an old state.** After stepping back, the first version of the final search could go on from a state that no longer belonged to its list of inputs. It reported a good run, but in the replay a barrel came at frame 15,974 and Jumpman died at 16,389. The error was corrected and that part made again. Since then the search compares its own replay with what it found.
 - **The target moved.** At first we compared with the best human score, 1,272,800. Then we found the tool-assisted game of October 2026 with 2,010,900 points, and the run went on past that. The first public version, on 25 December, had 2,030,800 points after two hours; the same run was then carried on to 3,002,800.
 - **The idea is not ours.** The first text named only a forum topic as its source. A later search showed Kosmic's videos and the public note on holding barrels back. Since then we claim only the demonstration.
+- **The round, first in a model that was too simple.** The first round that closed, and its proof, were for a model in which the processor never waits for the video memory. In the model with these waits the same inputs soon lose a life, so everything was made again for it, from power-on.
+- **One byte did not come back.** In the model with the waits, the first pass of the new round came back except for one byte, a left-over below the stack. The round is therefore counted from the end of the first pass, at frame 1,082,291, where all bytes agree.
+- **A counter that was read wrongly.** An earlier note said that with other settings the first life is lost at frame 1,578. The program counts one "death" there in every play, also in the right one, because the game sets up the screen. The lives are really lost at frames 2,010 and 2,239. The same note took a reset moment for a wrong one that belongs to the right 1.9 %.
 
 ## Punch-Out!!
 

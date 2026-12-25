@@ -1,0 +1,11 @@
+DKL.endless : ∀ (n : Nat),
+  DKL.play 4 (DKL.powerOn DKL.rom, 0) (DKL.start ++ DKL.times DKL.lap n) = (DKL.begin_.fst, 1153500 + n * 2000000)
+DKL.unbounded : ∀ (P : Nat),
+  ∃ is,
+    (∀ (i : DKL.Input), i ∈ is → DKL.Real i) ∧
+      P ≤ (DKL.play 4 (DKL.powerOn DKL.rom, 0) is).snd ∧ (DKL.play 4 (DKL.powerOn DKL.rom, 0) is).fst.bad = false
+DKL.lengths : DKL.start.length = 329992 ∧ DKL.lap.length = 589824
+DKL.begin_playing : DKL.begin_.fst.mem.get! 24586 = 12 ∧
+  DKL.begin_.fst.mem.get! 25127 = 1 ∧ DKL.begin_.fst.mem.get! 25129 = 1
+'DKL.endless' depends on axioms: [propext, Classical.choice, Quot.sound, DKL.check_ok._native.native_decide.ax_1_1]
+'DKL.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound, DKL.check_ok._native.native_decide.ax_1_1]

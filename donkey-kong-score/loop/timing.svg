@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">When the Z80 may use the video memory</title>
+<desc id="d">Our own drawing. One picture line has 384 dots or 192 processor clocks. The video memory is free for the processor at dots 258 to 377, which are 60 clocks, and busy for the rest. An access that begins while it is busy is held until dot 258. In the 40 blank lines of each frame it is always free.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+<pattern id="h" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#ffecd1"/><rect width="5" height="12" fill="#c25700"/></pattern>
+<pattern id="l" width="12" height="20" patternUnits="userSpaceOnUse"><rect width="12" height="20" fill="#d5d9e0"/><rect x="8" width="4" height="20" fill="#7fc492"/></pattern>
+</defs>
+<rect width="800" height="800" fill="#fff"/>
+<g fill="#111" font-size="22" text-anchor="middle">
+<text x="400" y="42" font-size="28" font-weight="bold">When the Z80 may use the video memory</text>
+<text x="40" y="95" text-anchor="start" font-weight="bold">One line of the picture: 384 dots = 192 clocks of the Z80</text>
+</g>
+<g stroke="#333" stroke-width="2">
+<rect x="40" y="115" width="483.75" height="80" fill="#d5d9e0"/>
+<rect x="523.75" y="115" width="225" height="80" fill="#7fc492"/>
+<rect x="748.75" y="115" width="11.25" height="80" fill="#d5d9e0"/>
+</g>
+<g fill="#111" font-size="22" text-anchor="middle">
+<text x="282" y="148" font-weight="bold">busy</text><text x="282" y="178">the picture reads the memory</text>
+<text x="636" y="148" font-weight="bold">free</text><text x="636" y="178">120 dots, 60 clocks</text>
+<text x="40" y="222" text-anchor="start">dot 0</text><text x="524" y="222">258</text><text x="742" y="222">378</text>
+</g>
+<g fill="none" stroke="#333" stroke-width="3">
+<path d="M250 292V318" marker-end="url(#a)"/>
+<path d="M523.75 232V395" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M620 292L548 322" marker-end="url(#a)"/>
+</g>
+<rect x="250" y="322" width="273.75" height="50" fill="url(#h)" stroke="#c25700" stroke-width="3"/>
+<rect x="523.75" y="322" width="24" height="50" fill="#1e7b34" stroke="#333" stroke-width="2"/>
+<g fill="#111" font-size="22" text-anchor="middle">
+<text x="250" y="280">an access begins here</text><text x="650" y="280">it goes on here</text>
+<text x="400" y="420">WAIT holds the Z80 for as long as this takes</text>
+</g>
+<text x="40" y="500" font-size="22" font-weight="bold" fill="#111">One frame: 264 lines = 50,688 clocks</text>
+<rect x="40" y="520" width="109" height="80" fill="#7fc492" stroke="#333" stroke-width="2"/>
+<rect x="149" y="520" width="611" height="80" fill="url(#l)" stroke="#333" stroke-width="2"/>
+<rect x="235" y="540" width="440" height="40" fill="#fff" opacity=".93"/>
+<g fill="#111" font-size="22" text-anchor="middle">
+<text x="94" y="568" font-weight="bold">free</text>
+<text x="455" y="568">each line: busy, then free for 60 clocks</text>
+<text x="40" y="630" text-anchor="start">40 blank lines</text><text x="480" y="630">224 lines with the picture</text>
+</g>
+<path d="M58 690V642" fill="none" stroke="#333" stroke-width="3" marker-end="url(#a)"/>
+<g fill="#111" font-size="22">
+<text x="40" y="715">The interrupt comes at the start of the blank lines.</text>
+<text x="40" y="745">The sprites are copied during them, and the Z80</text>
+<text x="40" y="775">stands still for about 3,080 clocks.</text>
+</g>
+</svg>

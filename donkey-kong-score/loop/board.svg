@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130" width="800" height="1130" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The main board of Donkey Kong as our model has it</title>
+<desc id="d">Our own drawing. A 61.44 MHz crystal, divided by 5, drives one counter chain for dots, lines and the 3.072 MHz clock of the Z80. The Z80 can be stopped by WAIT and BUSRQ and is interrupted by NMI. The sprite copy and the interrupt have one open clock each. The sound board and the picture output are left out.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+</defs>
+<rect width="800" height="1130" fill="#fff"/>
+<g fill="none" stroke="#333" stroke-width="3">
+<path d="M250 125H338" marker-end="url(#a)"/>
+<path d="M370 170V200H140V238" marker-end="url(#a)"/>
+<path d="M500 170V238" marker-end="url(#a)"/>
+<path d="M752 170V390H737" marker-end="url(#a)"/>
+<path d="M430 285H252" marker-end="url(#a)"/>
+<path d="M430 405H252" marker-end="url(#a)"/>
+<path d="M430 525H252" marker-end="url(#a)"/>
+<path d="M140 570V630"/>
+<path d="M95 650V688"/><path d="M247 650V688"/><path d="M399 650V688"/><path d="M551 650V688"/><path d="M703 650V688"/>
+<path d="M399 780V840H428" marker-end="url(#a)"/>
+<path d="M522 840H551V782" marker-end="url(#a)"/>
+<path d="M770 735H786V422H737" marker-end="url(#a)"/>
+</g>
+<g stroke-width="3" fill="#e3f1e6" stroke="#1e7b34">
+<rect x="30" y="80" width="220" height="90" rx="6"/>
+<rect x="340" y="80" width="420" height="90" rx="6"/>
+<rect x="30" y="240" width="220" height="330" rx="6"/>
+<rect x="430" y="360" width="305" height="90" rx="6"/>
+<rect x="30" y="630" width="740" height="22" rx="4"/>
+<rect x="28" y="690" width="134" height="90" rx="6"/>
+<rect x="180" y="690" width="134" height="90" rx="6"/>
+<rect x="332" y="690" width="134" height="90" rx="6"/>
+<rect x="484" y="690" width="134" height="90" rx="6"/>
+<rect x="636" y="690" width="134" height="90" rx="6"/>
+<rect x="430" y="818" width="92" height="44" rx="6"/>
+</g>
+<g stroke-width="5" fill="#ffecd1" stroke="#c25700">
+<rect x="430" y="240" width="305" height="90" rx="6"/>
+<rect x="430" y="480" width="305" height="90" rx="6"/>
+</g>
+<rect x="30" y="890" width="740" height="110" rx="6" fill="#eee" stroke="#777" stroke-width="3" stroke-dasharray="10 7"/>
+<g fill="#111" font-size="22" text-anchor="middle">
+<text x="400" y="45" font-size="28" font-weight="bold">The main board, as our model has it</text>
+<text x="140" y="118" font-weight="bold">Crystal</text><text x="140" y="149">61.44 MHz</text>
+<text x="294" y="112">÷ 5</text>
+<text x="550" y="118" font-weight="bold">One counter chain</text><text x="550" y="149">dots, lines, clock 3.072 MHz</text>
+<text x="255" y="192">clock</text>
+<text x="514" y="213" text-anchor="start">blank</text><text x="740" y="213" text-anchor="end">busy</text>
+<text x="140" y="395" font-size="30" font-weight="bold">Z80</text><text x="140" y="428">the processor</text>
+<text x="342" y="272" font-weight="bold">NMI</text><text x="342" y="392" font-weight="bold">WAIT</text><text x="342" y="512" font-weight="bold">BUSRQ</text>
+<text x="582" y="395" font-weight="bold">WAIT flip-flop</text><text x="582" y="429">holds the Z80 if busy</text>
+<text x="582" y="275" font-weight="bold">Interrupt at the blank</text><text x="582" y="309">seen at clock 1 or 2?</text>
+<text x="582" y="515" font-weight="bold">8257: sprite copy</text><text x="582" y="549">8 a byte, then + 2 or 3?</text>
+<text x="400" y="620">address and data lines</text>
+<text x="95" y="727" font-weight="bold">Program</text><text x="95" y="759">ROM</text>
+<text x="247" y="727" font-weight="bold">Stick,</text><text x="247" y="759">coin, start</text>
+<text x="399" y="727" font-weight="bold">Work</text><text x="399" y="759">RAM</text>
+<text x="551" y="727" font-weight="bold">Sprite</text><text x="551" y="759">RAM</text>
+<text x="703" y="727" font-weight="bold">Video</text><text x="703" y="759">RAM</text>
+<text x="476" y="848">latch</text>
+<text x="315" y="848" text-anchor="end" >the copy, 385 bytes</text>
+<g fill="#444"><text x="400" y="923" font-weight="bold">Left out: the sound board and the picture output</text><text x="400" y="955">The sound board has a crystal of its own and</text><text x="400" y="985">no line back that could stop the Z80.</text></g>
+</g>
+<g font-size="22" fill="#111">
+<rect x="30" y="1022" width="34" height="24" fill="#e3f1e6" stroke="#1e7b34" stroke-width="3"/><text x="78" y="1042">in the model, as we read it in Nintendo's drawing</text>
+<rect x="31" y="1059" width="32" height="22" fill="#ffecd1" stroke="#c25700" stroke-width="5"/><text x="78" y="1078">in the model, but one clock is open: we chose the first value</text>
+<rect x="30" y="1094" width="34" height="24" fill="#eee" stroke="#777" stroke-width="3" stroke-dasharray="8 5"/><text x="78" y="1114">not in the model</text>
+</g>
+</svg>

@@ -64,10 +64,17 @@ A tool-assisted game from power-on removes seven of the eight rivets there (TEST
 
 ### Donkey Kong (arcade): 3,002,800 points on the first screen, tool-assisted
 
-**A tool-assisted game of the unchanged program, US set 1, scores 3,002,800 points without leaving the first screen, from power-on, on one coin.** Status: TESTED, in stock MAME 0.289 only. After 71 seconds Donkey Kong throws no more barrels, and Jumpman jumps over two standing fires for almost three hours. The recording ends because we stopped it, not because something in the game did. We know of no upper limit to the score this way, but that it can go on without end in MAME is not proved.
+**A tool-assisted game of the unchanged program, US set 1, scores 3,002,800 points without leaving the first screen, from power-on, on one coin.** Status: TESTED, in stock MAME 0.289 only. After 71 seconds Donkey Kong throws no more barrels, and Jumpman jumps over two standing fires for almost three hours. We stopped the recording; nothing in the game did. There is no known upper limit to the score this way.
 The idea is Kosmic's, and the way to hold the barrels back was public before. The best tool-assisted score that we knew of is Matthew Tecchio's 2,010,900, in a complete game through all levels. A program picked every input: this is no human record.
 
 [All about it](donkey-kong-score/README.md) | [the recording](donkey-kong-score/movies)
+
+### Donkey Kong (arcade): the first screen can be played for ever, in our model of the board, tool-assisted
+
+**A round of 2 hours and 42 minutes adds 1,000,000 points and brings the whole machine back to the same state, byte for byte.** Status: TESTED, five rounds in a row. The model follows Nintendo's circuit drawing and draws the first screen in three frames, as a real board does; the round has not been played in MAME or on a real board. There is also a proof in Lean, which covers only a simpler model.
+The idea of points without end on this screen is Kosmic's.
+
+[All about it, with a picture of the board](donkey-kong-score/README.md#played-for-ever-in-our-model-of-the-board) | [the program that checks it](donkey-kong-score/loop/real.cpp) | [the recordings](donkey-kong-score/loop/movies)
 
 ### NES Mike Tyson's Punch-Out!!: 6.9 seconds faster in real time, 26.6 seconds slower on the clocks of the game
 
@@ -115,6 +122,7 @@ You need [elan](https://github.com/leanprover/elan), which installs the right Le
 | Game Boy Tetris, both theorems | `cd gameboy-tetris && sh check.sh` | `rom/tetris.gb` | 7 to 8 minutes with up to 14 threads, under 1 GB |
 | Game Boy Tetris, only the simple case | `cd gameboy-tetris && sh check.sh simple` | the same | 1 min 48 s, one thread, under 1 GB |
 | Donkey Kong 22-6 | `cd donkey-kong-22-6 && bash check.sh` | four files, see `rom/README.md` there | 61 minutes, 2 threads, 5 GB reserved; needs gcc and Python 3 |
+| Donkey Kong, the round in the simpler model | `cd donkey-kong-score/loop/proof && bash check.sh ROMDIR` | the same four files, in any folder ROMDIR | 4.5 minutes, one thread |
 | Barnstorming | `cd barnstorming && sh check.sh` | `rom/barnstorming.a26` | 5 to 8 minutes, 3 threads, 2.1 GB; needs a C compiler |
 | NES Tetris | `cd nes-tetris && sh check.sh` | `rom/tetris.nes` | 38 minutes with `JOBS=4`; needs g++ and Python 3 |
 

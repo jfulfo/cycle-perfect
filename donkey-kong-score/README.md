@@ -1,16 +1,18 @@
 # Donkey Kong (arcade): 3,002,800 points on the first screen, tool-assisted
 
-**A tool-assisted game of arcade Donkey Kong, US set 1 (MAME set `dkong`), scores 3,002,800 points without leaving the first screen.** It starts at power-on, on one coin, with inputs only; the program is not changed. The recording ends after 2 hours and 57 minutes, at frame 645,514, because we stopped it there; nothing in the game ended it, and no life is lost. **We know of no upper limit to the score this way.** That it can go on without end in MAME is not proved.
+**A tool-assisted game of arcade Donkey Kong, US set 1 (MAME set `dkong`), scores 3,002,800 points without leaving the first screen.** It starts at power-on, on one coin, with inputs only, in the unchanged program. After 71 seconds no barrel comes any more, and Jumpman jumps over two standing fires for almost three hours without losing a life. After 2 hours and 57 minutes, at frame 645,514, we stopped it; nothing in the game did. **There is no known upper limit to the score this way.**
+
+**In our model of the arcade board, the first screen can even be played for ever:** a round of 2 hours and 42 minutes adds 1,000,000 points and brings the whole machine back to the same state. [See below](#played-for-ever-in-our-model-of-the-board).
+
+**Status: TESTED**, the game in stock MAME 0.289, the round in our model. The best tool-assisted score that we knew of before is 2,010,900, by [Matthew Tecchio](https://www.youtube.com/watch?v=Uuv2kWmQ4CI), in a complete game through all levels up to 22. The idea of staying on the first screen, and the way to hold the barrels back, are [the work of others](#what-is-not-ours).
 
 The first version of this page, earlier on 25 December 2026, had 2,030,800 points. That game is the first two hours of this one: its 438,154 frames are the same.
 
-**Status: TESTED**, in stock MAME 0.289. The best tool-assisted score that we knew of before is 2,010,900, by [Matthew Tecchio](https://www.youtube.com/watch?v=Uuv2kWmQ4CI). That is another kind of game: a complete one, through all levels up to 22. The idea of staying on the first screen, and the way to hold the barrels back, are [the work of others](#what-is-not-ours).
+## Limits of the game with 3,002,800 points
 
-## What this is not
-
-- **No human record, and not to be compared with one.** A program picked every input, frame by frame. The best human score that we know of is 1,272,800, by Robbie Lakeman in 2021. We say nothing about whether a person could do this.
-- **No proof that it can go on without end.** This is as far as we ran it. We see no reason why it should stop: the time counters that we know of start again instead of running out, and the run has passed nine of these restarts. But each stretch was found by a search and does not repeat exactly.
-- **Not tried on a real board.** The timing there may differ a little from MAME, and then these inputs would soon stop working.
+- **A program picked every input, frame by frame**, so the score cannot be compared with one made by hand. The best of those that we know of is 1,272,800, by Robbie Lakeman in 2021.
+- **It is a recording for MAME.** The timing of a real board may differ a little, and then a fixed list of inputs soon stops working.
+- **It does not repeat exactly.** Each stretch was found by a search. The time counters that we know of start again instead of running out, nine times in this game, and we see no reason why it should have to stop; a proof for MAME we do not have.
 - No person has checked this result so far.
 
 ## How it works
@@ -56,9 +58,67 @@ python3 tools/addup.py NEWFOLDER/awards.txt            # adds up all awards
 | MAME's log of all 10,024 awards ([movies/score_3m_awards.txt](movies/score_3m_awards.txt)): 37 of 100, 9,972 of 300 and 15 of 500 points, added up as whole numbers | 3,002,800; before every award the sum agrees with the score in memory |
 | our own emulator against MAME, over the whole game | the same hash of work memory and screen memory at every interrupt |
 
+## Played for ever, in our model of the board
+
+**Donkey Kong's first screen can be played for ever, in our model of the arcade board.** A round of 2 hours and 42 minutes, tool-assisted like the game above, adds 1,000,000 points and brings the whole machine back to the same state, byte for byte. We played it five times in a row. The model follows Nintendo's circuit drawing; the round has not been played in MAME or on a real board.
+
+**Status: TESTED.**
+
+- **The way there:** 1,082,291 frames from power-on, about 4 hours and 58 minutes, with 2,012,800 points.
+- **The round:** 589,824 frames. No life is lost and the bonus timer makes no step, so no barrel comes. Once in each round each of the two fires is sent up the ladders and back, which brings its own counters back to where they were.
+- **The score** on the screen has six digits and turns over; we count the points that the program adds. In this model there is no highest score.
+
+### The board and our model
+
+**The model draws the first screen as a real board does.** On the arcade hardware it takes three frames, and at the end of the first one five girders stand along the right side of the screen; MAME 0.115 has three there. This was measured by Tanner Fokkens in the [New technical analysis](https://perfectpacman.com/2022/09/06/new-technical-analysis/) of 6 September 2022. Our model needs three frames too and has five girders there after the first. Without the waits at the video memory it needs only two, with parts of all seven girders in the first. So the real board supports the waits. It does not decide the two open clocks below: with every choice of them the picture is the same.
+
+![The main board as our model has it: one crystal and one counter chain drive the Z80, the interrupt and the WAIT flip-flop; the 8257 copies the sprites; two parts have one open clock each; the sound board and the picture output are left out](loop/board.svg)
+
+![One line of the picture has 192 processor clocks, and in 60 of them the processor may use the video memory; otherwise it is held until the free part begins; in the 40 blank lines of each frame the memory is always free](loop/timing.svg)
+
+Both pictures are our own, made from what we read in Nintendo's drawing TKG4-13. The drawing itself is [at the Internet Archive](https://archive.org/details/arcademanual_Donkey_Kong_Schematics_TKG4).
+
+| part of the board | what the drawing says | in [real.cpp](loop/real.cpp) | how it was checked |
+|---|---|---|---|
+| clock and picture | one crystal and one counter chain: 384 dots by 264 lines, 2 dots for each clock of the Z80, so 50,688 clocks a frame | `frame()`, `b.t` | against the program that found the round, see below |
+| waits | an access to `7400` to `77FF`, read or write, is held while the picture uses the video memory. It is free at dots 258 to 377 of each line and in the 40 blank lines | `vw()`, `freeAt()` | against the real board, see above |
+| the place in the line at which the line counter steps | dot 304, as we read it. A [rebuild of the board](https://github.com/MiSTer-devel/Arcade-DonkeyKong_MiSTer) in programmable logic has 288 | `HV` | with 288 the recording loses its first life at frame 2,204 |
+| sprite copy | an 8257 chip stops the Z80 and moves each byte in two steps of 4 clocks through a latch. By our calculation from the timing of the chips 2 or 3 clocks come on top: **open clock** | a write to `7D85` in `wr0()`, `XW` | we use 2; with 3 the first life is lost at frame 2,010. All copies on the way and in the round fall into the blank lines, where the chip does not wait |
+| interrupt | only from the start of the blank lines. The Z80 sees it at clock 1 or 2: **open clock** | `frame()`, `NM` | we use 1; with 2 the first life is lost at frame 2,239 |
+| end of the reset | set by a resistor and a capacitor, so it can fall on any clock of a frame | `PH` | 1,056 moments tried, spread evenly: with 20 of them (1.9 %) the first 16,000 frames go as they should |
+| memory and inputs | program ROM, work RAM, sprite RAM, video RAM, stick, coin and start | `rd0()`, `wr0()` | a read above `6000` where the board has nothing stops the program; none came |
+| the Z80 | | `step1()` | against the program that found the round, whose Z80 gave the same memory as MAME in the whole game with 3,002,800 points |
+| sound board | a crystal of its own, and no line back that could stop or interrupt the Z80 | left out | |
+
+The Z80's refresh register and two hidden registers are left out too. For another value of an open clock, or another kind of reset, a new recording would have to be found.
+
+**Why not in MAME?** There the length of a sprite copy changes with the way the emulator divides its time, and by our calculation its clocks do not return to the same position after a round.
+
+### What was checked
+
+| check | result |
+|---|---|
+| the round five times in a row in [loop/real.cpp](loop/real.cpp), by the coordinating agent and again by the agent that prepared this page | after each round the same complete state: work, sprite and video memory, the registers of the processor and of the sprite copy, and the place in the frame; 1,000,000 points each time |
+| a second recording, with the same first 489,296 frames and then found with other random numbers (its round begins with 2,014,300 points) | the same, five times |
+| `real.cpp` against the program that found the round; they share no code | the same work memory and video memory after every one of the 1,082,291 frames |
+| controls: one input changed in the first recording, one round | with frame 1,087,291 or frame 1,500,000 changed, the state does not come back and lives are lost; with frame 1,100,000 or frame 1,300,000 changed, it makes no difference: many single inputs have no lasting effect |
+
+```sh
+cd loop
+bash check.sh /folder/with/your/four/ROM/files        # both recordings, five rounds each; g++ and xz needed; about 5 minutes
+LOOPS=a CHANGE="1500000 0" bash check.sh /folder/with/your/four/ROM/files 1      # a control
+XW=3 LOOPS=a bash check.sh /folder/with/your/four/ROM/files 1                    # another value of an open clock
+```
+
+### The proof is for a simpler model only
+
+The Lean proof covers only the simpler model. That model has no waits at the video memory, and a sprite copy always takes 8 clocks for each byte and 4 more. The theorem says: after 329,992 frames and then any number n of rounds of 589,824 frames, the machine is in one and the same state, and 1,153,500 + n x 2,000,000 points have been added. Status: PROVED (trusts compiler), [loop/proof](loop/proof/DKL/Loop.lean). Its inputs are others than those of the round above. `real.cpp`, set to the same simple rules, gives the same work memory and video memory as the Lean model after every one of its 919,816 frames. `bash loop/proof/check.sh /folder/with/your/four/ROM/files` builds it, in about 5 minutes with one thread; it needs [elan](https://github.com/leanprover/elan).
+
 ## What is new, as far as we found
 
 By our searches of 24 December 2026: the demonstration in the unchanged game, from power-on, at full difficulty, and past the points where the difficulty starts again. One topic of the Donkey Kong Forum is known to us only from extracts in search results.
+
+We found no earlier round that repeats exactly, in any model. That does not prove that there is none.
 
 ## What is not ours
 
