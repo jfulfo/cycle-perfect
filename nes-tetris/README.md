@@ -104,7 +104,7 @@ Before that, a second agent had built the theorem from the source project. The f
 sh check_all_starts.sh
 ```
 
-It builds 82 more parts, about four hours with four threads in the source project. **This script has not been run.** What was compared: the Lean files that `check.sh` writes for it are the same as in the source project's build, except for the name, and [StatementAll.lean](StatementAll.lean), with this name changed, was compiled against that build.
+It builds 82 more parts, about four hours with four threads in the source project. A third agent ran it after `check.sh` in the same clean clone: all 82 parts accepted, and the statement and the axioms are the published ones. It took 2 h 43 min on a busy PC, first with four parts at a time and then, after a new start, with two; finished parts are kept.
 
 Afterwards `local/` and `.lake/` contain bytes of your ROM: do not share these folders.
 

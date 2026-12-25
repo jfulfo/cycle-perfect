@@ -106,7 +106,7 @@ At the fourth energizer of level 14 the 50 points do carry. There the frame ends
 | 28 joystick inputs changed | 9 | 3,300,860 |
 | 33 joystick inputs changed | none | 3,291,060 |
 
-The game and the last control have been played to the end in MAME. The other eight have been played up to level 20 in our own emulator so far, and their final scores are worked out from there.
+The game and all nine controls have been played to the end in MAME.
 
 As in the other games, no life is lost before level 256. The game ends 4 h 50 min after power-on.
 Files: `recordings/pacman-one-coin-3379260.inputs.gz`; the controls are called `pacman-one-coin-control-` and their score.
@@ -276,7 +276,7 @@ Tested on Windows 11 with Git Bash; not tried on Linux or macOS. The script need
 | the game with 3,379,260 points in stock MAME 0.289, played completely by the coordinating agent, with a script that only reads memory | 3,379,260; one coin, one start, otherwise only the joystick; no life lost before level 256 |
 | the same by another agent with `play.sh report`: every change of the score, compared with what the rules can give in one frame | 3,379,260; nine places are not explained, the nine in the table above. The one at the fourth energizer of level 14 is spread over two frames |
 | its control without a wrong addition (33 joystick inputs changed) in stock MAME 0.289, played completely by the coordinating agent, and by another agent with `play.sh report` | 3,291,060; every change is explained |
-| its other eight controls, in our own emulator up to level 20, by the agent that made them | the wrong additions of the table, and no others. **They have not been played to the end in MAME yet**; their final scores are worked out from there |
+| its other eight controls in stock MAME 0.289, played completely by the agent that made them | the scores of the table |
 | the game with 3,368,860 points and its control without a wrong addition in stock MAME 0.289, by the coordinating agent, and by another agent with `play.sh report`; the other six controls, two by that agent and four by the agent that made them | 3,368,860, where only the seven wrong additions are not explained; 3,300,260, every change is explained; 3,359,060, 3,349,260, 3,339,460, 3,329,660, 3,319,860 and 3,310,060 |
 | the game with 3,355,660 points and its control without a wrong addition in stock MAME 0.289, by the coordinating agent, and by another agent with `play.sh report`; the other four controls by the agent that made them | 3,355,660, where only the five wrong additions are not explained; 3,306,660, every change is explained; 3,345,860, 3,336,060, 3,326,260 and 3,316,460 |
 | the game with 3,350,560 points in stock MAME 0.289, played completely by the coordinating agent, by the agent that made it, and by another agent with `play.sh report` | 3,350,560; five places are not explained, the five wrong additions |

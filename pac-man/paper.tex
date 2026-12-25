@@ -221,7 +221,7 @@ this game & 9, 12, 13, 14 twice, 16 twice, 18 twice & \textbf{\best} \\
 \end{tabular}
 \end{center}
 
-\noindent The game and the last control have been played to the end in MAME. The other eight have been played up to level 20 in our own emulator so far, and their final scores are worked out from there. Earlier games on one coin, with fewer wrong additions, and their controls are in the folder too; the \texttt{README.md} lists them.
+\noindent The game and all nine controls have been played to the end in MAME. Earlier games on one coin, with fewer wrong additions, and their controls are in the folder too; the \texttt{README.md} lists them.
 
 \section{One wrong addition after 12 minutes: \Lscore{} points}\label{second}
 
@@ -297,7 +297,7 @@ sh recordings/play.sh report second   NEWFOLDER   # the whole game with 3,335,36
 \end{lean}
 
 The mode \texttt{report} lists every change of the score and compares it with what the rules can give in one frame. For the game with \score{} points it finds one place that the rules do not explain, spread over two frames: \Sa{} to \Sb{} and then to \Sc{}, \hittime{} after power-on. The first of the two is the half-finished score.
-In its control game, in the control of the game with \Lscore{} points and in the perfect game it finds nothing. (In the control of the game with \Lscore{} points a frame ends in the middle of the same addition too, but later in it: 109{,}950, then 100{,}000, then the right sum 110{,}200. The script lists this apart.) The coin is in input frame \coinframe, and the whole game takes \playtime. For the game with \best{} points it finds \bestn{} such places, those of the table in Section~\ref{more}, and in its control without a wrong addition none. The coordinating agent replayed this game and this control completely in stock MAME 0.289 with its own script. Two agents replayed the two whole games with one wrong addition and their controls in stock MAME 0.289 with separate scripts, and the script above gave the same scores.
+In its control game, in the control of the game with \Lscore{} points and in the perfect game it finds nothing. (In the control of the game with \Lscore{} points a frame ends in the middle of the same addition too, but later in it: 109{,}950, then 100{,}000, then the right sum 110{,}200. The script lists this apart.) The coin is in input frame \coinframe, and the whole game takes \playtime. For the game with \best{} points it finds \bestn{} such places, those of the table in Section~\ref{more}, and in its control without a wrong addition none. The coordinating agent replayed this game and this control completely in stock MAME 0.289 with its own script; the other eight controls were replayed completely in MAME by the agent that made them. Two agents replayed the two whole games with one wrong addition and their controls in stock MAME 0.289 with separate scripts, and the script above gave the same scores.
 The recording of the game with \score{} points by MAME itself, \path{pacman-one-coin-3337960.inp}, was played back once without any script and once with a script that only reads memory.
 The first 12 minutes of the game with \Lscore{} points were played with \texttt{play.sh watch short} for the whole 12 minutes at normal speed, with the window and the sound turned off, and the score jumps as described. In a real window it was opened for 25 seconds. The whole games were not tried in this mode.
 
