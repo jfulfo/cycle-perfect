@@ -2,7 +2,7 @@
 
 State of 25 December 2026. Everything here was made by AI agents (Claude). **No person has checked it yet.** No console or arcade machine was used.
 
-**TESTED** means: played in emulators, with controls; not proved. **SEARCHED** means: a program tried every choice in our model of the game; the model and the rules that shorten the search were tested, not proved. **PROVED (kernel only)** means: a proof about our model of the machine, every step checked by Lean. **PROVED (trusts compiler)**: the same, but some large computations ran as compiled code. Models were tested, not proved. If a sentence here and a file `Statement.lean` differ, that file counts.
+**TESTED** means: played in emulators, with controls; not proved. **SEARCHED** means: a program tried every choice in our model of the game; the model and the rules that shorten the search were tested, not proved. **PROVED (kernel only)** means: a proof about our model of the machine, every step checked by Lean. **PROVED (trusts compiler)**: the same, but some large computations ran as compiled code. Models were tested, not proved: [how, and against what](MODELS.md). If a sentence here and a file `Statement.lean` differ, that file counts.
 
 ## Pac-Man
 

@@ -2,6 +2,8 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
 
+The scores and the full games were played in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
+
 ## Arcade Pac-Man: 3,379,260 points on one coin
 
 **A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,379,260 points on one coin, beating the record score of 3,333,360 by 45,900.** It uses a bug that sometimes makes the game add points wrongly, here nine times.
@@ -111,7 +113,7 @@ Assumed: after a taken branch an interrupt comes one instruction later, as in a 
 
 ## How to check a proof
 
-The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine was tested, not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.
+The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine [was tested](MODELS.md), not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.
 
 You need [elan](https://github.com/leanprover/elan), which installs the right Lean by itself, and your own copy of the game in the folder `rom`. The script checks its SHA-1, builds the proof, and compares statement and axioms with the text files in `checks/`.
 
@@ -133,6 +135,7 @@ The build folders `.lake/` contain the bytes of your game. Git ignores them; do 
 | | |
 |---|---|
 | [STATEMENTS.md](STATEMENTS.md) | every claim in one sentence, with its status and its main limit |
+| [MODELS.md](MODELS.md) | what each result runs in, and what our models were compared with |
 | [FILES.md](FILES.md) | size and SHA-256 of recordings, movies and tables |
 | [history.md](history.md) | what was wrong on the way |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | the work of others |
