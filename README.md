@@ -62,9 +62,9 @@ The idea is Kosmic's, and the way to hold the barrels back was public before. Th
 
 [All about it](donkey-kong-score/README.md) | [the recording](donkey-kong-score/movies)
 
-### NES Mike Tyson's Punch-Out!!: 6.1 seconds faster in real time, 27.3 seconds slower on the clocks of the game
+### NES Mike Tyson's Punch-Out!!: 6.9 seconds faster in real time, 26.6 seconds slower on the clocks of the game
 
-**A tool-assisted movie, mostly the work of McHazard, reaches the last knockdown at picture 63,217 after power-on; [McHazard's published run](https://tasvideos.org/4226M) reaches it at picture 63,585.** Status: TESTED, in BizHawk 2.11.1. The published run puts the clocks of the game first, and there it is better by 27.3 seconds. The larger part of the gain follows an idea of p0008874. A faster movie probably can be made.
+**A tool-assisted movie, mostly the work of McHazard, reaches the last knockdown at picture 63,169 after power-on; [McHazard's published run](https://tasvideos.org/4226M) reaches it at picture 63,585.** Status: TESTED, in BizHawk 2.11.1. The published run puts the clocks of the game first, and there it is better by 26.6 seconds. The larger part of the gain follows an idea of p0008874. A faster movie probably can be made.
 
 [All about it](punch-out/README.md) | [the movie](punch-out/movies/punch-out-real-time.bk2)
 

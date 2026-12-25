@@ -109,7 +109,7 @@ A movie for BizHawk, built on the work of McHazard, see [THIRD_PARTY.md](THIRD_P
 
 | file | bytes | SHA-256 | what |
 |---|---:|---|---|
-| punch-out/movies/punch-out-real-time.bk2 | 37846 | 4e65fa77b8f361f1a64550b9bbe8e41b274d2efc63a8d61d4b868c32baf600bf | the list of buttons |
+| punch-out/movies/punch-out-real-time.bk2 | 38168 | 8a5b3bdb3aef81e193c0f79cf3217a6cc9a24497bc3032b173cc17583e4944c6 | the list of buttons |
 
 ## Barnstorming
 
