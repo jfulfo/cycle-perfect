@@ -139,6 +139,7 @@ The build folders `.lake/` contain the bytes of your game. Git ignores them; do 
 | [FILES.md](FILES.md) | size and SHA-256 of recordings, movies and tables |
 | [history.md](history.md) | what was wrong on the way |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | the work of others |
+| [AGENTS.md](AGENTS.md) | for AI agents: where things are, quick checks, and what not to do |
 
 ## Credits
 
