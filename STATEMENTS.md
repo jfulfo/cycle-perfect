@@ -47,7 +47,7 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 
 | claim | label | main limit |
 |---|---|---|
-| A tool-assisted movie, changed from McHazard's published run, reaches the last knockdown 336 pictures (5.6 seconds) sooner in real time than that run, and is 28.8 seconds slower on the clocks of the game. | TESTED | McHazard's run puts the clocks of the game first. The larger part of the gain follows an idea of p0008874. American cartridge, revision PRG1, played in BizHawk 2.11.1; no console was tried with it. A faster movie probably can be made. |
+| A tool-assisted movie, changed from McHazard's published run, reaches the last knockdown 368 pictures (6.1 seconds) sooner in real time than that run, and is 27.3 seconds slower on the clocks of the game. | TESTED | McHazard's run puts the clocks of the game first. The larger part of the gain follows an idea of p0008874. American cartridge, revision PRG1, played in BizHawk 2.11.1; no console was tried with it. A faster movie probably can be made. |
 
 ## Barnstorming
 

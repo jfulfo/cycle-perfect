@@ -85,10 +85,11 @@ Before this result was published.
 
 ## Punch-Out!!
 
-Before this result was published.
+Before this result was published, except the line with a date.
 
 - **51 pictures became 32.** The new second fight against Don Flamenco ends 51 pictures earlier. After the last hit the game waits for a counter with a period of 16 pictures, and after Macho Man for a longer one, so only 32 arrive at the end.
 - **32 became 336.** A description by p0008874 of another end of the second fight against Piston Honda led to a new version. That fight ends 775 pictures earlier, and 336 pictures are left at the end of the game. On the game's clocks the movie lost more by this: 28.8 seconds instead of 7.8 altogether.
+- **336 became 368.** The first public version, on 25 December, reached the last knockdown at picture 63,249. New second and third knockdowns of Don Flamenco make it 63,217, and the clocks lose 27.3 seconds instead of 28.8.
 - **Faster and slower.** The movie saves real time and loses time on the game's clocks. The published run puts the clocks first, so the text does not say that ours is the better run.
 
 ## Barnstorming
