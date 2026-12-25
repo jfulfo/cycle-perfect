@@ -10,6 +10,12 @@ The emulator and the searches are not in this repository; the recordings do not 
 **The game.** No ROM, disassembly or memory dump is included; one short clip ([pac-man/score-jump.gif](pac-man/score-jump.gif)) shows the screen of the game. The license does not cover the game's graphics in it. The recordings are lists of coin, button and joystick inputs, and contain no bytes of the game.
 Pac-Man is a trademark of its owner. The name is used only to say what the results are about.
 
+## Pac-Man, a fast perfect game
+
+**Read and compared, not copied.** We played stored inputs of [PacmanPatternFinder](https://github.com/RelentlessOldMan/PacmanPatternFinder) in our emulator, to see that both count frames alike. None of its routes or code is used or included. The page names the other earlier work.
+
+**The game.** No ROM, disassembly, memory dump or picture is included. The recording is a list of coin, button and joystick inputs.
+
 ## Dragster
 
 **The rules of Dragster**, from [c0ntracode/dragster-breakdown](https://github.com/c0ntracode/dragster-breakdown), MIT licence. `dragster/Dragster/Rules.lean` is a transcription into Lean of that project's

@@ -18,6 +18,13 @@ All of this happened on 24 December 2026 and in the night after it.
   annotated Ms. Pac-Man disassembly in BleuLlama/GameDocs, the disassembly on cubeman.org, Don Hodges' articles (archive copies), an article on debigare.com, the first pages of a thread of 2008 on classicarcadegaming.com,
   and parts of an archived Wikipedia talk page. An article on perfectpacman.com, read later that day, lists unverified claims of 1982 and 1983 far above 3,333,360 and no score error. Not opened: the Fandom wiki. A second search that evening covered YouTube (21 searches), the web (31) and GitHub (9), with the same result. A search that finds nothing does not prove that nobody knows it.
 
+## Pac-Man, a fast perfect game
+
+Before this result was published, on 25 December 2026.
+
+- **The first search for earlier work missed two.** It did not find the tool-assisted video of levels 1 to 21 and PacmanPatternFinder. A second search did, and both are now on the page.
+- **A control that changed nothing.** To see that the script notices a spoiled game, one joystick input was left out. The game stayed the same to the last dot. The control on the page leaves out 300 frames.
+
 ## Dragster
 
 Before this result was published.

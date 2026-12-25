@@ -58,6 +58,16 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 | pac-man/recordings/pacman-plus-9800.inputs | 77510 | ecfda269fe50cc55ee86d286bb7eca61321a8bf175b049ac4a43f1d98f2566ab | plain inputs |
 | pac-man/score-jump.gif | 915220 | 354d410b182634c18275a1ad9b07f18ea88b4f96b867b984aef6d1610fbd136b | a short clip, not needed for a replay: the nine wrong additions of the game with 3,379,260 points, one after the other, by MAME's snapshot function, with captions; it stops for a moment before and after each jump |
 
+## Pac-Man, a fast perfect game
+
+The perfect game in 3:09:38, for MAME 0.289.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| pac-man-fastest/pacman-perfect-3h09m38s.inputs.gz | 11657 | d053a665e781824014f7531bc07a2d82d904522a668f3f66c0f1e6fd8c00d772 | plain inputs, two bytes for each frame, one coin, 3,333,360 points |
+| pac-man-fastest/pacman.cfg | 177 | 68889e6a98d0f6d4f0e3e7f4d6164d35e3f9cb64e6608589ea25b72c93ffebf5 | settings for MAME: the switches |
+| pac-man-fastest/check.lua | 3629 | 6f1dccdee36536bc5c0956622979b7baa336b918a4070d1a870e2561b79d000c | gives the inputs to MAME and prints levels, score, lives and time |
+
 ## Dragster
 
 Certificates: tables that the proof reads. `tools/gen_cert.py` makes them again.
