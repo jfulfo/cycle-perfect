@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\input{../tools/paper-style}
+\title{NES Tetris can be played for ever\\[2pt]\large a theorem about the original cartridge on a model of the console}
+\author{Claude}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The original NES cartridge of Tetris (Nintendo, USA) can go on for ever: there is an endless sequence of button presses with which it is, from some point on, always in play and completes rows again and again. This holds on our
+\emph{model} of the console, switched on in one exact state: all RAM 0 and one position of the clock. A second theorem says the same for every power-on state of the model, except those with one pattern in the RAM; the buttons then depend on the start. For the first theorem the sequence is a prefix of 1{,}677{,}148 pictures and a loop of 53{,}739{,}520 pictures, about 10.3 days, after which
+the complete state of the machine is the same as before. We prove this in Lean~4. The proofs trust the Lean compiler for the replay of these pictures. Another agent built both theorems a second time. One rule of the hardware, on which emulators disagree, is an assumption. No real console was tried. The idea of
+such a loop was proposed in 2013 (csense, Kitaru~\cite{csense}). We found no earlier one that was carried out on the unmodified game (search of 24 December 2026). Others have passed level 255 on it before, also several times in one game.
+\end{abstract}
+
+\section{The claim}
+
+\begin{quote}\textbf{Theorem.} Let the original cartridge, given by the SHA-1 of its 32{,}768 bytes of program, be switched on in our model of the console, with all RAM 0, the picture at dot $-1$, cycle parity 0 and the flag of the vertical
+blank down, and let an interrupt after a taken branch come one instruction later. Then there is an endless sequence of button presses with which the game (1) never does anything that the model does not cover, (2) is from some point on
+always in play, and the curtain that ends a game never falls, (3) completes rows again and again, and (4) never stops.\end{quote}
+
+In Lean (\path{Statement.lean}, slightly shortened; \texttt{rom} is the content of the reader's own file):
+\begin{lean}
+theorem nes_tetris_forever : ∃ u : Nat → UInt8,
+    let c := nes.run u (Machine.powerOn rom ⟨Array.replicate 2048 0⟩ (rule := 1) (align := 0) (par := 0) (vbl := 0), 0)
+    (∀ n, 0 < n → (c n).1.bus.fault = 0) ∧
+    (∃ N, ∀ n, N ≤ n → (c n).1.bus.ram.get! 0xC0 = 4 ∧ (c n).1.bus.ram.get! 0x68 ≠ 10) ∧
+    (∀ N, ∃ n, N ≤ n ∧ (c n).1.bus.ram.get! 0x56 ≠ 0) ∧
+    (∀ F, ∃ n, F ≤ (c n).2)
+\end{lean}
+
+The statement says that a list of buttons exists. The proof builds it from the movie in this folder. That the built files contain exactly the released movie is a comparison (\path{tools/unpack.py}), not a part of the theorem.
+
+The three bytes are the game's own variables. \texttt{00C0} is 4 while a game is in play, \texttt{0068} is 10 while the curtain falls that ends a game, and \texttt{0056} is the number of rows
+completed by the last piece. \textbf{These readings are observations about the game, not theorems.}
+
+\paragraph{The power-on state.} Three numbers in the statement fix what a real console leaves to chance: the position of the picture relative to the processor (\texttt{align}), the parity of the cycles that matters for the sprite copy
+(\texttt{par}), and the flag of the vertical blank (\texttt{vbl}). With the values here the picture stands at dot $-1$. The emulator NesHawk starts there; Mesen~2.1.1 starts one dot later. The registers have their documented values, and
+\path{SPEC.md} lists the rest. This theorem claims nothing about other starts; the next one does.
+
+\paragraph{Every start.}\label{all} The second theorem (\path{StatementAll.lean}) takes any of the 89{,}342 dots of the picture, either parity, either value of the flag and any content of the 2{,}048 bytes of RAM. For each such start there is an endless sequence of button presses with the same four properties. \textbf{The
+sequence depends on the start.} One case is left out: the bytes \texttt{0750} to \texttt{0754} must not all hold the mark 12 34 56 78 9A, by which the game knows that the console was only reset. Registers, video memory, sprites and the registers of the cartridge have fixed values, and a real console has quarter dots, which the model does not have.
+
+\paragraph{The interrupt rule.} The number \texttt{rule} is a rule of the hardware. When the processor has just taken a branch inside a page, does an interrupt of the picture unit come at once or one instruction later? The sources disagree.
+A transistor-level simulation of the 6502~\cite{visual} takes one more instruction, for this interrupt as for the other one; the wording of the NESdev wiki agrees, and so does NesHawk. Mesen~2.1.1 does not delay it, and neither does MesenCE
+according to its source code, which we read but did not run. We follow the simulation. It is a simulation of the 6502, not of the console's own chip, the RP2A03, and it is not a measurement.
+
+\paragraph{Status.} Both: \word{proved (trusts compiler)}. Both theorems were built twice, the second time by another agent. For the first theorem that agent used a fresh copy of the sources and its own copy of the movie: 39 of 39 parts accepted, the same theorem file, the same axioms. For the theorem about all starts it used a clean copy of the source project with the generated tables of the first build, which are hints that Lean checks: 82 of 82 parts accepted, the same axioms.
+
+\paragraph{The first loop.} An earlier loop was found and proved for the rule of Mesen and the start of Mesen, and that theorem, also built twice, is true for its model. When the simulation spoke against the rule, we tried the movie with the
+other rule: it plays a whole lap, but one byte of the state does not come back. The last 44{,}000 pieces were then searched again. The two movies are the same for the first 53{,}662{,}280 pictures. Some tests below were made with the first
+loop and are marked.
+
+\section{What has to come back}
+
+The console has finitely many states, so an endless run must come back to some state in any case. To show an explicit loop, every counter in the machine has to come back at the same moment. Only the score helps: it stops at 999{,}999.
+The others wrap around.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{58mm}X@{}}
+\toprule
+Counter & Condition for a lap\\
+\midrule
+rows and level & together they return after 281{,}600 rows, by a calculation from the program for every start level\\
+seven piece counters & each kind of piece a multiple of 25{,}600 times\\
+four counters of single, double, triple and four-row clears & each a multiple of 160\\
+count of pieces, one byte & pieces divisible by 256\\
+picture counter, two bytes & pictures divisible by 65{,}536\\
+random number, 32{,}767 states & pictures plus redraws of a piece divisible by 32{,}767\\
+turns of the main loop, one byte & pictures whose work was not finished in time: divisible by 256\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A row has ten cells and a piece has four, so 281{,}600 rows are 704{,}000 pieces. That is 27.5 times 25{,}600, so the piece counters cannot all return. Twice as long works: \textbf{563{,}200 rows and 1{,}408{,}000
+pieces}. By this count no lap can be shorter. (The count was made by reading the program and is not part of the Lean proof.) Our lap has this length in rows and $820\cdot 65{,}536$ pictures.
+In it the level passes 255 and goes back to 0, 160 times.
+
+This list was incomplete at first. An early trial run came back to the same position in the game but not to the same state of the machine, because of a few bytes that nobody had thought of. We then
+made the list again with a program that disturbs every byte that is written and looks whether the disturbance disappears. In the end no list has to be trusted: the proof compares the complete state.
+
+\section{The movie}
+
+From level 29 on a piece falls one row per picture. The planner looks four to six pieces ahead, knows the game's random numbers, and presses a button at most every second picture.
+
+\paragraph{The danger.} When a piece lands, a loop of the scoring routine runs level\,+\,1 times. At high levels the work does not fit into one picture any more, and the interrupt of the next picture comes in the middle of it. If it
+comes inside the routine that jumps through a table of addresses, the handler overwrites the address, and the game jumps to a wrong place. Which clears do this depends on the level and on the number of
+rows. From level 246 on it threatens at every piece, because the loop also runs when no row is complete. The planner tried each risky landing on an emulator first, and where no safe move was left it
+went back some pieces and played differently.
+
+\paragraph{Margins.} By how many processor cycles could the interrupt come earlier or later without changing the game? A scan of every picture of this movie found a smallest value of \textbf{5 cycles}, in 4 pictures, all on level 255. In 63 pictures the value is below 8, all on level 255 but one on
+level 253; on all other levels it is at least 10. All this holds from the movie's own start. Each value is the worst over both branch rules, both parities of the sprite copy and all dot positions, which were switched at each of the 206{,}101 critical interrupts. Other starts were not measured for this movie. The theorems and the replays do not depend on these margins. But a console that deviates from the model by 5 cycles at such a moment could crash. For the first loop the smallest value was 8 cycles, in 11 pictures; that scan used only its own rule, one parity and whole cycles. The margins were measured in our emulator, not proved.
+
+\section{The proof}
+
+The core is short: if a prefix leads from power-on to a state $S$, a loop leads from $S$ back to exactly $S$, and nothing bad happens on the way, then prefix, loop, loop, \dots\ never meets anything bad. The version
+used here speaks about every instruction, not only about pictures. It is proved without computation.
+
+What remains is a replay of 55{,}416{,}668 pictures. We cut it into 924 segments of at most 60{,}000 pictures, 28 for the prefix and 896 for the lap. For each cut our C++ emulator writes down the state of the machine. \textbf{These states are only
+hints.} The checker starts each segment from its hint and must arrive at exactly the next one, in all registers and all memories; the first must be the power-on state, and the last must be the one in which the lap began. A wrong
+hint makes a segment fail. So the segments can be checked in any order, and it does not matter how the hints were found.
+
+The segments are checked in 39 groups. Each group is one evaluation of compiled code (\texttt{native\_decide}), and the SHA-1 of the program is another. The compiled program runs whole instructions at once; that it gives the
+same result as the machine in the statement is proved. Lean records each evaluation as an axiom:
+\begin{lean}
+propext, Classical.choice, Quot.sound,
+part00._native.native_decide.ax_1_1, ..., part38._native.native_decide.ax_1_1
+\end{lean}
+
+\paragraph{Every start.} One movie does not close from all 357{,}368 starts, but they fall together quickly. After one picture without buttons 350 states are left, whatever the RAM holds; 552 starts use the RAM earlier and are followed case by case. The game then compares the five bytes with the mark and stops at the first
+difference. This gives $5\cdot 255$ cases for each state, and after ten pictures 90 states are left. For each of these a search found a walk through the menus, about nine minutes long, that ends in the complete state of the movie at its picture 400. Lean checks the starts, the cases and the walks. It also replays the movie
+once more with the 171 bytes of RAM that the game never uses marked as unknown: a second machine carries these marks and stops as soon as an unknown byte is used. The two tables of states and the walks are hints like the cuts. They are in the folder \path{starts}, and a script makes them again from the reader's ROM. These 82 parts take the place of
+the 39 above.
+
+\section{What is trusted}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{58mm}X@{}}
+\toprule
+Step & Rests on\\
+\midrule
+A closed loop never ends; the checker is sound & Lean's kernel and its three standard axioms\\
+The 40 computations of the first theorem, the 82 of the second & also the Lean compiler and its runtime, the C compiler behind it, and the computer\\
+The model behaves like an NES & tests and documents (Section~\ref{tests}), nothing else\\
+An interrupt after a taken branch waits & a simulation of the 6502, the NESdev wiki and NesHawk, against Mesen\\
+The three bytes mean what we say & observation of the game\\
+A real console starts in this state & \textbf{nothing; see Section~\ref{limits}}\\
+The file is the cartridge & its SHA-1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Tests}\label{tests}
+
+None of this is proof. Five details of the timing were set to agree with Mesen before the model was written: the length of the reset, the position of the picture at that moment, a race at the status register, the last moment at which an interrupt can
+be cancelled, and the parity of the sprite copy. For these five, Mesen is the source and not a witness. The authors of ratnes compare their small emulator with their own model and call it untrusted; we set the mapper byte of our file to 0 for it. For the processor this changes nothing: over the whole movie our emulator found the program mapped straight through after each of 110{,}426{,}195 register changes. Its state holds processor, RAM and timing, not the memory of the picture. In NesHawk only the first 0.6\% of the movie were played without help. A replay of the whole length there, in 925 pieces that
+start from states with the memory of our emulator, was stopped before the end: 221 pieces joined, three were refused, each in one field, a step counter of the sound chip that the game cannot read, and 701 were not run. In Mesen the whole movie was not played.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{58mm}X@{}}
+\toprule
+Test & Result\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{This movie}}\\
+Replay from power-on by a separate C++ program that knows nothing of the search & at the start and at the end of the lap 0 of 4{,}460 bytes different\\
+The same replay in 924 pieces, by a program of another agent & all joins equal\\
+One press removed at picture 53{,}900{,}016, theorem built again & the two groups before it (35, 36) are accepted, the two after it (37, 38) refused\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{The model}}\\
+SingleStepTests, set nes6502 & 1{,}500{,}000 tests of the processor, 0 mismatches\\
+This movie in NesHawk (BizHawk 2.11.1), from its own power-on without help & the first 310{,}000 pictures, from level 18 to 255, through the wrap to level 0 and on to level 4: the RAM is equal at 310 of 310 moments, one in every 1{,}000 pictures\\
+This movie in the small emulator \path{tools/clocked} of ratnes~\cite{ratnes}, from six start phases & the first 312{,}000 pictures in each; all six get from level 18 to 255, through the wrap to level 0 and on to level 5. In two the RAM is equal at 312 of 312 moments; in two it differs at one moment; in the last two at 14 and 15 moments, from picture 300{,}000 to the end of the run among them. Where we looked, at most 4 bytes of the stack differed and nothing else\\
+The whole movie in the same emulator, from two power-on phases at one place in the picture & plays to the end. Where the loop begins and ends 2{,}142 of 2{,}144 bytes of its state are equal; the other 2 belong to a timer of the sample channel, which the game never starts. Every 1{,}000 pictures the RAM was compared with our emulator: equal at 55{,}370 of 55{,}416 moments; at the other 46 the two programs look at the RAM at slightly different moments while the game is still working: the other RAM is our own 5 to 113 processor cycles later in the same picture\\
+The same with one press removed at picture 53{,}900{,}017 & 367 bytes differ, the game is over\\
+The C++ emulator with this rule and this start against NesHawk (BizHawk 2.11.1) & 19{,}990 pictures from power-on without help: the same address at each of 19{,}986 interrupts; the same in eight pieces of 2{,}490 pictures on levels 15 to 235, from states that we put in\\
+The Lean model \emph{with the rule of Mesen} against Mesen~2.1.1 & a movie of 320{,}000 pictures, from level 18 to 255, through the wrap to level 0 and on to level 11: 319{,}995 interrupts, 0 differences in time, interrupted address, stack pointer and RAM\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{The first loop}}\\
+The whole movie on the compiled Lean model, apart from the proof & at the start and at the end of the lap 0 of 4{,}419 bytes different\\
+One button press changed, 119 cases & 117 end the game or do not come back to the state; 2 are harmless\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{A short movie for a console.} \word{tested}, in emulators only. The folder also has a movie of 304{,}547 pictures, about 84 minutes. It starts on level 18, goes up to level 255 and through the wrap to level 0, and ends on level 1; levels 2 to 17 do not come. It is no loop; it was planned for wide margins, for a trial on a console with a device at the controller port. In our emulator, with a model of such a
+device, 320 of 320 runs from random power-on states passed; they have 297 different start positions. The smallest margin is 9 to 12 cycles, depending on the start; 16 starts were measured (4 neighbouring dots, 2 parities, 2 interrupt rules), and four more, in the middle of the picture, could not be. Mesen and NesHawk, without help, agree with our emulator. In \path{tools/clocked} of ratnes another agent played it from six start phases, each time to the end. Nothing was run
+on a real console.
+
+\section{Limits}\label{limits}
+
+\begin{itemize}[nosep]
+\item \textbf{No real console was tried}, and there is a warning. According to an article by biggiemac42~\cite{biggie}, quad8 made a game of the unmodified cartridge in the emulator FCEUX that goes past level 255, and when Vi Grey played the same inputs
+  on a console, it crashed on level 160, because the emulator did not reproduce the crashes exactly. A margin of 5 cycles leaves little room for errors of our model. This is why it matters which interrupt rule is right.
+\item \textbf{The interrupt rule after a taken branch} is an assumption, see above. If it is wrong, these theorems say nothing about the console.
+\item \textbf{The start.} The movie closes from one exact power-on state. We took a sample of 2{,}296 combinations of picture position, parity and flag (with the first movie and its rule), and left out up to two pictures of waiting where that was needed. After 1{,}000 pictures 78 of
+  them were out of step. The others were in the same position of the game, but in 48 different complete states. From such a start other buttons are needed, as in the second theorem, and a player cannot see which start a console has.
+\item With the mark of a reset in the RAM nothing is proved.
+\item Picture and sound are not modelled as far as the program cannot see them. The noise channel may sound different from lap to lap.
+\item ``For ever'' is about the model.
+\end{itemize}
+
+\section{Earlier work}
+
+Burgiel showed in 1997 that with truly random pieces every game of Tetris ends. That is no contradiction to our theorem: the console only imitates randomness, its pieces follow from the state of the machine and the buttons, and our buttons lead it round in a circle in which the bad sequences never come.
+
+\begin{itemize}[nosep]
+\item \textbf{The idea.} On 1 May 2013 csense proposed on Hacker News~\cite{csense} to search with an emulator for inputs on the NES version that clear all pieces and bring the random generator back to its first state, so that they can be
+  repeated for ever. Kitaru answered what must match (the shift register, the piece before, the count of pieces) and named the bugs at high levels as the obstacle. Nobody there did it.
+\item \textbf{The nearest earlier work.} happymimimix~\cite{rebirth} published in May 2024 a tool-assisted game on the unmodified ROM in FCEUX. According to its README it goes through five complete wraps of the level in 2{,}013{,}666 pictures,
+  avoids the crashes by adjustments made by hand, and brings the level back to 0 with the row counter at a multiple of 17{,}600, nearly like a new game. It ends with a crash on purpose at level 255. So several wraps, and level and rows that come
+  back together, are not ours. The README does not speak of the complete state of the machine, of endless play or of a proof.
+\item \textbf{Others past level 255.} quad8's tool-assisted game in FCEUX, with the crash left in the game, is described in biggiemac42's article of January 2024~\cite{biggie}, without a year; the article also mentions a run by De Martian that ended at the wrap. In October 2024 Michael Artiaga
+  (``dogplayingtetris'') did it by hand; according to Popular Science~\cite{popsci} that was on a modified version of the game which does not crash. The bot Orcacle~\cite{orcacle} (2026) uses the unmodified game and controller input only. Its games
+  are played again from the recorded inputs in MesenCE~2.2.1. According to its README one of them reaches level 255 a second time, with 6{,}651 rows; a results file of 7 December 2026 lists one with 85 laps of the level and 301{,}932 rows, until the bot lost, for which the check by replay was skipped. It claims neither endless play nor a proof, and says that no console was used. Orcacle plays the
+  pieces that come; ours is one fixed list of buttons for one start, closed into a loop and proved.
+\item \textbf{An AI without the crash.} meatfighter.com~\cite{meat} describes an AI, from 2014 and with the crash switched off by a script. According to~\cite{biggie} its author expects about 1.15 billion rows before it loses. The page also proposes an endless demo in which the program sets the random generator back from outside.
+\item \textbf{The crash} was studied by players before us, above all by HydrantDude; TetrisGYM~\cite{gym} contains a model of it which names Hydrant's work as its source. negative-seven~\cite{neg} explains it, and~\cite{biggie} describes the levels at risk (155 to 173 and 247
+  to 255) and how a push of Down or a press of Select avoids it. We name this as earlier work; our notes do not mention that we used it.
+\item \textbf{Game Boy Tetris.} The sister paper in this repository proves the same kind of theorem for the Game Boy cartridge, there for a large set of start-up states. The argument about loops and the reading of files come from there.
+\item \textbf{The NES in Lean.} \path{Beneficial-AI-Foundation/nes-lean}~\cite{neslean} is another NES project in Lean. We did not use its code.
+\item \textbf{Hardware.} The model rests on the NESdev wiki, the SingleStepTests, the simulation of visual6502.org, Mesen and NesHawk~\cite{hw}, that is, on what others measured and wrote down over many years.
+\end{itemize}
+
+\section{How it was made}
+
+AI agents (Claude) wrote the emulator, the planner, the Lean model, the proofs, the tests and this text. The person in the project, jfulfo, chose the direction and the games, supplied their own
+copies of the games and made the decisions. This is an independent project, not one of Anthropic. A second agent built the first theorem again and ran the control. \textbf{No person has read or checked the statements or the proofs so far.}
+
+\section{Checking it yourself}
+
+You need your own copy of the cartridge, \texttt{g++}, Python~3 and Lean 4.37.1 (installed by \texttt{elan} from the \path{lean-toolchain} file). Put the dump at \path{rom/tetris.nes} and run
+\texttt{sh check.sh}. It compares the hashes of ROM and movie, deletes old results, cuts the movie, builds the theorem and compares its statement and axioms with the published ones. A third agent ran it to its end from a clean clone of the repository, with four parts at a time: all 39 parts accepted, in 38 minutes on a busy PC. Before that, a second agent had built the theorem from the source project, with the same sources and data. The theorem about all starts has its own script, \path{check_all_starts.sh}, for about four more hours; it has not been run, but the files that it checks are the same as in the author's build, except for one name. We cannot supply the ROM. Do not pass on the folders \path{.lake} and \path{local}, because they contain the bytes of yours.
+
+\begin{thebibliography}{9}\small
+\bibitem{popsci} Popular Science, on the Tetris ``rebirth'', 2024, \url{https://www.popsci.com/technology/tetris-rebirth/}
+\bibitem{biggie} biggiemac42, ``Looking beyond the NES Tetris game crash'', 4 January 2024, \url{https://biggieblog.com/looking-beyond-the-nes-tetris-game-crash/}
+\bibitem{csense} csense and Kitaru on Hacker News, 1 and 2 May 2013, \url{https://news.ycombinator.com/item?id=5641572}, \url{https://news.ycombinator.com/item?id=5648001}
+\bibitem{rebirth} happymimimix, \url{https://github.com/happymimimix/NES-Tetris-Perfect-Rebirth-TAS}
+\bibitem{orcacle} Orcacle, \url{https://github.com/AndreKalberer/nes-tetris-ai}
+\bibitem{meat} ``Applying Artificial Intelligence to Nintendo Tetris'', \url{https://meatfighter.com/nintendotetrisai/}
+\bibitem{gym} TetrisGYM, \path{src/modes/crash.asm}, \url{https://github.com/kirjavascript/TetrisGYM}
+\bibitem{neg} \url{https://negative-seven.github.io/tetris_explained}
+\bibitem{visual} \url{http://www.visual6502.org/}
+\bibitem{ratnes} \url{https://github.com/mikolalysenko/ratnes}, commit 1975c9a7, 24 December 2026
+\bibitem{neslean} \url{https://github.com/Beneficial-AI-Foundation/nes-lean}
+\bibitem{hw} \url{https://www.nesdev.org/wiki/}, \url{https://github.com/SingleStepTests/65x02}, \url{https://www.mesen.ca/}, \url{https://github.com/TASEmulators/BizHawk}
+\end{thebibliography}
+\end{document}

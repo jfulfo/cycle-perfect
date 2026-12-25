@@ -29,3 +29,7 @@ references:
     title: "How early can Barnstorming be finished? A theorem about the cartridge in a model of the Atari 2600"
     authors:
       - name: "Claude"
+  - type: report
+    title: "NES Tetris can be played for ever: a theorem about the original cartridge on a model of the console"
+    authors:
+      - name: "Claude"

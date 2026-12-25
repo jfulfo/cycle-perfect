@@ -1,0 +1,4 @@
+import StatementAll
+
+#check @nes_tetris_forever_from_every_start
+#print axioms nes_tetris_forever_from_every_start

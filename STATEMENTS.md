@@ -60,3 +60,11 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 | claim | label | main limit |
 |---|---|---|
 | A tool-assisted game of Atari version 2 (MAME set `poleposa2`) scores 68,363.87 points, counted as the correct sum of all awards. | TESTED | In stock MAME 0.289 only, whose own screen shows 68570 because it adds some decimal numbers wrongly (found and corrected by tpaxia). No real board; other versions of the program may give other scores. Not shown to be the highest possible. No human score. |
+
+## NES Tetris
+
+| claim | label | main limit |
+|---|---|---|
+| From one exact power-on state there are button presses with which the original cartridge never ends the game and completes rows again and again, in our model. | PROVED (trusts compiler) | One rule of the hardware, on which emulators disagree, is assumed. No console was tried. |
+| The same for every power-on state of the model, unless the memory holds one pattern of five bytes. | PROVED (trusts compiler) | The buttons depend on the start. The same rule is assumed. |
+| A movie of 84 minutes goes from level 18 to 255, through the wrap to level 0, and ends on level 1. | TESTED | In emulators only: 320 of 320 random starts in ours; Mesen and NesHawk agree, and it plays to the end in `tools/clocked` of ratnes. |

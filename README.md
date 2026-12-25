@@ -82,6 +82,13 @@ For comparison: 67,310 by hand, reported for 1984, and the tool-assisted game by
 
 [All about it](pole-position/README.md) | [the result as the script prints it](pole-position/result.txt)
 
+### NES Tetris can be played for ever, on our model of the console
+
+**There are button presses with which the original cartridge never ends the game and completes rows again and again.** Status: PROVED (trusts compiler), for our model of the console. One theorem is about one exact power-on state. A second covers every power-on state of the model but those with one pattern of five bytes in the memory; the buttons depend on the start. One lap takes 10.3 days.
+Assumed: after a taken branch an interrupt comes one instruction later, as in a simulation of the processor's transistors and in the emulator NesHawk, but not in Mesen 2.1.1. No real console was tried, and one is known to have crashed where an emulator did not. Others passed level 255 on the unmodified game before us, and the idea of such a loop was proposed in 2013. The whole movie of the first theorem also plays to the end on the small emulator of [ratnes](https://github.com/mikolalysenko/ratnes), the NES project of Mikola Lysenko.
+
+[All about it](nes-tetris/README.md) | [the paper](nes-tetris/paper.pdf) | [the exact statement](nes-tetris/Statement.lean) and [the one for all starts](nes-tetris/StatementAll.lean)
+
 ## How to check a proof
 
 The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine was tested, not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.
@@ -96,6 +103,7 @@ You need [elan](https://github.com/leanprover/elan), which installs the right Le
 | Game Boy Tetris, only the simple case | `cd gameboy-tetris && sh check.sh simple` | the same | 1 min 48 s, one thread, under 1 GB |
 | Donkey Kong 22-6 | `cd donkey-kong-22-6 && bash check.sh` | four files, see `rom/README.md` there | 61 minutes, 2 threads, 5 GB reserved; needs gcc and Python 3 |
 | Barnstorming | `cd barnstorming && sh check.sh` | `rom/barnstorming.a26` | 5 to 8 minutes, 3 threads, 2.1 GB; needs a C compiler |
+| NES Tetris | `cd nes-tetris && sh check.sh` | `rom/tetris.nes` | 38 minutes with `JOBS=4`; needs g++ and Python 3 |
 
 The build folders `.lake/` contain the bytes of your game. Git ignores them; do not share them.
 

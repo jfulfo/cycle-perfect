@@ -117,3 +117,25 @@ The game with 68,363.87 points, for MAME 0.289.
 | pole-position/model.txt | 258616 | fe16769b871ee79ba298e0caa50b80d904cf625168cbec6b1552537ef3ed3042 | what our model predicts for every tick |
 | pole-position/cfg/poleposa2.cfg | 559 | 3144b1e6328835b848c5feacffaf56ccc52ec36516422ecff79f1ba6a43a6d31 | settings for MAME: switches and the kind of lever |
 | pole-position/end-screen.png | 3151 | f68b732463123a4d05b1862fc759bd628b1ce8b242a094de584227b35fac0b0e | the last screen in MAME |
+
+## NES Tetris
+
+The proof reads it.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| nes-tetris/movies/nes-tetris-loop.bin.gz | 2636989 | dd1ccc50370517cbfdcfb62a75f71a424c66d3f8d1ccb47ff576b6b9a926be9e | the list of buttons, compressed |
+
+For the theorem about all starts. Our emulator made them by running the game; `nes-tetris/tools/make_starts.sh` makes them again from your ROM. They hold numbers of starts and button presses.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| nes-tetris/starts/states1.txt | 3228 | f05912288a6ca0dc02158301756b13d874a16bf1a47acb02699a22850bdbbc2a | one start for each of 350 states |
+| nes-tetris/starts/states2.txt | 1456 | e6a5f550e9647ecd1e9afe0547dfa7e584c2ff347f00462dd265f911312cde01 | one start for each of 90 states |
+| nes-tetris/starts/walks.tar.gz | 10258 | d3e3017e8337b51ceab1609239a86b756a9cc3a0137023862972565b9518a490 | buttons: 90 walks through the menus |
+
+Not used by a proof:
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| nes-tetris/movies/nes-tetris-console.bin.gz | 15001 | 6bf918ecdb1d0086c9c8c49c1b1a2fceabddd74d1110cad91250c23d455512a3 | the short movie for a console, tested in emulators only |

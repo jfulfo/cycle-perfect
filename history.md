@@ -113,3 +113,31 @@ Before this result was published.
 - **Correct adding from a wrong start.** Some of our totals added correctly, but began with a score that MAME had already made 80 to 170 points too high by the start of the race. They were withdrawn. Only totals counted from the start of the game are used.
 - **Driving wide does not help.** An early idea was that cars far to the side count as passed sooner. A closer reading of the program showed that this is not so on this road.
 - **The target moved.** The first target was 67,310, by hand. Then a search found the tool-assisted game by Prog61 of 2019, which shows 67,500, and that became the target.
+
+## NES Tetris
+
+Before this result was published.
+
+- **Five timing errors in our emulator**, found by comparing it with Mesen (reset length, power-on alignment, a race on the status register, cancelled
+  interrupts, DMA alignment). All corrected.
+- **The list of things that must come back was incomplete.** A trial run came back to the position in the game but not to the state of the machine. The
+  list was then made again by a program that disturbs every byte.
+
+- **A trial lap that did not close** is how those bytes were found. The next one, a quarter of the full length, came back except for the long counters, as predicted.
+- **A prediction that failed by one byte.** Before the full lap ended, a program predicted all 4,452 bytes of the final state. The lap closed, but the prediction was wrong in one byte, the game's count of its
+  main-loop turns. In 4 pictures the interrupt came one instruction before the waiting loop: the work was finished, and our program had counted them as unfinished. The corrected prediction was made after the fact
+  and proves nothing. The theorem does not use it; it compares the states.
+- **An interrupt rule that is probably wrong, and a second loop.** After a taken branch our model first let an interrupt in at once, as Mesen does. We had listed this as open and built the first theorem with Mesen's rule. The
+  coordinator then ran the case in the transistor-level simulation of the 6502 at visual6502.org: there the interrupt waits for one more instruction. With that rule the first movie plays the whole lap but does not close. The first
+  theorem stays true for the model it states. The last 44,000 pieces were searched again with the other rule, a new loop closed, and the theorem about it is now the main one.
+- **A loop that was not one.** The same search reported two closings. The file of one of them, played again from power-on, crashes at picture 54,289,960. That movie was withdrawn. The other one was accepted because of the
+  replays from power-on, not because of the search.
+- **Not every console.** With the clock position one dot later the first movie also plays the whole lap, and the state does not come back. So the theorem is about one exact power-on state, and the
+  short versions of the claim now say so.
+- **The margin was smaller than reported.** The program that made the movie reported a smallest margin of 8 processor cycles, at the landings that it chose. A scan of every picture then found 5, in a part taken over from the
+  first movie, which was planned under the other interrupt rule.
+- **From one start to every start.** One movie does not close from all starts, so the first theorem names one. Later the author found that the starts fall together into 90 states after ten pictures, and that the menus can lead each of them into the movie's own state. That became the second theorem.
+- **A replay that was stopped.** The check of the whole movie in NesHawk, in 925 pieces, was ended after 224: 221 joined and three were refused.
+- **Not all 256 levels.** The texts said that the short movie and the test runs of 310,000 to 320,000 pictures go through all 256 levels. They begin on level 18 and end soon after the wrap, so 6 to 16 levels are missing, all of them low ones. This was seen and corrected just before publication. The whole long movie does play all 256.
+- **A control that was no control.** The coordinator changed one button press in the full movie, and the lap closed all the same: the press was harmless, and the state was the same again after 3 pictures. The control was
+  repeated with 119 changes, of which 117 break the lap.

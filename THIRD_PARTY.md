@@ -74,3 +74,9 @@ with adapted buttons. The author line in the file says so. McHazard has not endo
 **Used, not copied.** That MAME 0.289 adds wrongly was found and corrected by tpaxia: [the change in MAME](https://github.com/mamedev/mame/pull/15866), [the measurements](https://github.com/tpaxia/z8000_test) and [z8000_emu](https://github.com/tpaxia/z8000_emu). We compared our adding with them. None of that code or data is here.
 
 **The game.** No ROM is included. One picture ([pole-position/end-screen.png](pole-position/end-screen.png)) shows the screen of the game; the license does not cover the game's graphics in it. The other files contain inputs, settings and the numbers of our own model. Pole Position is a trademark of its owner; the name is used only to say what the result is about.
+
+## NES Tetris
+
+**Read, not copied.** The emulator and the model were written from public descriptions and tests: the NESdev wiki, SingleStepTests and visual6502.org. The disassemblies CelestialAmber/TetrisNESDisasm and ejona86/taus were on the PC; our notes do not say how far they were used. Published tests are not included.
+
+**The game.** No ROM is included; you need your own copy for the check. Tetris is a trademark of its owner; the name is used only to say what the theorem is about.

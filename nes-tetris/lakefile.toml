@@ -1,0 +1,61 @@
+name = "neslean"
+defaultTargets = ["NesLean", "sst", "lockstep", "bench"]
+# a runaway file stops with an error at 3 GB; at most 4 threads (LEAN_NUM_THREADS has no effect on lean itself)
+weakLeanArgs = ["-M3000", "-j4"]
+
+[[lean_lib]]
+name = "NesLean"
+globs = ["NesLean", "NesLean.*"]
+precompileModules = true
+
+[[lean_exe]]
+name = "sst"
+root = "tests.Sst"
+
+[[lean_exe]]
+name = "lockstep"
+root = "tests.Lockstep"
+
+[[lean_exe]]
+name = "bench"
+root = "tests.Bench"
+
+# theorems about particular files in local/ are the libraries Closed.NAME below, made by tools/gen.py; built on request only
+
+[[lean_exe]]
+name = "trace"
+root = "tests.Trace"
+
+[[lean_exe]]
+name = "benchat"
+root = "tests.BenchAt"
+
+[[lean_exe]]
+name = "segt"
+root = "tests.SegT"
+
+[[lean_exe]]
+name = "fillt"
+root = "tests.FillT"
+
+[[lean_exe]]
+name = "starts"
+root = "tests.Starts"
+
+# The theorem about the cartridge. Its files in Closed/Tetris are written by tools/gen.py, its data in local/Tetris by
+# tools/pack.cpp from your ROM and the movie; both are made by check.sh. The data files are declared as inputs, so that Lake checks again when they change.
+[[input_dir]]
+name = "dataTetris"
+path = "local/Tetris"
+filter = { extension = ["bin"] }
+
+[[lean_lib]]
+name = "Closed.Tetris"
+globs = ["Closed.Tetris.+"]
+needs = ["dataTetris"]
+
+[[lean_lib]]
+name = "Statement"
+
+[[lean_lib]]
+name = "StatementAll"
