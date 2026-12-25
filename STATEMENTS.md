@@ -2,7 +2,7 @@
 
 State of 25 December 2026. Everything here was made by AI agents (Claude). **No person has checked it yet.** No console or arcade machine was used.
 
-**TESTED** means: played in emulators, with controls; not proved. **PROVED (kernel only)** means: a proof about our model of the machine, every step checked by Lean. **PROVED (trusts compiler)**: the same, but some large computations ran as compiled code. Models were tested, not proved. If a sentence here and a file `Statement.lean` differ, that file counts.
+**TESTED** means: played in emulators, with controls; not proved. **SEARCHED** means: a program tried every choice in our model of the game; the model and the rules that shorten the search were tested, not proved. **PROVED (kernel only)** means: a proof about our model of the machine, every step checked by Lean. **PROVED (trusts compiler)**: the same, but some large computations ran as compiled code. Models were tested, not proved. If a sentence here and a file `Statement.lean` differ, that file counts.
 
 ## Pac-Man
 
@@ -57,6 +57,12 @@ Played on the same program (MAME set `pacman`), without the bug.
 | claim | label | main limit |
 |---|---|---|
 | A tool-assisted movie, changed from McHazard's published run, reaches the last knockdown 416 pictures (6.9 seconds) sooner in real time than that run, and is 26.6 seconds slower on the clocks of the game. | TESTED | McHazard's run puts the clocks of the game first. The larger part of the gain follows an idea of p0008874. American cartridge, revision PRG1, played in BizHawk 2.11.1; no console was tried with it. A faster movie probably can be made. |
+
+## Punch-Out!!, the fight against Tyson
+
+| claim | label | main limit |
+|---|---|---|
+| No fight against Tyson that ends before 1:58.61 (clock frame 2,383) was found in a full search of our model, and 1:58.61 can be reached. | SEARCHED | Not proved: the model and the rules that count situations as equal were tested only. American cartridge, revision PRG1; two starts searched, both by password. The time is the clock of the game. No console was used. No record: tool-assisted fights reached 1:58.61 long before us. |
 
 ## Barnstorming
 

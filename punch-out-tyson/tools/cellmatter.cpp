@@ -1,0 +1,17 @@
+// Does a cell of the compared state matter at all? States of the closed set in which it is not 0, played with it and with 0 in its place, every button, all luck, DEPTH pictures (random after the first):
+// different if the sets of outcomes differ, the cell itself left out. usage: cellmatter start.bin states depth cell[,cell]... ; by act of Tyson
+#include "../src/kdcanon.hpp"
+#include <set>
+#include <map>
+#include <string>
+#include <vector>
+static void fix(u8*r){ r[0x398]=r[0x399]=0x40; r[0x391]=r[0x392]=0x60; r[0x323]=1; r[0x324]=5; r[0x321]=r[0x322]=0; r[0x397]=0; r[0x390]=1; if(r[0x347]>8) r[0x347]=0xFF; }
+static void setclock(u8*r,int t){ long h=(long)t*1273; int fr=h&255; h>>=8; int sec=h/100; r[0x307]=fr; r[0x306]=h%100; r[0x305]=sec%10; r[0x304]=sec%60/10; r[0x302]=sec/60; r[0x311]=0xC0-sec; }
+int main(int c,char**v){ load_rom(ROMFILE); Rx::init(); static Nes n; n.power(0,0); bell(n,v[1]); static Rx m; m.from(n); u8 l0[1]; for(int i=0;i<3;i++) m.frame(INT[0],l0,0); initkey(m.ram); static u8 TP[2048]; memcpy(TP,m.ram,2048); u8 sp=m.s; fix(TP);
+  std::vector<std::vector<u8>> S; { FILE*f=fopen(v[2],"rb"); if(!f) return 1; std::vector<u8> z(1+KN); while(fread(z.data(),1,z.size(),f)==z.size()) S.push_back(z); fclose(f); } int depth=atoi(v[3]); u32 r=77; auto rnd=[&]{ r^=r<<13; r^=r>>17; r^=r<<5; return r; };
+  for(int g=4;g<c;g++){ std::vector<int> C; std::string nm=v[g]; for(char*q=strtok(strdup(v[g]),",");q;q=strtok(0,",")) C.push_back(strtol(q,0,16)); std::map<int,std::pair<long,long>> by,f; static u8 A[2048],B[2048],x[2048]; u8 k[MAXK];
+    for(auto&q:S){ memcpy(A,TP,2048); unpack(&q[1],A); fix(A); setclock(A,q[0]?1900:900); bool any=false; for(int a:C) any|=A[a]!=0; if(!any) continue; memcpy(B,A,2048); for(int a:C) B[a]=0; int act=A[0x90]&127; by[act].first++; bool diff=false; std::string live=(A[0x97]==0&&A[0x4A]==0)?"":""; f[act].first+= A[0x97]==0&&A[0x4A]==0;
+      for(int ii=0;ii<NINT&&!diff;ii++) for(int va=0;va<(A[0x4A]?2:1)&&!diff;va++){ std::set<std::string> o[2]; for(int s=0;s<2;s++){ u8 lk[24]; int nl=0; while(1){ memcpy(x,s?B:A,2048); if(x[0x4A]) x[0x4A]=va?1:3; m.load(x); m.s=sp; bool ok=m.frame(INT[ii],lk,nl); int used=m.usedluck; for(int z=nl;z<used;z++) lk[z]=0; std::string w="alarm"; if(ok){ memcpy(x,m.ram,2048); u8 h1=x[0x398],h2=x[0x391]; fix(x); canon(x); if(x[0x4A]) x[0x4A]=3; for(int a:C) if(a!=0x3E5||depth<0) x[a]=0; x[0x3E5]=0; pack(x,k); w.assign((char*)k,KN); w+=(char)h1; w+=(char)h2; } o[s].insert(w); int z=used-1; while(z>=0&&lk[z]+1>=m.opt[z]) z--; if(z<0) break; lk[z]++; nl=z+1; } } if(o[0]!=o[1]) diff=true; }
+      for(int w=0;w<60&&!diff&&depth>1;w++){ u8 X[2048],Y[2048]; memcpy(X,A,2048); memcpy(Y,B,2048); for(int t=0;t<depth&&!diff;t++){ u8 lk[24]; for(auto&l:lk) l=rnd()&1; int ii=rnd()%NINT; if(X[0x4A]) X[0x4A]=Y[0x4A]=rnd()%8?3:1; m.load(X); m.s=sp; bool o1=m.frame(INT[ii],lk,24); memcpy(X,m.ram,2048); m.load(Y); m.s=sp; bool o2=m.frame(INT[ii],lk,24); memcpy(Y,m.ram,2048); if(o1!=o2||X[0]!=Y[0]||X[0x398]!=Y[0x398]||X[0x391]!=Y[0x391]||X[0x90]!=Y[0x90]||X[0x50]!=Y[0x50]||X[0x93]!=Y[0x93]||X[0x53]!=Y[0x53]) diff=true; if(!o1||X[0]!=1||X[0x398]==0||X[0x391]==0) break; fix(X); fix(Y); } }
+      if(diff) by[act].second++; }
+    printf("%s:",nm.c_str()); long a=0,b=0; for(auto&p:by){ printf(" act %02X %ld/%ld",p.first,p.second.second,p.second.first); a+=p.second.first; b+=p.second.second; } printf("  | matters in %ld of %ld states; $97=0 and $4A=0:",b,a); for(auto&p:f) printf(" %02X:%ld",p.first,p.second.first); puts(""); fflush(stdout); } }

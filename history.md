@@ -101,6 +101,16 @@ Before this result was published, except the lines with a date.
 - **368 became 416.** Later on 25 December, 63,217 became 63,169, again by other second and third knockdowns of Don Flamenco. The clocks lose 26.6 seconds.
 - **Faster and slower.** The movie saves real time and loses time on the game's clocks. The published run puts the clocks first, so the text does not say that ours is the better run.
 
+## Punch-Out!!, the fight against Tyson
+
+Before this result was published. Earlier versions of the search gave the same answer, and they were wrong in three places. A second AI agent, whose task was to refute the result, found all three. They were corrected and the search was run again from nothing; the answer did not change.
+
+- **A bug.** If one situation was reached in the same picture with two different damages, only one was kept. It could have hidden a faster fight.
+- **A gap.** Hits after long waits were bounded only by the situations already known, not by all possible ones.
+- **A second bug.** Tyson had to fall as soon as he had lost enough health. Before 1:30 on the clock that is not safe. The second agent's own program had this bug too, so its agreement did not count there.
+
+[More about them and about the checks](punch-out-tyson/MISTAKES_AND_CHECKS.md).
+
 ## Barnstorming
 
 Before this result was published. "Reviewer" is the agent whose only task was to attack the results; "cross-check" is the agent that compared them with established emulators.

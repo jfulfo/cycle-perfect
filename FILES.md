@@ -121,6 +121,19 @@ A movie for BizHawk, built on the work of McHazard, see [THIRD_PARTY.md](THIRD_P
 |---|---:|---|---|
 | punch-out/movies/punch-out-real-time.bk2 | 38168 | 8a5b3bdb3aef81e193c0f79cf3217a6cc9a24497bc3032b173cc17583e4944c6 | the list of buttons |
 
+## Punch-Out!!, the fight against Tyson
+
+What the two runs of the search printed. The data files themselves come from the game and are not here.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| punch-out-tyson/results/p4all.log | 6392 | 4ffe2b09265d07280d8a99ba01ee207908ecf33f82b6066d366c5194e149655a | first run (cells left over from before the bell changed): all situations and all counts |
+| punch-out-tyson/results/p4.log | 16551 | 080f5b39261c59edc9c7ef77fd6ea5d12260b3e12d1423337886d6145474f51d | first run: the search for a fight that ends by clock frame 2,382 |
+| punch-out-tyson/results/p4_c3.log | 1287 | de610104d44d6b380bd6a5bccfdf8bd316c3d01e47ed4eba2cd7929c0b632403 | first run: asked for an end by 2,383, which it finds |
+| punch-out-tyson/results/runall.log | 7922 | da96e1df80ae70753dd541448ef7296a48e2f18c18000d8eecc959fc0b60be16 | second run (plain password bell, with the published files only): all situations and all counts |
+| punch-out-tyson/results/run.log | 18229 | c0f34a7dde0a7cd7427adaacc6131d61fa1f7a33952b728cd5d665c09ddef06e | second run: the output of `tools/repeat.sh`, with the search |
+| punch-out-tyson/results/run.sums | 1915 | 52076f488caa691ec281e01dd4d5ebce40c8d4ca1da33629c47af709fbef0611 | second run: number of records and checksums of its data files |
+
 ## Barnstorming
 
 The two movies that reach the bounds. The proof uses them in the form of `Barn/Movies.lean`, which `tools/movies.py` makes from the `.input` files.

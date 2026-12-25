@@ -1,0 +1,30 @@
+#define main look_main
+#include "look.cpp"
+#undef main
+#include <queue>
+// 1) is bounds.bin a valid lower bound for the lists? 2) my own search over the lists: does any line end by LIM?
+static std::vector<int> aT[2],aM[2]; // classes after a fall of Tyson / Mac, by part
+struct Nn{int t,c,X,f;}; static bool operator<(const Nn&a,const Nn&b){ return std::tie(a.t,a.c,a.X,a.f)<std::tie(b.t,b.c,b.X,b.f);}
+int main(int c,char**v){ cellorder(); seen=(std::atomic<u64>*)calloc(TN/64,8); loadall(); int part1=3227; auto P=[&](int k){return k>=part1?1:0;};
+ { auto s=slurp("set.rs"); long n[2][2]={},unk=0; std::set<int> q[2][2]; for(size_t i=0;i+196<=s.size();i+=196){ u8 b[193]; b[0]=s[i]; memcpy(b+1,&s[i+2],192); auto it=CL.find(num193(b)); int w=s[i+1],p=s[i]; n[w][p]++; if(it==CL.end())unk++; else q[w][p].insert(it->second); } for(int p=0;p<2;p++){ aT[p].assign(q[0][p].begin(),q[0][p].end()); aM[p].assign(q[1][p].begin(),q[1][p].end()); } printf("results of counts: Tyson fell %ld/%ld, Mac fell %ld/%ld (before/after 1:30), unknown %ld; classes %zu %zu %zu %zu\n",n[0][0],n[0][1],n[1][0],n[1][1],unk,aT[0].size(),aT[1].size(),aM[0].size(),aM[1].size()); }
+ // best.txt again
+ long badbest=0; for(int d=0;d<=96;d++){ int m[4]={1<<29,1<<29,1<<29,1<<29}; for(size_t k=0;k<BD.size();k++) m[2+P(k)]=std::min(m[2+P(k)],(int)BD[k][d]); for(int p=0;p<2;p++)for(int k:aT[p])m[p]=std::min(m[p],(int)BD[k][d]); if(m[0]!=up0[d]||m[1]!=up1[d]||m[2]!=be0[d]||m[3]!=be1[d]){ if(badbest++<3)printf("best.txt differs at %d: mine %d %d %d %d file %d %d %d %d\n",d,m[0],m[1],m[2],m[3],up0[d],up1[d],be0[d],be1[d]); } } printf("best.txt: %ld of 97 lines differ\n",badbest);
+ std::vector<std::array<int,97>> mac(2); for(int p=0;p<2;p++)for(int d=0;d<97;d++){ int m=1<<29; for(int k:aM[p])m=std::min(m,(int)BD[k][d]); mac[p][d]=m; }
+ long chk=0,viol=0,eq=0,side=0,unk=0,bigd=0,tail=0,zero=0; for(size_t k=0;k<BD.size();k++){ auto it=LI.find(k); if(it==LI.end()){printf("class %zu without a list\n",k);continue;} auto&q=it->second; if(BD[k][0]!=0)zero++; int p=P(k); for(auto&e:q.e){ if(e.cls==-2)unk++; if(e.dm>5)bigd++; if(e.cls>=0&&P(e.cls)!=p)side++; if(e.fr<=0&&e.dm>=0)zero++; } for(int d=1;d<=96;d++){ int m=1<<29; for(auto&e:q.e){ if(e.fr>=q.cut)continue; int r=e.dm<0? e.fr+mac[p][d]: e.fr+(d-e.dm<=0?0:e.cls>=0?(int)BD[e.cls][d-e.dm]:0); m=std::min(m,r); } int tl=q.cut+(p?be1:be0)[clp(d-5)]; if(d<=5)tl=q.cut; m=std::min(m,tl); chk++; if(BD[k][d]>m){ if(viol++<5)printf("BOUND TOO HIGH: class %zu damage %d file %d from the lists %d (list cut %d)\n",k,d,BD[k][d],m,q.cut); } if(BD[k][d]==m){eq++; if(m==tl)tail++;} } }
+ printf("bounds.bin against the lists: %ld numbers, too high %ld, equal %ld (of these by the cut of the list %ld); entries with unknown class %ld, damage over 5: %ld, other side of 1:30: %ld, zero-length %ld\n",chk,viol,eq,tail,unk,bigd,side,zero);
+ for(int a=1;a<c;a++){ int LIM=atoi(v[a]); std::set<Nn> Q; std::map<Nn,Nn> from; long nodes=0,ends=0,unres=0,cutn=0,nolist=0; int bestend=1<<29; Nn endn{}; std::map<std::string,long> why;
+  int st=-1; { auto s=slurp("fight.start"); st=CL[num193(&s[0])]; }
+  auto bound=[&](const Nn&n){ return P(n.c)? n.t+BD[n.c][n.X]+R(n.f): endbound(n.c,n.t,n.X,n.f); };
+  auto push=[&](Nn n,const Nn&fr){ if(P(n.c)!=(n.t>=1810)) why["class on the wrong side of 1:30"]++; if(bound(n)>LIM){cutn++;return;} if(!from.count(n)){ from[n]=fr; Q.insert(n);} };
+  Nn s0{0,st,96,0}; { int o=v[0]?0:0; (void)o; } s0.t=getenv("T0")?atoi(getenv("T0")):3; printf("limit %d: start class %d at frame %d, bound %d\n",LIM,st,s0.t,bound(s0)); push(s0,s0);
+  auto hit=[&](const Nn&n,int t,int dm,int cls){ if(t>LIM)return; int p=t>=1810; if(dm<0){ for(int k:aM[p])push({t,k,n.X,n.f},n); return; } if(dm>=n.X){ if(n.f==2){ ends++; if(t<bestend){bestend=t;endn=n;} } else for(int k:aT[p])push({t,k,n.f==0?56:40,n.f+1},n); if(cls>=0)push({t,cls,1,n.f},n); } else if(cls>=0)push({t,cls,n.X-dm,n.f},n); else why["unknown class"]++; };
+  while(!Q.empty()){ Nn n=*Q.begin(); Q.erase(Q.begin()); nodes++; int p=P(n.c); if(getenv("DUMP")){ static FILE*df=fopen(getenv("DUMP"),"w"); fprintf(df,"%d %d %d %d\n",n.c,n.t,n.X,n.f); fflush(df);}  auto rest=[&](int u){ // least end if the next hit comes at frame u or later
+      int X=n.X-5; if(u>=1810){ if(X<=0) return u+R(n.f); return u+be1[X]+R(n.f); } if(X<=0){ if(n.f==2)return u; return endb([&](int d){return up0[d];},u,n.f==0?56:40,n.f+1,true); } return endb([&](int d){return be0[d];},u,X,n.f,false); };
+    if(p){ auto&q=LI[n.c]; for(auto&e:q.e) if(e.fr<q.cut)hit(n,n.t+e.fr,e.dm,e.cls); if(rest(n.t+q.cut)<=LIM){unres++;why["after 1:30: list too short"]++;} }
+    else { int to=1810-n.t; auto it=XL.find({n.c,0xffff}); auto ix=XL.find({n.c,to}); 
+      // hits before 1:30
+      int cov=0; if(n.c==st&&it==XL.end()){ auto&q=LI[st]; for(auto&e:q.e)if(e.fr<q.cut&&e.fr<to)hit(n,n.t+e.fr,e.dm,e.cls); cov=q.cut; why["start: list of first arrivals used"]++; }
+      else if(it!=XL.end()){ for(auto&e:it->second.e)if(e.fr<it->second.cut&&e.fr<to)hit(n,n.t+e.fr,e.dm,e.cls); cov=it->second.cut; } else { why["before 1:30: no 'all' list"]++; }
+      if(ix!=XL.end()){ for(auto&e:ix->second.e)if(e.fr<ix->second.cut&&(e.fr>=to||e.fr>=cov))hit(n,n.t+e.fr,e.dm,e.cls); if(ix->second.cut>cov) cov=ix->second.cut; } else if(cov>to) cov=to; 
+      if(rest(n.t+cov)<=LIM){ unres++; char t[120]; snprintf(t,120,"next hit at frame %s%d or later not covered (%s crossing list)",cov+n.t<1810?"before 1:30, ":"",n.t+cov,ix==XL.end()?"no":"with"); why[t]++; } } }
+  printf("  lines kept %ld, cut by their bound %ld, ends found %ld, least end %d, not covered %ld\n",nodes,cutn,ends,ends?bestend:-1,unres); int z=0; for(auto&w:why)if(z++<15)printf("    %s: %ld\n",w.first.c_str(),w.second); if(ends){ std::vector<Nn> w; Nn q=endn; for(int i=0;i<100;i++){ w.push_back(q); Nn u=from[q]; if(!(u<q)&&!(q<u))break; q=u; } printf("  line of the least end:"); for(size_t i=w.size();i--;)printf(" %d/%d/%d",w[i].t,w[i].X,w[i].f); printf(" end %d\n",bestend); } } }

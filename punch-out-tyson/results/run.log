@@ -1,0 +1,230 @@
+1090
+2147 places seen in random play; 7116 instructions in 2408 blocks
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+commit , changed files: 0
+round 2: 48752 knockdown pictures, COMPLETE: 14460116 states, 672 resume states
+COMPLETE after 2 rounds: all 75057105, after 1:30 59795939, hit states 35252
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+commit , changed files: 0, ALLBASE local/runall, HASHSEED none
+  counts: 48752 knockdown states; resume states: 32 32 after Tyson down, 24 48 after Mac down {'phase 0 Tyson up with 40': 32, 'phase 0 Tyson up with 56': 32, 'phase 0 Tyson up with 64': 32, 'phase 0 Tyson up with 72': 32, 'phase 0 Tyson up with 80': 32, 'phase 0 Tyson up with 88': 32, 'phase 0 Mac down': 96, 'phase 1 Tyson up with 40': 32, 'phase 1 Tyson up with 56': 32, 'phase 1 Tyson up with 64': 32, 'phase 1 Tyson up with 72': 32, 'phase 1 Tyson up with 80': 32, 'phase 1 Tyson up with 88': 32, 'phase 1 Mac down': 192}
+complete set: 35252 hit states, 35389 with the states after counts and the start
+  merged: 35389 new states, now 35389 states in 6555 classes
+  classes: 6554 lists
+  classes, long: 5060 lists
+  where the bound decides, margin 60: 90 lists
+  where the bound decides, margin 120: 53 lists
+  where the bound decides, margin 60: 41 lists
+  where the bound decides, margin 120: 102 lists
+  where the bound decides, margin 60: 10 lists
+  where the bound decides, margin 120: 54 lists
+  where the bound decides, margin 60: 22 lists
+  where the bound decides, margin 120: 56 lists
+  where the bound decides, margin 60: 18 lists
+  where the bound decides, margin 120: 56 lists
+  where the bound decides, margin 60: 17 lists
+  where the bound decides, margin 120: 54 lists
+  where the bound decides, margin 60: 17 lists
+  where the bound decides, margin 120: 53 lists
+  where the bound decides, margin 60: 17 lists
+  where the bound decides, margin 120: 52 lists
+  where the bound decides, margin 60: 17 lists
+  where the bound decides, margin 120: 51 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 15 lists
+  where the bound decides, margin 120: 51 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 13 lists
+  where the bound decides, margin 120: 51 lists
+  where the bound decides, margin 60: 12 lists
+  where the bound decides, margin 120: 51 lists
+  where the bound decides, margin 60: 12 lists
+  where the bound decides, margin 120: 52 lists
+  where the bound decides, margin 240: 50 lists
+  where the bound decides, margin 60: 11 lists
+  where the bound decides, margin 120: 52 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 9 lists
+  where the bound decides, margin 120: 29 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 52 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 2 lists
+  where the bound decides, margin 120: 52 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 52 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 10 lists
+  where the bound decides, margin 120: 51 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 51 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 8 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 53 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 51 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 52 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 27 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 2 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 5 lists
+  where the bound decides, margin 60: 4 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 240: 1 lists
+  where the bound decides, margin 60: 3 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 60: 1 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 60 lists
+  where the bound decides, margin 120: 84 lists
+  where the bound decides, margin 120: 56 lists
+  where the bound decides, margin 120: 67 lists
+  where the bound decides, margin 120: 67 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 50 lists
+  where the bound decides, margin 120: 32 lists
+  where the bound decides, margin 120: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 1: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  1 situations, Mac down used 0 times, enough damage but still up 0 times, best end None; lists missing: 1 all, 0 crossing; OPEN beyond the cut 0 {}
+  all arrival frames: 1 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 2: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  7 situations, Mac down used 2 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 1 {(0, 151): 1}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 3: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  19 situations, Mac down used 2 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 7 {(0, 151): 1, (0, 34): 6}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 4: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  31 situations, Mac down used 38 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 7 {(0, 151): 1, (0, 34): 6}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 5: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  43 situations, Mac down used 38 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 19 {(0, 151): 1, (0, 34): 18}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 6: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  55 situations, Mac down used 74 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 19 {(0, 151): 1, (0, 34): 18}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 7: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  67 situations, Mac down used 74 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 27 {(0, 151): 1, (0, 34): 26}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 8: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  79 situations, Mac down used 98 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 33 {(0, 151): 1, (0, 34): 26, (0, 83): 6}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 9: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  91 situations, Mac down used 98 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 45 {(0, 151): 1, (0, 34): 38, (0, 83): 6}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 10: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  103 situations, Mac down used 134 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 51 {(0, 151): 1, (0, 34): 38, (0, 83): 6, (0, 84): 6}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 11: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  115 situations, Mac down used 134 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 63 {(0, 151): 1, (0, 34): 50, (0, 83): 6, (0, 84): 6}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 12: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  127 situations, Mac down used 146 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 73 {(0, 151): 1, (0, 34): 50, (0, 83): 6, (0, 84): 6, (0, 78): 10}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 13: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  139 situations, Mac down used 146 times, enough damage but still up 0 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 85 {(0, 151): 1, (0, 34): 62, (0, 83): 6, (0, 84): 6, (0, 78): 10}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 14: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  235 situations, Mac down used 254 times, enough damage but still up 60 times, best end None; lists missing: 2 all, 0 crossing; OPEN beyond the cut 129 {(0, 151): 1, (0, 34): 94, (0, 83): 6, (0, 84): 6, (0, 78): 10, (0, 79): 12}
+  all arrival frames: 2 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 15: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  377 situations, Mac down used 416 times, enough damage but still up 120 times, best end None; lists missing: 0 all, 6 crossing; OPEN beyond the cut 177 {(0, 151): 1, (0, 34): 136, (0, 83): 6, (0, 84): 6, (0, 78): 10, (0, 79): 12, (0, 140): 6}
+  merged near 1:30: 16 new, now 16 states with their distance in 4 classes
+  counts: 50864 knockdown states; resume states: 2 2 after Tyson down, 24 48 after Mac down {'phase 0 Tyson up with 40': 32, 'phase 0 Tyson up with 56': 32, 'phase 0 Tyson up with 64': 32, 'phase 0 Tyson up with 72': 32, 'phase 0 Tyson up with 80': 32, 'phase 0 Tyson up with 88': 32, 'phase 0 Mac down': 96, 'phase 1 Tyson up with 40': 36, 'phase 1 Tyson up with 56': 36, 'phase 1 Tyson up with 64': 36, 'phase 1 Tyson up with 72': 36, 'phase 1 Tyson up with 80': 36, 'phase 1 Tyson up with 88': 36, 'phase 1 Mac down': 192}
+  lower bounds grow with the time: 1371456 values looked at
+round 16: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  377 situations, Mac down used 416 times, enough damage but still up 120 times, best end None; lists missing: 0 all, 10 crossing; OPEN beyond the cut 177 {(0, 151): 1, (0, 34): 136, (0, 83): 6, (0, 84): 6, (0, 78): 10, (0, 79): 12, (0, 140): 6}
+  crossing 1:30: 10 lists
+  counts: 55520 knockdown states; resume states: 2 2 after Tyson down, 24 48 after Mac down {'phase 0 Tyson up with 40': 36, 'phase 0 Tyson up with 56': 36, 'phase 0 Tyson up with 64': 36, 'phase 0 Tyson up with 72': 36, 'phase 0 Tyson up with 80': 36, 'phase 0 Tyson up with 88': 36, 'phase 0 Mac down': 144, 'phase 1 Tyson up with 40': 40, 'phase 1 Tyson up with 56': 40, 'phase 1 Tyson up with 64': 40, 'phase 1 Tyson up with 72': 40, 'phase 1 Tyson up with 80': 40, 'phase 1 Tyson up with 88': 40, 'phase 1 Mac down': 240}
+  lower bounds grow with the time: 1371456 values looked at
+round 17: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  377 situations, Mac down used 422 times, enough damage but still up 120 times, best end None; lists missing: 0 all, 0 crossing; OPEN beyond the cut 181 {(0, 151): 1, (0, 34): 140, (0, 83): 6, (0, 84): 6, (0, 78): 10, (0, 79): 12, (0, 140): 6}
+  larger margin 30 for 27 states
+  all: 23 lists
+  crossing: 4 lists
+  lower bounds grow with the time: 1371456 values looked at
+round 18: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  377 situations, Mac down used 605 times, enough damage but still up 120 times, best end None; lists missing: 0 all, 0 crossing; OPEN beyond the cut 22 {(0, 50): 22}
+  larger margin 60 for 6 states
+  all: 2 lists
+  crossing: 4 lists
+  counts: 55952 knockdown states; resume states: 2 2 after Tyson down, 24 48 after Mac down {'phase 0 Tyson up with 40': 36, 'phase 0 Tyson up with 56': 36, 'phase 0 Tyson up with 64': 36, 'phase 0 Tyson up with 72': 36, 'phase 0 Tyson up with 80': 36, 'phase 0 Tyson up with 88': 36, 'phase 0 Mac down': 144, 'phase 1 Tyson up with 40': 40, 'phase 1 Tyson up with 56': 40, 'phase 1 Tyson up with 64': 40, 'phase 1 Tyson up with 72': 40, 'phase 1 Tyson up with 80': 40, 'phase 1 Tyson up with 88': 40, 'phase 1 Mac down': 288}
+  lower bounds grow with the time: 1371456 values looked at
+round 19: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  377 situations, Mac down used 729 times, enough damage but still up 120 times, best end None; lists missing: 0 all, 0 crossing; OPEN beyond the cut 4 {(0, 80): 4}
+  larger margin 120 for 4 states
+  crossing: 4 lists
+  counts: 91868 knockdown states; resume states: 2 2 after Tyson down, 24 48 after Mac down {'phase 0 Tyson up with 40': 36, 'phase 0 Tyson up with 56': 36, 'phase 0 Tyson up with 64': 36, 'phase 0 Tyson up with 72': 36, 'phase 0 Tyson up with 80': 36, 'phase 0 Tyson up with 88': 36, 'phase 0 Mac down': 144, 'phase 1 Tyson up with 40': 44, 'phase 1 Tyson up with 56': 44, 'phase 1 Tyson up with 64': 44, 'phase 1 Tyson up with 72': 44, 'phase 1 Tyson up with 80': 44, 'phase 1 Tyson up with 88': 44, 'phase 1 Mac down': 384}
+  lower bounds grow with the time: 1371456 values looked at
+round 20: 3227 hit states before, 3328 after 1:30; 96 from the bell 1042, 56 up 637, 40 up 455; after 1:30: 40 up 731, 40 best 667; lower estimate 2300
+  377 situations, Mac down used 969 times, enough damage but still up 120 times, best end None; lists missing: 0 all, 0 crossing; OPEN beyond the cut 0 {}
+NO END BY FRAME 2382 (hits and falls after any wait included)

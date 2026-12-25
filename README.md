@@ -75,6 +75,12 @@ The idea is Kosmic's, and the way to hold the barrels back was public before. Th
 
 [All about it](punch-out/README.md) | [the movie](punch-out/movies/punch-out-real-time.bk2)
 
+### NES Mike Tyson's Punch-Out!!: no Tyson fight faster than 1:58.61 found in a full search
+
+**No faster Tyson fight was found in a full search of our model: none ends before 1:58.61 on the clock of the game, and 1:58.61 can be reached.** Status: SEARCHED, not proved. Tool-assisted fights reached this time long before us, so it is no record. All of this was done in emulators and in programs made from the game's code, for the American cartridge, revision PRG1. The model and the rules that count situations as equal were tested, not proved.
+
+[All about it](punch-out-tyson/README.md) | [mistakes and checks](punch-out-tyson/MISTAKES_AND_CHECKS.md)
+
 ### Barnstorming on the Atari 2600: how early game 1 can be finished
 
 **Not before movie frame 912, and not with a movie of 833 frames or fewer; both limits are reached.** Status: PROVED (kernel only), for our model of the console. Assumed: the plane touches things where our tables say so (compared with one other emulator, not with a console), keys hold still within a frame, no Reset in frame 0, no Select.

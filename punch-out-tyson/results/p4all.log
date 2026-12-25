@@ -1,0 +1,95 @@
+local/p4all.rs: 0 states
+layer 0: 1 states, all 3 (after 1:30: 1), hit states 0, Mac down 0, 0s
+layer 1: 2 states, all 6 (after 1:30: 3), hit states 0, Mac down 0, 0s
+layer 178: 69610 states, all 2835945 (after 1:30: 2330355), hit states 1426, Mac down 26208, 15s
+layer 197: 183567 states, all 5420505 (after 1:30: 4515751), hit states 2670, Mac down 59376, 31s
+layer 235: 76213 states, all 8434679 (after 1:30: 7092828), hit states 3360, Mac down 106680, 46s
+layer 259: 189049 states, all 11130731 (after 1:30: 9301594), hit states 5360, Mac down 190968, 61s
+layer 270: 246122 states, all 13588960 (after 1:30: 11329512), hit states 6524, Mac down 190968, 77s
+layer 281: 183780 states, all 15996963 (after 1:30: 13374933), hit states 7640, Mac down 277608, 92s
+layer 296: 225450 states, all 18880784 (after 1:30: 15791747), hit states 9070, Mac down 340632, 107s
+layer 304: 237719 states, all 20778103 (after 1:30: 17346638), hit states 10048, Mac down 361272, 123s
+layer 313: 258246 states, all 23073135 (after 1:30: 19203703), hit states 11247, Mac down 411672, 138s
+layer 323: 237933 states, all 25580849 (after 1:30: 21218381), hit states 12432, Mac down 413184, 153s
+layer 334: 234573 states, all 28104433 (after 1:30: 23268295), hit states 13224, Mac down 423180, 169s
+layer 345: 205778 states, all 30556833 (after 1:30: 25254425), hit states 14260, Mac down 532002, 184s
+layer 366: 165852 states, all 33827255 (after 1:30: 27884803), hit states 15466, Mac down 685476, 199s
+layer 378: 223067 states, all 36322068 (after 1:30: 29855234), hit states 16352, Mac down 685476, 216s
+layer 391: 163900 states, all 38927391 (after 1:30: 31901994), hit states 16892, Mac down 732396, 231s
+layer 426: 92667 states, all 43100840 (after 1:30: 35265831), hit states 17092, Mac down 1036644, 246s
+layer 456: 106279 states, all 45756870 (after 1:30: 37323304), hit states 18200, Mac down 1168140, 262s
+layer 471: 216733 states, all 48055896 (after 1:30: 39080632), hit states 19970, Mac down 1207140, 277s
+layer 478: 304030 states, all 50138866 (after 1:30: 40700779), hit states 21308, Mac down 1252140, 293s
+layer 485: 326403 states, all 52386610 (after 1:30: 42442882), hit states 22652, Mac down 1259940, 309s
+layer 492: 307646 states, all 54596921 (after 1:30: 44148945), hit states 23888, Mac down 1267740, 325s
+layer 500: 236021 states, all 56665023 (after 1:30: 45733906), hit states 24920, Mac down 1277340, 341s
+layer 511: 204607 states, all 59018622 (after 1:30: 47529032), hit states 26240, Mac down 1277340, 357s
+layer 524: 190002 states, all 61515503 (after 1:30: 49439132), hit states 27800, Mac down 1277340, 372s
+layer 537: 186472 states, all 63951379 (after 1:30: 51302200), hit states 29360, Mac down 1290636, 388s
+layer 551: 186518 states, all 66562163 (after 1:30: 53296528), hit states 31040, Mac down 1290636, 404s
+layer 563: 182753 states, all 68767802 (after 1:30: 54984310), hit states 32480, Mac down 1290636, 420s
+layer 577: 174641 states, all 71267327 (after 1:30: 56903109), hit states 33920, Mac down 1290636, 435s
+layer 594: 122062 states, all 73878591 (after 1:30: 58923152), hit states 35090, Mac down 1290636, 451s
+CLOSED after 710 layers
+SAVED at layer 710
+knockdown pictures 48752, of these with $36 outside 1..7F 4331904; script rule used in 556682 states
+all 75048657, after 1:30 59789155, hit states 35252
+22584 knockdown states
+picture 0: 22584 states, all 22584, resume states 0
+picture 50: 4832 states, all 317872, resume states 0
+picture 100: 4832 states, all 559472, resume states 0
+picture 150: 4832 states, all 801072, resume states 0
+picture 200: 4832 states, all 1042672, resume states 0
+picture 250: 44576 states, all 2180736, resume states 0
+picture 300: 25302 states, all 3440762, resume states 0
+picture 350: 26206 states, all 4662358, resume states 0
+picture 400: 27228 states, all 5931852, resume states 144
+picture 450: 29872 states, all 7268168, resume states 144
+picture 500: 21168 states, all 8711520, resume states 144
+picture 550: 12320 states, all 9905628, resume states 144
+picture 600: 13916 states, all 10533178, resume states 528
+picture 650: 12232 states, all 11182014, resume states 672
+picture 700: 8776 states, all 11776190, resume states 672
+picture 750: 8776 states, all 12214990, resume states 672
+picture 800: 8776 states, all 12653790, resume states 672
+picture 850: 8776 states, all 13092590, resume states 672
+picture 900: 8776 states, all 13531390, resume states 672
+picture 950: 8776 states, all 13970190, resume states 672
+picture 1000: 8776 states, all 14408990, resume states 672
+picture 1050: 5320 states, all 14681758, resume states 672
+picture 1100: 5320 states, all 14947758, resume states 672
+picture 1150: 5320 states, all 15213758, resume states 672
+picture 1200: 5320 states, all 15479758, resume states 672
+picture 1250: 5320 states, all 15745758, resume states 672
+picture 1300: 5320 states, all 16011758, resume states 672
+picture 1350: 5320 states, all 16277758, resume states 672
+picture 1400: 5320 states, all 16543758, resume states 672
+picture 1450: 5320 states, all 16809758, resume states 672
+COMPLETE: 17053148 states, 672 resume states
+  Mac down, phase 0: Tyson 64 Mac 40: 24 states
+  Mac down, phase 0: Tyson 64 Mac 64: 24 states
+  Mac down, phase 0: Tyson 64 Mac 80: 24 states
+  Mac down, phase 0: Tyson 64 Mac 96: 24 states
+  Mac down, phase 1: Tyson 64 Mac 40: 48 states
+  Mac down, phase 1: Tyson 64 Mac 64: 48 states
+  Mac down, phase 1: Tyson 64 Mac 80: 48 states
+  Mac down, phase 1: Tyson 64 Mac 96: 48 states
+  Tyson down, phase 0: Tyson 40 Mac 96: 32 states
+  Tyson down, phase 0: Tyson 56 Mac 96: 32 states
+  Tyson down, phase 0: Tyson 64 Mac 48: 32 states
+  Tyson down, phase 0: Tyson 72 Mac 48: 32 states
+  Tyson down, phase 0: Tyson 80 Mac 48: 32 states
+  Tyson down, phase 0: Tyson 88 Mac 48: 32 states
+  Tyson down, phase 1: Tyson 40 Mac 96: 32 states
+  Tyson down, phase 1: Tyson 56 Mac 96: 32 states
+  Tyson down, phase 1: Tyson 64 Mac 48: 32 states
+  Tyson down, phase 1: Tyson 72 Mac 48: 32 states
+  Tyson down, phase 1: Tyson 80 Mac 48: 32 states
+  Tyson down, phase 1: Tyson 88 Mac 48: 32 states
+  special 253: 5320
+goes on at layer 710 with 75048657 states
+local/p4all.rs: 672 states
+CLOSED after 748 layers
+SAVED at layer 748
+knockdown pictures 48752, of these with $36 outside 1..7F 0; script rule used in 8448 states
+all 75057105, after 1:30 59795939, hit states 35252

@@ -11,7 +11,7 @@ under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). **We changed it
 ## What this is not
 
 - **The two runs have different aims.** McHazard writes that the published run "aims for in-game time, then real time". Ours gives up 26.6 seconds on the game's clocks for 6.9 seconds of real time. By McHazard's first aim, the published run is the better one.
-- **It is not shown that nothing faster exists**, by either way of counting. There is no lower bound for the whole game, and a faster run probably can be made (see [Earlier work](#earlier-work)).
+- **It is not shown that nothing faster exists**, by either way of counting. There is no lower bound for the whole game, and a faster run probably can be made (see [Earlier work](#earlier-work)). For the fight against Mike Tyson alone, a full search of our model found none that ends before 1:58.61 (1:58.50 in the memory), the time that this fight has here: [the search](../punch-out-tyson/README.md).
 - **It is about one cartridge**, the American *Mike Tyson's Punch-Out!!*, revision PRG1. The European version with Mr. Dream has published tool-assisted fights that are faster, for example [the run by yellowdice](https://tasvideos.org/6563M), whose last fight is listed at 1:58.00.
 - **No real console was tried** with our movie. The published run is marked as verified on a console; this says nothing about our changes.
 - No person has checked this result so far.

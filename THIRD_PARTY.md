@@ -68,6 +68,12 @@ with adapted buttons. The author line in the file says so. McHazard has not endo
 
 **The game.** No ROM is included. The movie is a list of button presses. Mike Tyson's Punch-Out!! is a trademark of its owner; the name is used only to say what the result is about.
 
+## Punch-Out!!, the fight against Tyson
+
+**Named, not copied.** The times of others on the page are quoted from the pages that it links. The published fight by McHazard was played for comparison and is not in that folder. The search, the second program and their two emulators are our own.
+
+**The game.** No ROM is included. The search builds its program from your own copy of the game; the folders `build/` and `local/` then hold parts of it, and git ignores them.
+
 ## Barnstorming
 
 **The two Barnstorming movies** in `barnstorming/runs/` started from the [published run](https://tasvideos.org/7518S) by ShesChardcore and MrWint. The content of TASVideos is under

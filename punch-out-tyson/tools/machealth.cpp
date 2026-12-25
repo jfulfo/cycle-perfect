@@ -1,0 +1,20 @@
+// Does the search allow for every value of Mac's health? It tries each picture with full health (60) and with the last point (1); and, when Tyson falls, with 60 and 30.
+// Here: states of the closed set, every button, every luck, every health of Mac from 1 to 60 (hex). Each outcome (whole memory but the health itself, its bar, stack and scratch) must be one of the
+// outcomes with 60 or with 1 (if Tyson falls in it: with 60 or 30). usage: machealth start.bin states number seed. CTL=1: only 60 counts (must fail). CTL=2: Tyson's fall without 30 (must fail).
+#include "../src/kdcanon.hpp"
+#include <set>
+#include <map>
+#include <string>
+#include <vector>
+static void fix(u8*r){ r[0x398]=r[0x399]=0x40; r[0x391]=r[0x392]=0x60; r[0x323]=1; r[0x324]=5; r[0x321]=r[0x322]=0; r[0x397]=0; r[0x390]=1; if(r[0x347]>8) r[0x347]=0xFF; }
+static void setclock(u8*r,int t){ long h=(long)t*1273; int fr=h&255; h>>=8; int sec=h/100; r[0x307]=fr; r[0x306]=h%100; r[0x305]=sec%10; r[0x304]=sec%60/10; r[0x302]=sec/60; r[0x311]=0xC0-sec; }
+int main(int c,char**v){ load_rom(ROMFILE); Rx::init(); static Nes n; n.power(0,0); bell(n,v[1]); static Rx m; m.from(n); u8 l0[1]; for(int i=0;i<3;i++) m.frame(INT[0],l0,0); initkey(m.ram); static u8 TP[2048]; memcpy(TP,m.ram,2048); u8 sp=m.s; fix(TP);
+  int ctl=getenv("CTL")?atoi(getenv("CTL")):0; std::vector<std::vector<u8>> S; { FILE*f=fopen(v[2],"rb"); if(!f) return 1; std::vector<u8> z(1+KN); while(fread(z.data(),1,z.size(),f)==z.size()) S.push_back(z); fclose(f); } u32 r=atoi(v[4])*2654435761u+1; auto rnd=[&]{ r^=r<<13; r^=r>>17; r^=r<<5; return r; };
+  long states=0,groups=0,hurt=0,runs=0,badn=0,falls=0,tf=0,alarmdiff=0; std::map<std::string,long> why;
+  static u8 b[2048],x[2048]; for(int i=0;i<atoi(v[3]);i++){ const auto&q=S[rnd()%S.size()]; memcpy(b,TP,2048); unpack(&q[1],b); fix(b); setclock(b,q[0]?1900:900); states++;
+    for(int ty=0;ty<2;ty++) for(int va=0;va<(b[0x4A]?2:1);va++) for(int ii=0;ii<NINT;ii++){ groups++; bool moved=false,tyf=false; int runsfall=0;
+      auto outs=[&](int h){ std::set<std::string> o; u8 lk[24]; int nl=0; while(1){ memcpy(x,b,2048); if(x[0x4A]) x[0x4A]=va?1:3; x[0x391]=x[0x392]=x[0x393]=h; if(ty) x[0x398]=x[0x399]=1; m.load(x); m.s=sp; bool ok=m.frame(INT[ii],lk,nl); int used=m.usedluck; for(int z=nl;z<used;z++) lk[z]=0; runs++;
+          std::string s; if(!ok){ s="alarm"+std::to_string(m.bad); } else { memcpy(x,m.ram,2048); if(x[0x391]!=h) moved=true; if(x[0x391]==0) runsfall++; if(ty&&x[0x398]==0) tyf=true; u8 fell=x[0x391]==0; for(int a:{0x391,0x392,0x393,0x394,0x395,0x396,0x397}) x[a]=0; x[0x391]=fell; memset(x+0x100,0,0x200); memset(x+0xE0,0,16); x[0xF0]=0; s.assign((char*)x,2048); } o.insert(s); int z=used-1; while(z>=0&&lk[z]+1>=m.opt[z]) z--; if(z<0) break; lk[z]++; nl=z+1; } return o; };
+      std::set<std::string> A=outs(0x60); if(ctl!=1){ for(auto&s:outs(1)) A.insert(s); } std::set<std::string> F; /* Tyson falls: only the outcomes with 60 and 30, as in tools/clos2.cpp */ if(ty){ F=outs(0x60); if(ctl!=2) for(auto&s:outs(0x30)) F.insert(s); } bool all=moved||tyf; if(moved) hurt++; if(runsfall) falls++; if(tyf) tf++;
+      for(int h=1;h<=0x60;h++){ if(!all&&h!=0x5F&&h!=0x2F&&h!=0x10&&h!=2) continue; /* health is not touched in this picture with this button: four values only */ for(auto&s:outs(h)) { const auto&G= ty&&s.size()==2048&&s[0x398]==0 ? F : A; if(G.count(s)) continue; badn++; std::string w="health "+std::string(h<16?"01-0F":h<0x30?"10-2F":"30-60")+(ty?" Tyson at 1":""); if(s.size()==2048){ int best=9999; std::string bd; for(auto&t:G) if(t.size()==2048){ int d=0; std::string e; for(int a=0;a<2048;a++) if(s[a]!=t[a]){ d++; if(d<9){ char g[8]; sprintf(g," %03X",a); e+=g; } } if(d<best){ best=d; bd=e; } } w+=" cells"+bd; } else w+=" "+s; why[w]++; } } } }
+  printf("states %ld, pictures with one button %ld (Mac's health touched in %ld, Mac falls in %ld, Tyson falls in %ld), pictures played %ld, OUTCOMES NOT ALLOWED %ld\n",states,groups,hurt,falls,tf,runs,badn); int j=0; for(auto&w:why) if(j++<8) printf("  %ld x %s\n",w.second,w.first.c_str()); }
