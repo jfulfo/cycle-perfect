@@ -60,3 +60,12 @@ The proof reads them.
 | gameboy-tetris/movies/tetris-loop.gbfm | 1286224 | ceefb592693e56a4105fa7c6a90a197564f8b62e09ae51c410590da7ed05a61c | the list of buttons |
 | gameboy-tetris/tables/edges.txt | 93810 | d1dc8b48dba7410954b838479fffdf09f35852c9c49efecf92ab40a9f3dc9b9c | waiting times, input phases and changes of the divider, measured by running the game |
 | gameboy-tetris/tables/cover.txt | 157017 | 4f409787db8fd50881f667b20c1e40cf63e1f3c7fbc26a4c4411ad07dc5e4ed3 | which two resets serve each divider value |
+
+## Donkey Kong 22-6
+
+Recordings for MAME 0.289. The proof does not use them. It makes its tables from your own ROM, so they are not in this repository.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| donkey-kong-22-6/recording/power-on_22-6_seven.inp | 2055736 | bb74fe5a7d5a8a0250962f7e8e7a84de39f34e4dca1d69997ad3f27769953fea | recording |
+| donkey-kong-22-6/recording/power-on_22-6_seven_second.inp | 2047954 | 03361a0ebcfe6a4b1aa1e607fddc8b18a5b218b519206d0b52bd2ce23767717a | recording |

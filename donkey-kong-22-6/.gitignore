@@ -1,0 +1,9 @@
+/rom/*
+!/rom/README.md
+/private/
+/bin/
+/lean/.lake/
+/lean/DK/Seg/
+/lean/DK/Tab/
+/tests/data/
+*.bin

@@ -1,0 +1,66 @@
+ROM bytes used by the proof (made by lean/CovMain.lean). run = bytes of executed instructions; read = data bytes whose change alters a result.
+J and R are the 32 exact pieces, X the timer, the others the certificates of the segments. Bytes in neither list are not used.
+J run 1279 bytes: 30-31 44-4d 1ac3-1cde 1ceb-1da5 236e-23dd 2407-2432 2913-298b 29af-29b1 2b1c-2b2f 2b53-2b73 2b7a-2c02 2ff0-300d 3022-3049
+J read 0 bytes:
+R run 593 bytes: 10-17 30-31 44-4d 1998-19a6 1a33-1ac2 1d95-1da5 1f46-1f71 2207-2209 2a85-2ad2 2ed4-2fca 2ff0-3008
+R read 0 bytes:
+D0 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D0 read 2 bytes: 287c-287d
+D1 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D1 read 2 bytes: 287c-287d
+D2 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D2 read 2 bytes: 287c-287d
+D3 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D3 read 2 bytes: 287c-287d
+D4 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D4 read 2 bytes: 287c-287d
+D5 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D5 read 2 bytes: 287c-287d
+D6 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D6 read 2 bytes: 287c-287d
+D7 run 121 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2911 2913-294f
+D7 read 2 bytes: 287c-287d
+E1 run 1105 bytes: 10-17 28-37 44-4d 1983-1997 1f72-1f76 236e-239b 24ea-24ec 298c-29ae 2c03-2c05 2c8f-2c91 2ddb-2dec 2dee-2e06 2ff0-3008 30ed-3100 3103-3103 3110-318b 3195-32cd 32d6-33a3 33ad-33c8 33d9-342b 34b9-3528
+E1 read 17 bytes: 3104-310f 3ac4-3ac5 3acd-3acd 3ada-3adb
+E2 run 329 bytes: 30-31 38-56 3fb-402 413-456 464-480 485-494 4ac-51b 19a7-19b2 19da-1a06 25f2-25f4 26fa-26fc
+E2 read 0 bytes:
+F run 12 bytes: d2-dd
+F read 0 bytes:
+G0 run 24 bytes: 19b6-19b8 281d-2831
+G0 read 0 bytes:
+G1 run 158 bytes: 28-2f 32-37 19b6-19b8 281d-2830 2832-2852 286f-2873 2901-2953
+G1 read 2 bytes: 287c-287d
+G2 run 158 bytes: 28-2f 32-37 19b6-19b8 281d-2830 2832-2852 286f-2873 2901-2953
+G2 read 2 bytes: 287c-287d
+G3 run 154 bytes: 28-2f 32-37 19b6-19b8 281d-282c 2832-2852 286f-2873 2901-2953
+G3 read 2 bytes: 287c-287d
+G4 run 154 bytes: 28-2f 32-37 19b6-19b8 281d-282c 2832-2852 286f-2873 2901-2953
+G4 read 2 bytes: 287c-287d
+G5 run 154 bytes: 28-2f 32-37 19b6-19b8 281d-282c 2832-2852 286f-2873 2901-2953
+G5 read 2 bytes: 287c-287d
+G6 run 154 bytes: 28-2f 32-37 19b6-19b8 281d-282c 2832-2852 286f-2873 2901-2953
+G6 read 2 bytes: 287c-287d
+G7 run 154 bytes: 28-2f 32-37 19b6-19b8 281d-282c 2832-2852 286f-2873 2901-2953
+G7 read 2 bytes: 287c-287d
+G8 run 154 bytes: 28-2f 32-37 19b6-19b8 281d-282c 2832-2852 286f-2873 2901-2953
+G8 read 2 bytes: 287c-287d
+H run 334 bytes: 28-2f 32-37 57-c9 e0-115 118-11b 141-194 19d-1b9 6fe-701 309f-30bc
+H read 13 bytes: d0-d1 138-140 71a-71b
+K1 run 130 bytes: 28-2f 32-37 2853-286e 2901-2953 3e88-3e8c
+K1 read 2 bytes: 3e95-3e96
+K3 run 23 bytes: 1da6-1dbc
+K3 read 0 bytes:
+MA run 505 bytes: 8-c 30-31 44-4d 2bd-306 315-374 37f-3a4 51c-59a 5da-5df 611-615 62a-6b7
+MA read 24 bytes: 307-308 30f-312 384a-385b
+MB run 3 bytes: 378-37a
+MB read 0 bytes:
+MC run 541 bytes: 8-c 30-31 44-4d 2bd-306 315-354 37c-3a4 51c-59a 5da-5df 611-615 62a-6e7 6ed-6fd
+MC read 24 bytes: 307-308 30f-312 384a-385b
+P run 404 bytes: 28-37 44-4d 197a-1982 1dbd-1dc0 1dc9-1e24 1e28-1e43 1e49-1e56 1e8c-1e99 1ea0-1eb0 1eb4-1f45 309f-30bc 3e70-3e87
+P read 21 bytes: 1-1 7-7 9-9 11-11 19-19 21-21 25-25 2c-2c 2f-2f 1dc1-1dc6 1e9a-1e9f
+S run 126 bytes: 28-2f 32-37 19b3-19b5 2808-281c 286f-2873 2901-2953
+S read 2 bytes: 287c-287d
+X run 195 bytes: 28-37 44-4b 11c-137 19b9-19d5 1a07-1a0a 1a15-1a32 1e57-1e5e 1e80-1e84 2fcb-2fef 309f-30bc
+X read 8 bytes: 1a0b-1a12
+ALL run 4694 bytes: 8-c 10-17 28-c9 d2-dd e0-115 118-137 141-194 19d-1b9 2bd-306 315-374 378-37a 37c-3a4 3fb-402 413-456 464-480 485-494 4ac-59a 5da-5df 611-615 62a-6e7 6ed-701 197a-19d5 19da-1a0a 1a15-1cde 1ceb-1dc0 1dc9-1e24 1e28-1e43 1e49-1e5e 1e80-1e84 1e8c-1e99 1ea0-1eb0 1eb4-1f76 2207-2209 236e-23dd 2407-2432 24ea-24ec 25f2-25f4 26fa-26fc 2808-2873 2901-29b1 2a85-2ad2 2b1c-2b2f 2b53-2b73 2b7a-2c05 2c8f-2c91 2ddb-2dec 2dee-2e06 2ed4-300d 3022-3049 309f-30bc 30ed-3100 3103-3103 3110-318b 3195-32cd 32d6-33a3 33ad-33c8 33d9-342b 34b9-3528 3e70-3e8c
+ALL read 87 bytes: 1-1 7-7 9-9 11-11 19-19 21-21 25-25 2c-2c 2f-2f d0-d1 138-140 307-308 30f-312 71a-71b 1a0b-1a12 1dc1-1dc6 1e9a-1e9f 287c-287d 3104-310f 384a-385b 3ac4-3ac5 3acd-3acd 3ada-3adb 3e95-3e96

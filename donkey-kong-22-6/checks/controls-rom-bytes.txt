@@ -1,0 +1,14 @@
+ctl byte: one ROM byte changed at a time, every part of the proof that looks at the ROM
+byte 1e80 set to 21: accepted by every part
+byte 1e80 set to 0: refused by X (timer, death, rivet count)
+byte 1e81 set to 6a: refused by X (timer, death, rivet count)
+byte 1e83 set to 0: accepted by every part
+byte 1e84 set to 0: refused by X (timer, death, rivet count)
+byte 1e85 set to 0: accepted by every part
+byte 19d5 set to 0: refused by X (timer, death, rivet count)
+byte 2bd set to 0: refused by MA, MC
+byte 66 set to 0: refused by H
+byte 1acc set to 1: refused by J/R (movement, hammer, rivets)
+byte 2f04 set to 5: accepted by every part
+byte 2f04 set to 44: refused by J/R (movement, hammer, rivets)
+byte 3fff set to 1: accepted by every part

@@ -29,3 +29,10 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 |---|---|---|
 | For every start-up state in a large set there are button presses with which the original cartridge is, from some point on, never game over and completes rows again and again, in our model of the console. | PROVED (trusts compiler) | The buttons depend on the start, which nobody can see on a console. |
 | For the documented start of DMG-CPU A/B/C one list of buttons, in this repository, does it. | PROVED (trusts compiler) | One exact start-up timing. |
+
+## Donkey Kong 22-6
+
+| claim | label | main limit |
+|---|---|---|
+| The rivet screen of level 22 (22-6, US set 1) is never completed, whatever the player and the enemies do, in our model of the machine. | PROVED (trusts compiler) | That the game starts the screen as we assume was tested on 679 starts, not proved. Calculated in 2016 by £e_Nécroyeur; we add the proof. |
+| A tool-assisted game from power-on removes seven of the eight rivets of 22-6. | TESTED | Works in stock MAME 0.289, not in BizHawk 2.11.1. Seven is the best that we found. |

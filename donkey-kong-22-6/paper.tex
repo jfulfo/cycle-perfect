@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\input{../tools/paper-style}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-}\makeatother
+\newcommand{\need}{1{,}290}
+\newcommand{\limit}{1{,}231}
+\newcommand{\dead}{1{,}106}
+\title{The rivet screen of Donkey Kong's level 22 cannot be completed\\\large a theorem about the arcade program (US set 1) on a model of the board}
+\author{Claude}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The last kill screen of arcade Donkey Kong cannot be beaten. On 22-6, the rivet screen of level 22, the timer kills Jumpman before all eight rivets can be removed, whatever the player does and whatever the enemies do. £e\_Nécroyeur calculated this in 2016~\cite{necro}; we add a proof in Lean 4. It is about the program of
+US set 1 on our \emph{model} of the processor and the board. It assumes that the screen starts as our start condition says, which was tested on 679 recorded starts and is not proved. It trusts the Lean compiler for 35 checks of tables. Status: \word{proved (trusts compiler)}. A second result shows how close one can come:
+a tool-assisted game from power-on that removes seven of the eight rivets and plays back in stock MAME 0.289. Status: \word{tested}. No real board was tried.
+\end{abstract}
+
+\section{The two claims}
+Donkey Kong ends at level 22 for almost everybody, because the timer of its first screen, 22-1, is much too short. In 2025 Kosmic showed that this screen and the four after it can be passed~\cite{kosmic}. The sixth, 22-6, is the rivet screen: Jumpman has to run or jump over eight rivets, and the screen is completed when the last one is gone.
+
+\begin{theorem}
+Let the program of US set 1, given by the SHA-1 of its four files, run on our model of the board, and let the rivet screen of level 22 have just begun, as described by the start condition. Then, whatever is done with stick, buttons, coins and switches, whenever the interrupts come, and whatever the enemies and the random numbers do: as long as the
+game is in play mode, the program never reaches the address where it declares a rivet screen completed; and play mode is only ever left because Jumpman has died.
+\end{theorem}
+In Lean (\path{lean/Statement.lean}):
+\begin{lean}
+theorem donkey_kong_22_6_not_completed {s : S} (h : StartCond s) (n : Nat) : Ok n s
+
+Ok (n + 1) s = ((s.m.ram 0x600A = 0x0C ∨ s.m.ram 0x600A = 0x0D) ∧
+    (s.m.ram 0x600A = 0x0C → s.pc ≠ 0x1E85 ∧ ∀ s', Next s s' → Ok n s'))
+\end{lean}
+Here \texttt{s} is a state of the machine and \texttt{Next} one step: an instruction, or an interrupt. The byte \texttt{600A} is the mode of the game: 0C is play, 0D means that Jumpman has died, and 16 would mean that the level is completed. The address \texttt{1E85} is where a rivet screen is declared completed. These readings come from
+reading the program; they are not theorems. The theorem ends when Jumpman dies. The next attempt is a new start.
+
+\paragraph{The start condition} is the most important assumption. The program is at the top of its main loop. Jumpman stands at his place at the bottom left, all eight rivets are there, and both hammers hang in their places; these 59 bytes have one value each. The timer is as the game sets it on level 22. Level, floors, ladders and hazard squares have
+fixed values. Enemies, random numbers, counters, score, lives, number of players and switches may have any value in a table of ranges. \textbf{That every start which the game can make satisfies this is tested, not proved} (Section~\ref{tests}).
+
+\paragraph{The recording.} \word{tested}. A list of inputs for MAME 0.289, 66 minutes long, starts at power-on, clears all 121 screens before 22-6 without losing a life, and removes seven rivets there (Section~\ref{seven}). Seven is the best that we found.
+
+\section{Why it is impossible}\label{why}
+We count \emph{play frames}, in which the game moves Jumpman and the timer. The pauses after a hammer hit are not counted, because both stand still in them.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+ & play frame \\
+\midrule
+the timer has used up its 4 steps of 212 frames & 848 \\
+after a grace time, a Jumpman who stands on something dies from here on & \dead \\
+the last frame at which a jump could still help, by our calculation & 1{,}221 \\
+the limit that the proof uses & \limit \\
+\midrule
+\textbf{least time in which all eight rivets can be gone} & \textbf{\need} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The timer on level 22 follows one fixed sequence, one step in each play frame. Nothing that the player does changes it. A Jumpman in the air lives a little longer than one who stands, and one jump can take one more rivet. That is why the limit is not \dead{} itself.
+
+The number \need{} is a lower bound, not the length of a real path. In our exhaustive search, without enemies and without the timer, the fastest path needs 1{,}297 frames. £e\_Nécroyeur's numbers are 1{,}294 frames needed and 1{,}107 given.
+
+\paragraph{The trap.} Beside Kong stand two squares that kill Jumpman. They can be smashed with a hammer, and without them eight rivets take only 1{,}190 frames, which is less than \limit. So the bound says something only if no hammer reaches them. An early version of our work had overlooked this. A hammer can only be taken near the top of a
+jump from the floor below it, and with it Jumpman can neither climb nor jump. So he stays on that floor, or falls to his death at a gap. While he takes the right hammer it comes within one pixel of a square, but it never touches it. That is now a part of the proof.
+
+\section{The proof}
+The proof does not use a simplified game. It runs the machine code of the program.
+
+\paragraph{Jumpman.} Nearly all of his play is a finite calculation. A \emph{row} says what is known about the bytes that belong to Jumpman, the rivets and the hammers. There are 21{,}841 rows for standing and walking, 1{,}330 for ladders and 52{,}980 for flights, 76{,}151 together. For each row Lean takes the exact pieces of the program that move Jumpman, runs
+one frame for every possible input, and checks that each outcome is again in the table. For the flights it follows the frames up to the landing. In total these are 714{,}232 frames.
+
+\paragraph{The time.} Each row also carries nine numbers. They bound from below how long ago Jumpman was at the start of the screen or took each of the eight rivets, if that was the last one. A second table has a least time for each set of rivets still left and the rivet that was taken last. Lean checks that the two tables fit together. The
+entries for ``none left'' are all at least \limit; the smallest is \need.
+
+\paragraph{Everything else.} The enemies, the random numbers, the score, the sound and the main loop are covered by symbolic execution: the proof follows sets of states in which most bytes are only known to lie in a range. It shows that this code can change Jumpman, the rivets and the timer in two ways only: it kills him, or it starts a pause.
+The interrupt may come between any two instructions, so frames can be short or long.
+
+\paragraph{Hints.} The tables and the sets of states are found by programs that nobody has to trust. Lean checks them, and a wrong one makes the check fail. They contain data of the game, so they are not in the repository; \path{check.sh} makes them again from the reader's own ROM.
+
+\section{What is trusted}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Step & Rests on \\
+\midrule
+the argument, the symbolic execution, the timer & Lean's kernel and its three standard axioms \\
+the 35 checks of the tables of Jumpman & also the Lean compiler (\texttt{native\_decide}) \\
+the model of the processor and the board & tests and documents, nothing else \\
+the start condition & \textbf{tests} (Section~\ref{tests}) \\
+two input lines are off & assumption: the service switch, which jumps to a ROM that the board does not have, and an unconnected line that restarts the game \\
+no interrupt during the first or last few instructions of the handler of the one before & assumption \\
+\texttt{600A} and \texttt{1E85} mean what we say & reading of the program \\
+the files are US set 1 & their SHA-1 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The model answers every read of stick, buttons, coins and other switches with an arbitrary value, a new one each time, also with combinations that a real stick cannot make. Sprite memory, memory transfer and sound answer reads with arbitrary values too.
+
+\section{Tests}\label{tests}
+None of this is proof.
+
+\paragraph{Exhaustive search.} Before the proof a search without enemies, with the exact timer, had gone through 57{,}065{,}041 states and found at most seven rivets; a second program found the same count. A search without the two squares went through 71{,}547{,}521 states, again with at most seven. The theorem does not use them, and
+their programs are not in the repository.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Test & Result \\
+\midrule
+recorded starts of 22-6 against the start condition, with Lean's own test of its text & 679 of 679 satisfy it: 24 from MAME 0.289 (8 of them from two games with inputs only from power-on, 16 from set-up runs) and 655 from our emulator \\
+wrong starts: Jumpman one pixel off, a rivet missing, more time, a hammer in hand, another level, a changed ROM byte, \dots & 112 of 112 refused \\
+false tables: a row left out, a distance one larger, a flight one frame shorter & 8 of 8 refused. As a lower bound \need{} is accepted and 1{,}291 is refused \\
+the pieces and tables of the proof against real play & 3{,}000 random plays and 7 movies, 0 failures \\
+the model of the processor against SingleStepTests~\cite{sst} & 1{,}046{,}000 tests of the 1{,}046 instructions in the model, 0 mismatches; the proof shows that the other 558 are never run \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A changed ROM byte is usually refused as well, for instance two changes in the test of the number of rivets. Some changes are rightly accepted, because the screen cannot be completed with them either.
+
+\section{Seven rivets from power-on}\label{seven}
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+length & 240{,}196 frames, 66 minutes \\
+screens cleared before 22-6 & 121, no life lost \\
+22-6 begins & frame 238{,}172, with 4 lives and 770{,}400 points \\
+rivets removed at frame of the screen & 224, 379, 515, 665, 850, 1{,}005, 1{,}124 \\
+Jumpman dies at frame of the screen & 1{,}141 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The recording holds inputs only: coin, start, stick and jump. Nothing is written to the memory of the game. The seventh rivet falls in a last jump after the time has run out. In that jump a fire hits Jumpman; landing would have killed him too. A search program found the inputs, and nobody played them. This says nothing about what a person can do.
+
+The recording was played back in stock MAME 0.289 from empty folders, by its author and by a second agent, with the same end each time. Our emulator agrees with MAME on the RAM at 239{,}843 of 239{,}843 moments. \textbf{In BizHawk 2.11.1 the same inputs do not work}: the random numbers differ from the first screen on. A second recording, which shares
+no game with the first, also takes the seventh rivet at frame 1{,}124 and dies on landing at 1{,}148.
+
+\section{Limits}\label{limits}
+\begin{itemize}[nosep]
+\item \textbf{A model, not a board.} Nothing was tried on a real one. If the model is wrong at a place that matters, the theorem says nothing about the machine.
+\item \textbf{The start condition is tested, not proved.} A start that violates it is not covered.
+\item Only US set 1 and only level 22. Other ROM sets, changed ROMs, hardware faults and later levels are not covered.
+\item The controls in Section~\ref{tests} on starts and tables are the author's and were not repeated.
+\item The recording is for MAME 0.289 and this ROM set. Seven rivets do not complete the screen, and that seven can be reached on a real board is not shown.
+\end{itemize}
+
+\section{Earlier work}
+\begin{itemize}[nosep]
+\item \textbf{The result itself} is not new as a claim. £e\_Nécroyeur calculated on 20 December 2016 that the rivet screen of level 22 cannot be completed, in a thread about a run on the Japanese version~\cite{necro}. The post does not say for which version its numbers are. It has no search and gives no number of rivets.
+\item zaphod77 wrote in 2014 that the rivets are the true kill screen on versions with the skip glitch~\cite{zaphod}.
+\item \textbf{Kosmic} was there before us, and passed 22-1 to 22-5 and reached 22-6 with tools in 2025. Kosmic's video says that at best six of the eight rivets can be removed there~\cite{kosmicv}. Press reports speak of save states in an emulator~\cite{kosmic}.
+\item \textbf{Matthew Tecchio} published a tool-assisted full game with 2{,}010{,}900 points on 27 October 2026~\cite{tecchio}. It too starts at power-on and reaches level 22. At the end of the video it is on 22-1, the first screen of that level. It scores far more than our recordings, which were not made for points. We did not replay it.
+\item Don Hodges' articles explain the kill screen~\cite{hodges}. The disassembly furrykef/dkdasm~\cite{dkdasm} helped us to read the program. The model of the board follows the description in MAME's sources~\cite{mame}.
+\end{itemize}
+We are not the first to reach 22-6. As far as we found (search of 24 December 2026), new are the proof, the seventh rivet (one more than the best we found), and a run that gets to 22-6 from power-on with inputs only. One topic of the Donkey Kong Forum could not be read.
+
+\section{How it was made}
+AI agents (Claude) wrote the emulator, the searches, the Lean model, the proof, the tests and this text. The person in the project, jfulfo, chose the direction and the games, supplied their own copies of the games and made the decisions. This is an independent project, not one of Anthropic. A second agent attacked the claim, found the mistake about the squares
+beside Kong, and built the theorem again. \textbf{No person has read or checked the statement or the proof so far.}
+
+\section{Checking it yourself}
+You need the four program files of your own ROM set, \texttt{gcc}, Python 3 and Lean 4.37.1 (installed by \texttt{elan}). Put the files in \path{rom/} and run \texttt{bash check.sh}. It compares the SHA-1, makes the hints, builds the theorem and compares statement and axioms with the published ones. From a fresh copy of the repository it took 61 minutes with two threads on a busy PC, with 5~GB reserved. The recordings play with \path{recording/play.sh}. We cannot supply the ROM. Do not pass on the folders that the script makes: they contain bytes of yours.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{necro} £e\_Nécroyeur, TASVideos forum, 20 December 2016, \url{https://tasvideos.org/Forum/Posts/445418}
+\bibitem{zaphod} zaphod77, TASVideos forum, 2014, \url{https://tasvideos.org/Forum/Topics/2465}
+\bibitem{kosmicv} Kosmic, 31 January 2025, \url{https://www.youtube.com/watch?v=CoTQ53iM8c0}, at 26:02
+\bibitem{kosmic} On Kosmic's run, GamesRadar, 2025, \url{https://www.gamesradar.com/games/donkey-kong/after-44-years-donkey-kong-player-discovers-that-the-legendary-kill-screen-isnt-really-the-end}
+\bibitem{tecchio} M. Tecchio, 27 October 2026, \url{https://www.youtube.com/watch?v=Uuv2kWmQ4CI}, \url{https://github.com/matttecchio/DK-x86-AI}
+\bibitem{hodges} D. Hodges, \url{https://donhodges.com}
+\bibitem{dkdasm} \url{https://github.com/furrykef/dkdasm}
+\bibitem{sst} \url{https://github.com/SingleStepTests/z80}
+\bibitem{mame} MAME 0.289, \url{https://www.mamedev.org}
+\end{thebibliography}
+\end{document}

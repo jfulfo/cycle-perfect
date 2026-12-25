@@ -41,3 +41,9 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **The game.** No ROM is included; you need your own copy for the check. The movie is a list of button presses; the two tables were measured by running the game and contain waiting times and positions, no bytes of the game. `gameboy-tetris/demo/mkdemo.py` writes a small game that was made for this project.
 Game Boy and Tetris are trademarks of their owners. The names are used only to say what the theorem is about.
+
+## Donkey Kong 22-6
+
+**Read, not copied.** The model follows the hardware description in MAME's sources and SingleStepTests, which are not included. The disassembly furrykef/dkdasm was a reading aid.
+
+**The game.** No ROM is included; you need your own copy for the check. The two recordings contain inputs, no bytes of the game. Donkey Kong is a trademark of its owner; the name is used only to say what the results are about.

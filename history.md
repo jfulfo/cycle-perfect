@@ -53,3 +53,24 @@ Before this result was published. "Reviewer" is the agent whose only task was to
 - **Tolerance.** An early report said that the picture position may be off by -1 to +2 M-cycles. Positions from +3 on had not been tried; the limit is +6.
 - **Sources for the start-up position.** An early text said that no test fixes the picture position exactly. Two published test sets do, but their hardware is
   recorded only by a label. The text now says so.
+
+## Donkey Kong 22-6
+
+Before this result was published. "Reviewer" is the agent whose only task was to attack the results; "cross-check" is the agent that compared them with established emulators.
+
+- **The squares beside Kong can be destroyed.** The report had called them permanent. The reviewer showed that a hammer on the top floor smashes them, so the
+  argument "eight rivets need 1,290 frames" covers only play in which they stand. The timed search was repeated without the squares: still at most
+  seven rivets. That no hammer can get there was then checked over all states with a hammer, and is now part of the proof.
+- **A Lean theorem that rested on a false assumption.** It said that 22-6 cannot be completed, *provided that* a statement about Jumpman's movement holds. That
+  statement was too broad: it allowed any picture on the screen and forgot that the squares beside Kong kill. Almost certainly it holds for no real start of the screen, and then the
+  theorem says nothing about the game. It was found when the assumption was tested exactly as written, before anything was claimed in public. A concrete run then refuted
+  it: from a start that it allowed (an altered screen that does not occur in the game) the program completes the level. The result went back to "searched" until there was a theorem without this assumption. Since then an assumption is first
+  tested by running it, and a deliberately wrong version must fail the same test.
+- **The final theorem first said less than its description.** It said that the program does not reach the address where a level is declared completed, but not which mode of the game follows. It now also says that play ends only with the death of Jumpman.
+- **A final check that could never have finished.** Some flights came to the same state several times, and the check followed every copy, up to about 10^115 frames for one flight. Now such a state is a row of its own.
+- **A control that accepted everything.** The test with a changed ROM byte looked only at the parts about movement, so it accepted a change in the test of the rivet count. It now runs every part, and that change is refused.
+- **We were not the first to say it.** An early report had found no earlier claim that the screen cannot be completed. £e_Nécroyeur had calculated it in 2016, and is now credited.
+- **A number in Lean differed from the text.** For a while the Lean hypothesis said 1,216 where the text said 1,221. The Lean file was corrected.
+- **The first seven-rivet movie did not play back unaided in MAME.** It was shown only in our emulator, from a level 22 set up by hand, and the text said so. The cause was the moment at which a memory
+  transfer gives the processor back. With that corrected, a new run from power-on plays back in MAME without help.
+- **2,560 frames for screen 22-1 included 146 frames of pauses.** The right number of play frames is 2,414.

@@ -1,0 +1,38 @@
+name = "dkproof"
+defaultTargets = ["Statement"]
+
+# Needs your own ROM files in ../rom, see README.md.
+[[lean_lib]]
+name = "DK"
+# DK/Tables.lean runs the calculation of a frame natively
+precompileModules = true
+# memory limit per file, in MB
+moreLeanArgs = ["-M3000"]
+
+# the one-page statement
+[[lean_lib]]
+name = "Statement"
+
+[[lean_exe]]
+name = "sst"
+root = "SstMain"
+
+[[lean_exe]]
+name = "gen"
+root = "GenMain"
+
+[[lean_exe]]
+name = "explore"
+root = "ExploreMain"
+
+[[lean_exe]]
+name = "ctl"
+root = "CtlMain"
+
+[[lean_exe]]
+name = "cover"
+root = "CovMain"
+
+[[lean_exe]]
+name = "startcond"
+root = "StartMain"

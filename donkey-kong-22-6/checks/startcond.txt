@@ -1,0 +1,10 @@
+a600.bin: 3 starts, 0 bytes over, condition holds for 3
+  lowest bit of one cell changed, first start: refused for 1865 of 4097 cells (the others may vary in the condition)
+a615.bin: 3 starts, 0 bytes over, condition holds for 3
+a620.bin: 3 starts, 0 bytes over, condition holds for 3
+a666.bin: 3 starts, 0 bytes over, condition holds for 3
+all.bin: 655 starts, 0 bytes over, condition holds for 655
+chain.bin: 4 starts, 0 bytes over, condition holds for 4
+pow1.bin: 4 starts, 0 bytes over, condition holds for 4
+pow2.bin: 4 starts, 0 bytes over, condition holds for 4
+679 recorded starts (566 before the bonus life, 113 after): the condition holds for 679; wrong starts accepted: 0 of 112

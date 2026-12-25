@@ -1,0 +1,50 @@
+@donkey_kong_22_6_not_completed : ∀ {s : DK.S}, DK.StartCond s → ∀ (n : Nat), DK.Ok n s
+what_ok_says : ∀ (n : Nat) (s : DK.S),
+  DK.Ok (n + 1) s =
+    ((s.m.ram 24586 = 12 ∨ s.m.ram 24586 = 13) ∧
+      (s.m.ram 24586 = 12 → s.pc ≠ 7813 ∧ ∀ (s' : DK.S), DK.Next s s' → DK.Ok n s'))
+what_start_says : ∀ (s : DK.S),
+  DK.StartCond s = ((DK.Start DK.rom DK.Seg.MA.T s ∨ DK.Start DK.rom DK.Seg.MC.T s) ∧ DK.Row.StartMove s.m.ram)
+the_rom : DK.Sha1.sha1 DK.rom0 64 = 1229902719782920083956728342948066513815982353434 ∧
+  DK.Sha1.sha1 DK.rom1 64 = 985895958313849255311323589158798042580308731069 ∧
+    DK.Sha1.sha1 DK.rom2 64 = 1139442845508977208268112147786062844053965585439 ∧
+      DK.Sha1.sha1 DK.rom3 64 = 364736494968728016991591566061732760154662868932
+'donkey_kong_22_6_not_completed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DK.Row.flight_ok0._native.native_decide.ax_1_1,
+ DK.Row.flight_ok1._native.native_decide.ax_1_1,
+ DK.Row.flight_ok10._native.native_decide.ax_1_1,
+ DK.Row.flight_ok11._native.native_decide.ax_1_1,
+ DK.Row.flight_ok12._native.native_decide.ax_1_1,
+ DK.Row.flight_ok13._native.native_decide.ax_1_1,
+ DK.Row.flight_ok14._native.native_decide.ax_1_1,
+ DK.Row.flight_ok15._native.native_decide.ax_1_1,
+ DK.Row.flight_ok16._native.native_decide.ax_1_1,
+ DK.Row.flight_ok17._native.native_decide.ax_1_1,
+ DK.Row.flight_ok18._native.native_decide.ax_1_1,
+ DK.Row.flight_ok19._native.native_decide.ax_1_1,
+ DK.Row.flight_ok2._native.native_decide.ax_1_1,
+ DK.Row.flight_ok20._native.native_decide.ax_1_1,
+ DK.Row.flight_ok21._native.native_decide.ax_1_1,
+ DK.Row.flight_ok22._native.native_decide.ax_1_1,
+ DK.Row.flight_ok23._native.native_decide.ax_1_1,
+ DK.Row.flight_ok24._native.native_decide.ax_1_1,
+ DK.Row.flight_ok25._native.native_decide.ax_1_1,
+ DK.Row.flight_ok26._native.native_decide.ax_1_1,
+ DK.Row.flight_ok27._native.native_decide.ax_1_1,
+ DK.Row.flight_ok28._native.native_decide.ax_1_1,
+ DK.Row.flight_ok29._native.native_decide.ax_1_1,
+ DK.Row.flight_ok3._native.native_decide.ax_1_1,
+ DK.Row.flight_ok30._native.native_decide.ax_1_1,
+ DK.Row.flight_ok31._native.native_decide.ax_1_1,
+ DK.Row.flight_ok4._native.native_decide.ax_1_1,
+ DK.Row.flight_ok5._native.native_decide.ax_1_1,
+ DK.Row.flight_ok6._native.native_decide.ax_1_1,
+ DK.Row.flight_ok7._native.native_decide.ax_1_1,
+ DK.Row.flight_ok8._native.native_decide.ax_1_1,
+ DK.Row.flight_ok9._native.native_decide.ax_1_1,
+ DK.Row.ground_ok._native.native_decide.ax_1_1,
+ DK.Row.ladder_ok._native.native_decide.ax_1_1,
+ DK.Row.start_ok._native.native_decide.ax_1_1]
+'the_rom' depends on axioms: [propext, Classical.choice]

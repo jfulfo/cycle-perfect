@@ -1,0 +1,44 @@
+ctl, then ctl mut 1..8 and 0, on the build of the clean clone (a795d34)
+rows: ground 21841, ladder 1330, flights 52980
+ok    distances and least times fit together: accepted
+ok    least time for all eight rivets is at least 1231 (what the proof needs): accepted
+ok    ... 1289: accepted
+ok    ... 1290: accepted
+ok    ... 1291: refused
+ok    the entry 1290 raised to 1291: refused
+distance entries that may be one smaller without a change of the least times: 0 of 64 (the rows below still refuse larger ones)
+ok    the start of the screen: accepted
+ok    the trees of the 32 pieces, from the ROM: accepted
+ok    the trees, ROM byte 1ad5 changed: refused
+ok    the trees, ROM byte 1b92 changed: refused
+ok    the trees, ROM byte 1c5a changed: refused
+ok    the trees, ROM byte 1c64 changed: refused
+ok    the trees, ROM byte 1ccb changed: refused
+ok    the trees, ROM byte 1cee changed: refused
+ok    the trees, ROM byte 1d0b changed: refused
+ok    the trees, ROM byte 2985 changed: refused
+ok    the trees, ROM byte 1a37 changed: refused
+ok    the trees, ROM byte 1a60 changed: refused
+ok    the trees, ROM byte 2aaf changed: refused
+ok    the trees, ROM byte 2ace changed: refused
+ok    the trees, ROM byte 1f4c changed: refused
+ok    the trees, ROM byte 1999 changed: refused
+ok    mode 0C (play): accepted
+ok    mode 0D (he has died: over): accepted
+ok    mode 16 (level completed): refused
+ok    mode 0C or 0D, not known which: refused
+ok    2F04 = 5, still a tune number in 0..11: accepted
+ok    2F04 = 44, outside 0..11: refused
+ok    2B2A = 26, reads 6226: accepted
+ok    2B2A = 0, reads 6200: refused
+0 wrong answers
+ok    ground row 100 of 21841 taken out: refused
+ok    ground row 20000 of 21841 taken out: refused
+ok    ladder row 700 of 1330 taken out: refused
+ok    ground row 3000: distance 0 (249) one larger: refused
+ok    ground row 15000: distance 0 (289) one larger: refused
+ok    distance start -> rivet 6 (217) claimed as 218: refused
+ok    take-off: flight row 0 of 52980 taken out: refused
+ok    flight row 8680: 115 frames claimed as 114: refused
+ok    ALL ROWS as they are: accepted
+ALLCTL

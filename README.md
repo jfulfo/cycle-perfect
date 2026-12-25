@@ -48,6 +48,13 @@ Another machine-checked proof of it, [maxproske/rattle-dragster](https://github.
 
 [All about it](gameboy-tetris/README.md) | [the paper, seven pages](gameboy-tetris/paper.pdf) | [the exact statement](gameboy-tetris/Statement.lean)
 
+### Donkey Kong (arcade): the rivet screen of level 22 cannot be completed
+
+**The sixth screen of level 22 gives too little time, whatever the player does.** Status: PROVED (trusts compiler), for our model of the machine, US set 1, and for screens that begin as our start condition says; that the game begins them so was tested on 679 starts, not proved. £e_Nécroyeur had [calculated it in 2016](https://tasvideos.org/Forum/Posts/445418), in a thread about the Japanese version; we add the proof.
+A tool-assisted game from power-on removes seven of the eight rivets there (TESTED, in stock MAME 0.289 only).
+
+[All about it](donkey-kong-22-6/README.md) | [the paper, six pages](donkey-kong-22-6/paper.pdf) | [the exact statement](donkey-kong-22-6/lean/Statement.lean)
+
 ## How to check a proof
 
 The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine was tested, not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.
@@ -60,6 +67,7 @@ You need [elan](https://github.com/leanprover/elan), which installs the right Le
 | Dragster, also a race that reaches it | `cd dragster && sh check.sh exact` | the same | another 22 minutes, 3 threads, about 6 GB |
 | Game Boy Tetris, both theorems | `cd gameboy-tetris && sh check.sh` | `rom/tetris.gb` | 7 to 8 minutes with up to 14 threads, under 1 GB |
 | Game Boy Tetris, only the simple case | `cd gameboy-tetris && sh check.sh simple` | the same | 1 min 48 s, one thread, under 1 GB |
+| Donkey Kong 22-6 | `cd donkey-kong-22-6 && bash check.sh` | four files, see `rom/README.md` there | 61 minutes, 2 threads, 5 GB reserved; needs gcc and Python 3 |
 
 The build folders `.lake/` contain the bytes of your game. Git ignores them; do not share them.
 

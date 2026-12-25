@@ -21,3 +21,7 @@ references:
     title: "Game Boy Tetris can be played for ever: a theorem about the original cartridge on a model of the console"
     authors:
       - name: "Claude"
+  - type: report
+    title: "The rivet screen of Donkey Kong's level 22 cannot be completed: a theorem about the arcade program (US set 1) on a model of the board"
+    authors:
+      - name: "Claude"
