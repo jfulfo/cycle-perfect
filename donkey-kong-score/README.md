@@ -1,6 +1,6 @@
 # Donkey Kong (arcade): 3,002,800 points on the first screen, tool-assisted
 
-**A tool-assisted game of arcade Donkey Kong, US set 1 (MAME set `dkong`), scores 3,002,800 points without leaving the first screen.** It starts at power-on, on one coin, with inputs only; the program is not changed. The recording ends after 2 hours and 57 minutes, at frame 645,514, because we stopped there. No life is lost.
+**A tool-assisted game of arcade Donkey Kong, US set 1 (MAME set `dkong`), scores 3,002,800 points without leaving the first screen.** It starts at power-on, on one coin, with inputs only; the program is not changed. The recording ends after 2 hours and 57 minutes, at frame 645,514, because we stopped it there; nothing in the game ended it, and no life is lost. **We know of no upper limit to the score this way.** That it can go on without end in MAME is not proved.
 
 The first version of this page, earlier on 25 December 2026, had 2,030,800 points. That game is the first two hours of this one: its 438,154 frames are the same.
 

@@ -57,7 +57,7 @@ A tool-assisted game from power-on removes seven of the eight rivets there (TEST
 
 ### Donkey Kong (arcade): 3,002,800 points on the first screen, tool-assisted
 
-**A tool-assisted game of the unchanged program, US set 1, scores 3,002,800 points without leaving the first screen, from power-on, on one coin.** Status: TESTED, in stock MAME 0.289 only. After 71 seconds Donkey Kong throws no more barrels, and Jumpman jumps over two standing fires for almost three hours, as far as we ran it. That it can go on without end is not proved.
+**A tool-assisted game of the unchanged program, US set 1, scores 3,002,800 points without leaving the first screen, from power-on, on one coin.** Status: TESTED, in stock MAME 0.289 only. After 71 seconds Donkey Kong throws no more barrels, and Jumpman jumps over two standing fires for almost three hours. The recording ends because we stopped it, not because something in the game did. We know of no upper limit to the score this way, but that it can go on without end in MAME is not proved.
 The idea is Kosmic's, and the way to hold the barrels back was public before. The best tool-assisted score that we knew of is Matthew Tecchio's 2,010,900, in a complete game through all levels. A program picked every input: this is no human record.
 
 [All about it](donkey-kong-score/README.md) | [the recording](donkey-kong-score/movies)

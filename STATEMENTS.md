@@ -41,7 +41,7 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 
 | claim | label | main limit |
 |---|---|---|
-| A tool-assisted game of the unchanged program (US set 1) scores 3,002,800 points on the first screen, from power-on, on one coin. | TESTED | In stock MAME 0.289 only, as far as we ran it; no proof that it can go on without end. The idea and the way to hold the barrels back are the work of others. No human record. |
+| A tool-assisted game of the unchanged program (US set 1) scores 3,002,800 points on the first screen, from power-on, on one coin. | TESTED | In stock MAME 0.289 only. The recording ends because we stopped it, not because something in the game did. We know of no upper limit to the score this way, but that it can go on without end in MAME is not proved. The idea and the way to hold the barrels back are the work of others. No human record. |
 
 ## Punch-Out!!
 

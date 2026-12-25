@@ -32,7 +32,7 @@ of level 8 inside its own window, so that the path stays the same, it came in on
 
 ## The scores
 
-Status: **TESTED**. All games here run on the original 1980 program, MAME set `pacman`. We found no earlier report of this bug (search of 24 December 2026).
+Status: **TESTED**. All games here run on the original 1980 program, MAME set `pacman`. MAME also lists a changed program of 1981, `pacmod`, "Pac-Man (Midway, harder)", and an original Midway board may have that one; we have not tried it there. We found no earlier report of this bug (search of 24 December 2026).
 
 | category | score | coins before the game | coins during play | switches | |
 |---|---|---|---|---|---|
