@@ -104,3 +104,12 @@ Before this result was published. "Reviewer" is the agent whose only task was to
   is slow. Replaying the counterexample on the emulator exposed this, and the bound stands.
 - **What the gain is.** The new movies stop pressing buttons 38 frames earlier, but the game is finished only 1 or 2 frames sooner. The report now says that first.
 - A draft of the notes had the two knock heights (13 and 22 pixels) the wrong way round. The searches used the right ones.
+
+## Pole Position
+
+Before this result was published.
+
+- **MAME's score was wrong.** The first totals came from MAME's screen. Then we saw that MAME 0.289 adds some decimal numbers wrongly and gives this game 100 to 430 points too many. Since then we count the correct sum. That tpaxia had found and corrected the fault before, we learned later.
+- **Correct adding from a wrong start.** Some of our totals added correctly, but began with a score that MAME had already made 80 to 170 points too high by the start of the race. They were withdrawn. Only totals counted from the start of the game are used.
+- **Driving wide does not help.** An early idea was that cars far to the side count as passed sooner. A closer reading of the program showed that this is not so on this road.
+- **The target moved.** The first target was 67,310, by hand. Then a search found the tool-assisted game by Prog61 of 2019, which shows 67,500, and that became the target.

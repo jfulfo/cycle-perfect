@@ -100,3 +100,14 @@ The two movies that reach the bounds. The proof uses them in the form of `Barn/M
 | barnstorming/runs/short913.bk2 | 1303 | de7da2388a1a899f62ab61e10451c435ae2d7a99fc10a5c1fccc0066f881d95c | movie for BizHawk |
 | barnstorming/runs/short913.input | 17693 | 3ed07a6d5904e6eaaf2ecc2b6926cc526b9bcabc16dbaabc3b20c799ae493827 | its input log |
 | barnstorming/runs/short913.txt | 5060 | 726bcea5c1ce925698d1763e66e0cdab6193c7c7d00ae94bc456ede6e5795acf | plain list |
+
+## Pole Position
+
+The game with 68,363.87 points, for MAME 0.289.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| pole-position/controls.txt | 251009 | ab39b5fa92e2ab4315591444d263b0ee4aa8327e361c73631dfb27d56f91d062 | wheel, gas, brake, lever and coin, one line for each change |
+| pole-position/model.txt | 258616 | fe16769b871ee79ba298e0caa50b80d904cf625168cbec6b1552537ef3ed3042 | what our model predicts for every tick |
+| pole-position/cfg/poleposa2.cfg | 559 | 3144b1e6328835b848c5feacffaf56ccc52ec36516422ecff79f1ba6a43a6d31 | settings for MAME: switches and the kind of lever |
+| pole-position/end-screen.png | 3151 | f68b732463123a4d05b1862fc759bd628b1ce8b242a094de584227b35fac0b0e | the last screen in MAME |
