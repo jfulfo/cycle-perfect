@@ -55,6 +55,13 @@ A tool-assisted game from power-on removes seven of the eight rivets there (TEST
 
 [All about it](donkey-kong-22-6/README.md) | [the paper, six pages](donkey-kong-22-6/paper.pdf) | [the exact statement](donkey-kong-22-6/lean/Statement.lean)
 
+### Donkey Kong (arcade): 2,030,800 points on the first screen, tool-assisted
+
+**A tool-assisted game of the unchanged program, US set 1, scores 2,030,800 points without leaving the first screen, from power-on, on one coin.** Status: TESTED, in stock MAME 0.289 only. After 71 seconds Donkey Kong throws no more barrels, and Jumpman jumps over two standing fires for two hours, as far as we ran it. That it can go on without end is not proved.
+The idea is Kosmic's, and the way to hold the barrels back was public before. The best tool-assisted score that we knew of is Matthew Tecchio's 2,010,900, in a complete game through all levels. A program picked every input: this is no human record.
+
+[All about it](donkey-kong-score/README.md) | [the recording](donkey-kong-score/movies)
+
 ## How to check a proof
 
 The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine was tested, not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.

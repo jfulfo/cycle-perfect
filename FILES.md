@@ -69,3 +69,13 @@ Recordings for MAME 0.289. The proof does not use them. It makes its tables from
 |---|---:|---|---|
 | donkey-kong-22-6/recording/power-on_22-6_seven.inp | 2055736 | bb74fe5a7d5a8a0250962f7e8e7a84de39f34e4dca1d69997ad3f27769953fea | recording |
 | donkey-kong-22-6/recording/power-on_22-6_seven_second.inp | 2047954 | 03361a0ebcfe6a4b1aa1e607fddc8b18a5b218b519206d0b52bd2ce23767717a | recording |
+
+## Donkey Kong, the first screen
+
+The game with 2,030,800 points, for MAME 0.289.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| donkey-kong-score/movies/score_2m.in | 876308 | 758f6709e2f4adde6553017c9738418687f430a95ea2911de33e3ebdbc5c8e24 | plain inputs, two bytes for each frame |
+| donkey-kong-score/movies/score_2m.inp | 3904850 | dd8a3427133d306aaab9427eb2e19523f2af15cca4aaed070745599bcd3d3ecf | recording by MAME of the same game |
+| donkey-kong-score/movies/score_2m_awards.txt | 113733 | 74d78d722455bc5daaed2bf46adcc330a3133588c0c9064e39b81cb9421cfd1f | MAME's log of every award: frame, hundreds of points, score in memory before it |

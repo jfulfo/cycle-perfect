@@ -47,3 +47,9 @@ Game Boy and Tetris are trademarks of their owners. The names are used only to s
 **Read, not copied.** The model follows the hardware description in MAME's sources and SingleStepTests, which are not included. The disassembly furrykef/dkdasm was a reading aid.
 
 **The game.** No ROM is included; you need your own copy for the check. The two recordings contain inputs, no bytes of the game. Donkey Kong is a trademark of its owner; the name is used only to say what the results are about.
+
+## Donkey Kong, the first screen
+
+**Used, not copied.** The idea of staying on the first screen is Kosmic's, and the way to hold the barrels back is described in [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t); see [the README](donkey-kong-score/README.md#what-is-not-ours). No text or program of theirs is here.
+
+**The game.** No ROM is included. The movies contain inputs, and the list of awards contains points and frame numbers; none of them has bytes of the game. Donkey Kong is a trademark of its owner; the name is used only to say what the result is about.

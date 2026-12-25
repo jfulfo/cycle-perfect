@@ -74,3 +74,11 @@ Before this result was published. "Reviewer" is the agent whose only task was to
 - **The first seven-rivet movie did not play back unaided in MAME.** It was shown only in our emulator, from a level 22 set up by hand, and the text said so. The cause was the moment at which a memory
   transfer gives the processor back. With that corrected, a new run from power-on plays back in MAME without help.
 - **2,560 frames for screen 22-1 included 146 frames of pauses.** The right number of play frames is 2,414.
+
+## Donkey Kong, the first screen
+
+Before this result was published.
+
+- **A search that went on from an old state.** After stepping back, the first version of the final search could go on from a state that no longer belonged to its list of inputs. It reported a good run, but in the replay a barrel came at frame 15,974 and Jumpman died at 16,389. The error was corrected and that part made again. Since then the search compares its own replay with what it found.
+- **The target moved.** At first we compared with the best human score, 1,272,800. Then we found the tool-assisted game of October 2026 with 2,010,900 points, and the run went on past that.
+- **The idea is not ours.** The first text named only a forum topic as its source. A later search showed Kosmic's videos and the public note on holding barrels back. Since then we claim only the demonstration.

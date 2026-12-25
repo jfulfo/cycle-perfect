@@ -36,3 +36,9 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 |---|---|---|
 | The rivet screen of level 22 (22-6, US set 1) is never completed, whatever the player and the enemies do, in our model of the machine. | PROVED (trusts compiler) | That the game starts the screen as we assume was tested on 679 starts, not proved. Calculated in 2016 by £e_Nécroyeur; we add the proof. |
 | A tool-assisted game from power-on removes seven of the eight rivets of 22-6. | TESTED | Works in stock MAME 0.289, not in BizHawk 2.11.1. Seven is the best that we found. |
+
+## Donkey Kong, the first screen
+
+| claim | label | main limit |
+|---|---|---|
+| A tool-assisted game of the unchanged program (US set 1) scores 2,030,800 points on the first screen, from power-on, on one coin. | TESTED | In stock MAME 0.289 only, as far as we ran it; no proof that it can go on without end. The idea and the way to hold the barrels back are the work of others. No human record. |
