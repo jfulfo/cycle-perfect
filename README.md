@@ -40,6 +40,12 @@ Another machine-checked proof of it, [maxproske/rattle-dragster](https://github.
 
 [All about it](dragster/README.md) | [the paper, five pages](dragster/paper.pdf) | [the exact statement](dragster/Statement.lean)
 
+### Game Boy Tetris can be played for ever
+
+**From each start in a large set there are button presses with which the original cartridge never ends the game and rows keep being completed.** Status: PROVED (trusts compiler), for our model of the console. The buttons depend on the start, which nobody can see on a console: the theorem says that they exist, not that a person could play them.
+
+[All about it](gameboy-tetris/README.md) | [the paper, seven pages](gameboy-tetris/paper.pdf) | [the exact statement](gameboy-tetris/Statement.lean)
+
 ## How to check a proof
 
 The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine was tested, not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.
@@ -50,6 +56,8 @@ You need [elan](https://github.com/leanprover/elan), which installs the right Le
 |---|---|---|---|
 | Dragster, the limit | `cd dragster && sh check.sh` | `rom/dragster_ntsc.a26` | 197 s with 4 threads and 4.5 GB; more threads need more memory |
 | Dragster, also a race that reaches it | `cd dragster && sh check.sh exact` | the same | another 22 minutes, 3 threads, about 6 GB |
+| Game Boy Tetris, both theorems | `cd gameboy-tetris && sh check.sh` | `rom/tetris.gb` | 7 to 8 minutes with up to 14 threads, under 1 GB |
+| Game Boy Tetris, only the simple case | `cd gameboy-tetris && sh check.sh simple` | the same | 1 min 48 s, one thread, under 1 GB |
 
 The build folders `.lake/` contain the bytes of your game. Git ignores them; do not share them.
 

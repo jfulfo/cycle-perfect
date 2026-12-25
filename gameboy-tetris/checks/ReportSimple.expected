@@ -1,0 +1,40 @@
+@Replay.replay_loop_forever : ∀ {σ ι : Type} (step : σ → ι → σ) (bad : σ → Prop) (s0 : σ) (pre loop : List ι)
+  (hne : loop ≠ []),
+  Replay.run step (Replay.run step s0 pre) loop = Replay.run step s0 pre →
+    (∀ (k : Nat), k < loop.length → ¬bad (Replay.run step (Replay.run step s0 pre) (List.take k loop))) →
+      ∀ (n : Nat), pre.length ≤ n → ¬bad (Replay.runStream step s0 (Replay.script pre loop hne) n)
+GB.check_sound : ∀ (rom : ByteArray) (fill : UInt8) (mv : GB.Movie),
+  GB.check rom fill mv = true → ∃ u, GB.PlaysForever rom fill mv u
+GB.tetris_forever : ∀ (rom : ByteArray) (fill : UInt8) (mv : GB.Movie),
+  GB.checkTetris rom fill mv = true →
+    ∃ u,
+      have c := GB.play rom fill u;
+      (∀ (n : Nat), (c n).fst.bus.fault = 0) ∧
+        (∃ N, ∀ (n : Nat), N ≤ n → (c n).fst.ram GB.stateByte = 0 ∧ (c n).fst.ram GB.pauseByte = 0) ∧
+          (∀ (N : Nat), ∃ n, N ≤ n ∧ (c n).fst.ram GB.flashByte = 6) ∧ ∀ (F : Nat), ∃ n, F ≤ (c n).snd
+GB.TetrisClosed.forever : ∃ u,
+  have c := GB.play GB.TetrisClosed.rom 0 u;
+  (∀ (n : Nat), (c n).fst.bus.fault = 0) ∧
+    (∃ N, ∀ (n : Nat), N ≤ n → (c n).fst.ram GB.stateByte = 0 ∧ (c n).fst.ram GB.pauseByte = 0) ∧
+      (∀ (N : Nat), ∃ n, N ≤ n ∧ (c n).fst.ram GB.flashByte = 6) ∧ ∀ (F : Nat), ∃ n, F ≤ (c n).snd
+def TetrisForever : ByteArray → Prop :=
+fun rom =>
+  ∃ buttons,
+    have console := GB.play rom 0 buttons;
+    (∀ (n : Nat), (console n).fst.bus.fault = 0) ∧
+      (∃ N, ∀ (n : Nat), N ≤ n → (console n).fst.ram 65505 = 0 ∧ (console n).fst.ram 65451 = 0) ∧
+        (∀ (N : Nat), ∃ n, N ≤ n ∧ (console n).fst.ram 65436 = 6) ∧ ∀ (F : Nat), ∃ n, F ≤ (console n).snd
+tetris_can_be_played_forever : GB.sha1 GB.TetrisClosed.rom = "74591cc9501af93873f9a5d3eb12da12c0723bbc" ∧
+  TetrisForever GB.TetrisClosed.rom
+'Replay.replay_loop_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.Clocked.forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GB.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GB.tetris_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GB.TetrisClosed.forever' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ GB.TetrisClosed.checked._native.native_decide.ax_1_1]
+'tetris_can_be_played_forever' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ GB.TetrisClosed.checked._native.native_decide.ax_1_1]

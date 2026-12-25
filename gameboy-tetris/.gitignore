@@ -1,0 +1,9 @@
+.lake/
+/rom/*
+!/rom/README.md
+/demo/out/
+/testdata/
+*.gb
+*.log
+/build/
+/local/

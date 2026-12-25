@@ -33,3 +33,11 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 [finegeometer/coq-atari-emulator](https://github.com/finegeometer/coq-atari-emulator) states in Coq. No Coq code was copied. We saw no licence in that repository on 24 December 2026.
 
 **The game.** No ROM is included; you need your own copy for the check. Dragster is a trademark of its owner; the name is used only to say what the theorem is about.
+
+## Game Boy Tetris
+
+**Read, not copied.** The model was written from Pan Docs and from published tests (mooneye, gbmicrotest, SingleStepTests). The tests are not included; the scripts in `gameboy-tetris/tools` build them from their authors' sources, which you fetch yourself. The disassembly kaspermeerts/tetris was a reading aid.
+`gameboy-tetris/tools/boot_timing.py` adds up how long the start-up program of the Game Boy takes. It has none of that program's bytes.
+
+**The game.** No ROM is included; you need your own copy for the check. The movie is a list of button presses; the two tables were measured by running the game and contain waiting times and positions, no bytes of the game. `gameboy-tetris/demo/mkdemo.py` writes a small game that was made for this project.
+Game Boy and Tetris are trademarks of their owners. The names are used only to say what the theorem is about.

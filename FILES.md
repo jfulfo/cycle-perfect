@@ -44,3 +44,13 @@ Certificates: tables that the proof reads. `tools/gen_cert.py` makes them again.
 | dragster/Dragster/Cert/P7.lean | 356542 | b7ed997228861261d802ed92d1204d6280a0ad04db32eb1cda241e1a733ed156 | the bound |
 | dragster/Dragster/Cert/Q4.lean | 735080 | 45c0eb94316ad20d090f7d99cc7a1f4e54519697bc7ee54f6d0795cb989a46f9 | the bound |
 | dragster/Dragster/Cert/Q5.lean | 756381 | 2293aba64109e190253d2927117f9e8bb73ff7101fa2118baa064936577e5762 | the bound |
+
+## Game Boy Tetris
+
+The proof reads them.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| gameboy-tetris/movies/tetris-loop.gbfm | 1286224 | ceefb592693e56a4105fa7c6a90a197564f8b62e09ae51c410590da7ed05a61c | the list of buttons |
+| gameboy-tetris/tables/edges.txt | 93810 | d1dc8b48dba7410954b838479fffdf09f35852c9c49efecf92ab40a9f3dc9b9c | waiting times, input phases and changes of the divider, measured by running the game |
+| gameboy-tetris/tables/cover.txt | 157017 | 4f409787db8fd50881f667b20c1e40cf63e1f3c7fbc26a4c4411ad07dc5e4ed3 | which two resets serve each divider value |

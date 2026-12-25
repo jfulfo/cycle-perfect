@@ -1,0 +1,95 @@
+name = "gblean"
+defaultTargets = ["GBLean", "gbcheck", "sm83test", "mooneye", "micro", "usage", "variant"]
+# a runaway file stops with an error at 3 GB; does not affect what is built
+weakLeanArgs = ["-M3000"]
+
+[[lean_lib]]
+name = "GBLean"
+globs = ["GBLean", "GBLean.*"]
+# native code for the checker inside Lean, used only by Closed/ (native_decide)
+precompileModules = true
+
+# Closed theorems about particular files; built on request only. The files are declared as inputs, so that Lake
+# checks a theorem again when the contents of its files change. (Lake does not notice this by itself.)
+[[lean_lib]]
+name = "Closed.Demo"
+needs = ["demoRom", "demoMovie"]
+
+[[lean_lib]]
+name = "Closed.Tetris"
+needs = ["tetrisRom", "tetrisMovie"]
+
+[[lean_lib]]
+name = "Closed.TetrisPieces"
+needs = ["tetrisRom", "tetrisMovie", "tetrisSnaps"]
+
+[[lean_lib]]
+name = "Closed.AnyTetris"
+needs = ["edges", "cover"]
+
+[[lean_lib]]
+name = "Closed.AnyExamples"
+
+# the one-page statements; they need the ROM in rom/tetris.gb
+[[lean_lib]]
+name = "Statement"
+[[lean_lib]]
+name = "StatementSimple"
+
+[[input_file]]
+name = "demoRom"
+path = "demo/out/demo.gb"
+[[input_file]]
+name = "demoMovie"
+path = "demo/out/good.gbfm"
+[[input_file]]
+name = "tetrisRom"
+path = "rom/tetris.gb"
+[[input_file]]
+name = "tetrisMovie"
+path = "movies/tetris-loop.gbfm"
+[[input_file]]
+name = "tetrisSnaps"
+path = "local/tetris.snap"
+[[input_file]]
+name = "edges"
+path = "tables/edges.txt"
+[[input_file]]
+name = "cover"
+path = "tables/cover.txt"
+
+[[lean_exe]]
+name = "gbcheck"
+root = "Main"
+
+[[lean_exe]]
+name = "sm83test"
+root = "checks.SM83Test"
+
+[[lean_exe]]
+name = "mooneye"
+root = "checks.Mooneye"
+
+[[lean_exe]]
+name = "micro"
+root = "checks.Micro"
+
+[[lean_exe]]
+name = "usage"
+root = "checks.Usage"
+
+[[lean_exe]]
+name = "variant"
+root = "checks.Variant"
+
+[[lean_exe]]
+name = "anytest"
+root = "checks.AnyTest"
+
+[[lean_exe]]
+name = "snap"
+root = "checks.Snap"
+
+[[lean_exe]]
+name = "partest"
+root = "checks.ParTest"

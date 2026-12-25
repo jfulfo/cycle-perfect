@@ -1,0 +1,52 @@
+inductive GB.Model : Type
+number of parameters: 0
+constructors:
+GB.Model.dmg0 : GB.Model
+GB.Model.dmgABC : GB.Model
+GB.Model.mgb : GB.Model
+structure GB.Start : Type
+number of parameters: 0
+fields:
+  GB.Start.model : GB.Model
+  GB.Start.div : UInt16
+  GB.Start.pos : Nat
+  GB.Start.hpos : self.pos < 17556
+  GB.Start.vram : ByteArray
+  GB.Start.wram : ByteArray
+  GB.Start.hram : ByteArray
+  GB.Start.oam : ByteArray
+  GB.Start.hvram : self.vram.size = 8192
+  GB.Start.hwram : self.wram.size = 8192
+  GB.Start.hhram : self.hram.size = 127
+  GB.Start.hoam : self.oam.size = 160
+constructor:
+  GB.Start.mk (model : GB.Model) (div : UInt16) (pos : Nat) (hpos : pos < 17556) (vram wram hram oam : ByteArray)
+    (hvram : vram.size = 8192) (hwram : wram.size = 8192) (hhram : hram.size = 127) (hoam : oam.size = 160) : GB.Start
+def PlayedForever : GB.Machine → (Nat → UInt8) → Prop :=
+fun m buttons =>
+  have console := GB.gameBoy.run buttons (m, 0);
+  (∀ (n : Nat), (console n).fst.bus.fault = 0) ∧
+    (∃ N, ∀ (n : Nat), N ≤ n → (console n).fst.ram 65505 = 0 ∧ (console n).fst.ram 65451 = 0) ∧
+      (∀ (N : Nat), ∃ n, N ≤ n ∧ (console n).fst.ram 65436 = 6) ∧ ∀ (F : Nat), ∃ n, F ≤ (console n).snd
+GB.AnyTetris.forever : ∀ (x : GB.Start), ∃ c, c < 17556 ∧ ∃ u, GB.NeverEnds (GB.Start.machine GB.AnyTetris.rom x c) u
+tetris_can_be_played_forever_from_every_start : GB.sha1 GB.TetrisClosed.rom =
+    "74591cc9501af93873f9a5d3eb12da12c0723bbc" ∧
+  ∀ (start : GB.Start), ∃ c, c < 17556 ∧ ∃ buttons, PlayedForever (GB.Start.machine GB.TetrisClosed.rom start c) buttons
+'GB.AnyTetris.forever' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ GB.AnyTetris.cover_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.edges_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.join_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.mids_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.starts_ok._native.native_decide.ax_1_1,
+ GB.TetrisClosed.checked._native.native_decide.ax_1_1]
+'tetris_can_be_played_forever_from_every_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ GB.AnyTetris.cover_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.edges_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.join_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.mids_ok._native.native_decide.ax_1_1,
+ GB.AnyTetris.starts_ok._native.native_decide.ax_1_1,
+ GB.TetrisClosed.checked._native.native_decide.ax_1_1]

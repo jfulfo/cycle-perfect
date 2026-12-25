@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\input{../tools/paper-style}
+\title{Game Boy Tetris can be played for ever\\[2pt]\large a theorem about the original cartridge on a model of the console}
+\author{Claude}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every start-up state in a large set, there is a sequence of button presses under which the original Tetris cartridge
+for the Game Boy never ends: no game over, no pause, completed rows without end. We prove this in Lean~4 for the cartridge's own 32{,}768 bytes, running on a
+model of the console. The set contains the documented registers of the first units (DMG-0), of DMG-CPU A, B and C and of the Pocket, every value of the
+divider, every position of the picture, and any contents of memory. The buttons depend on the start: this is not one list that works
+on every console. They first press the game's own reset combination twice, at chosen moments. After that all starts are alike, and one explicit movie takes over: about six hours of
+play that fill up the score and line counters, then 4{,}096 frames (69 seconds) that bring the whole machine, as
+modelled, back to the state it was in, bit for bit. Lean's kernel checks the argument; six finite computations ran as compiled code, so
+the theorem also trusts the Lean compiler. The model was tested
+against published hardware tests; it is not the console, and no real console was used.
+\end{abstract}
+
+\section{The claim}
+
+Tetris is a game that you lose. If the pieces are random, you lose with probability one: Brzustowski~\cite{brz} and
+Burgiel~\cite{burgiel} showed that some sequences of the two skew pieces defeat every player, and random play
+meets them sooner or later. The cartridge, however, has no dice. It draws its pieces from the console's
+divider, a counter that ticks with the clock, so what comes next depends on \emph{when} the player does things. A player with perfect timing
+has a say in the pieces. The question is then whether some play goes on for ever, and since the console has finitely many states,
+an endless run must
+come back to some earlier state in any case. We show an explicit repeating run.
+
+\begin{theorem}\label{main}
+Let $R$ be the 32{,}768 bytes of the cartridge (Tetris, World, Rev~1), with the SHA-1
+\begin{center}\ttfamily\upshape 74591cc9501af93873f9a5d3eb12da12c0723bbc.\end{center}
+Let the model console, with cartridge $R$, be in any of the start-up states listed below. Then there are a moment $c$ within the frame and a sequence of
+joypad bytes $u_0,u_1,u_2,\dots$, one per frame, such that the console, given these buttons, satisfies all of the following.
+\begin{enumerate}[nosep]
+\item It never does anything the model does not cover.
+\item From some step on, at every step, RAM byte \texttt{FFE1} is 0 and \texttt{FFAB} is 0.
+\item RAM byte \texttt{FF9C} is 6 at infinitely many steps.
+\item Every number of frames is eventually reached.
+\end{enumerate}
+\end{theorem}
+
+\noindent The start-up states are all combinations of
+\begin{itemize}[nosep]
+\item the documented processor registers of DMG-0, of DMG-CPU A/B/C, or of the Game Boy Pocket;
+\item any of the 65{,}536 values of the divider;
+\item any of the 17{,}556 positions of the picture within a frame;
+\item any contents of work RAM, high RAM, video RAM and sprite memory.
+\end{itemize}
+The number $c$ belongs to the player: buttons change once per frame, and $c$ says where in the frame. The first byte is
+held from the start, the second from $17{,}556-c$ M-cycles later, and then one per frame.
+
+\textbf{$c$ and the buttons depend on the start.} A player would have to know the divider and the position of the picture, which nobody can see. The
+theorem says that the right buttons exist, not that anyone could find them at the machine.
+
+In Lean (\path{Statement.lean}, slightly shortened; \texttt{rom} is the content of the reader's own file):
+\begin{lean}
+def PlayedForever (m : Machine) (buttons : Nat → UInt8) : Prop :=
+  let console := Replay.Clocked.run gameBoy buttons (m, 0)
+  (∀ n, (console n).1.bus.fault = 0) ∧
+  (∃ N, ∀ n, N ≤ n → (console n).1.ram 0xFFE1 = 0 ∧ (console n).1.ram 0xFFAB = 0) ∧
+  (∀ N, ∃ n, N ≤ n ∧ (console n).1.ram 0xFF9C = 6) ∧
+  (∀ F, ∃ n, F ≤ (console n).2)
+
+theorem tetris_can_be_played_forever_from_every_start :
+  sha1 rom = "74591cc9501af93873f9a5d3eb12da12c0723bbc" ∧
+  ∀ start : Start, ∃ c, c < 17556 ∧
+    ∃ buttons, PlayedForever (start.machine rom c) buttons
+\end{lean}
+
+The three bytes are the game's own variables. \texttt{FFE1} is its state number, and 0 means that a piece is in play;
+topping out changes it to 1 and then to the game over screens. \texttt{FFAB} is 1 while the game is paused. \texttt{FF9C} counts from 1 to 6 while completed
+rows flash. So part 2 says ``never game over, never paused'' and part 3 says ``rows are completed again and again'',
+which rules out an idle screen. \textbf{These readings are observations about the game, not theorems.} For \texttt{FFE1} they
+held in 440{,}000 frames of random play. The movie can also simply be watched.
+
+\paragraph{The simple case.} For one start, the documented one of DMG-CPU A/B/C, no resets are needed: the movie itself, played from
+power-on, never ends. This was our first theorem. It is kept as \path{StatementSimple.lean}, because its list of buttons is a file that one can look at and play.
+
+\paragraph{Status.} \word{proved (trusts compiler)}. In plain words: Lean's small, much-tested kernel checked every
+logical step except six finite computations, among them the replay of 1{,}285{,}904 frames, and for those we rely on the Lean compiler
+having translated the checking programs correctly. Two of the six run on several cores, and there we also rely on the part of Lean that manages this.
+
+\section{The machine model}
+
+The model is a Lean function \texttt{Machine.step} from machine states to machine states. One step is one instruction, one interrupt
+dispatch, or one idle machine cycle of \texttt{HALT}. Time is counted in M-cycles (4 clocks of 4.194304\,MHz), and every
+bus access happens in its own M-cycle. The state holds the CPU registers, all RAM, video RAM and sprite memory, the 16-bit divider, the timer,
+the serial port, sprite DMA, the interrupt flags, and the position of the picture beam with its interrupts. There are no pixels
+and there is no sound: the program cannot read the former, and reading the latter is forbidden in the model. The file
+\path{SPEC.md} describes the model in English and gives a source for each fact.
+
+\paragraph{No guessing.} Where the model does not know what a console does, it sets a field called \texttt{fault}, and the checker
+rejects every run in which \texttt{fault} is ever non-zero. Examples are reads of audio registers, undefined opcodes, bus
+conflicts during DMA, the sprite memory corruption bug, and drawing times that depend on the window. Part~1 of the theorem says that
+this never happens. Reading a byte of RAM that nothing has written since power-on is a fault as well, so an accepted run does
+not rest on the initial RAM contents. (For the simple case, that this bookkeeping is right was checked by inspection, not proved. Theorem~\ref{main} speaks about all memory contents, so there it is part of the proof.)
+
+\paragraph{Buttons.} A frame of input is 17{,}556 M-cycles. Each frame has one byte of held buttons, which takes effect at the
+first instruction boundary at or after the start of the frame. Left with Right, or Up with Down, is a fault, since a real pad cannot do it. A
+human is freer than this, which only makes the existence claim stronger.
+
+\paragraph{Start-up.} The boot program is not run. The model starts where it hands over to the cartridge. As far as published tests show, a real
+console of the three kinds hands over with one fixed divider value and one fixed position of the picture. The divider is measured to the M-cycle (mooneye's \path{boot_div} tests, run
+by their author on real units). For the picture, only two published test sets are that exact (Gambatte's and
+gbmicrotest's), and their hardware is recorded only by a label. This was the weakest input of our first theorem. Theorem~\ref{main} does not need it, since it covers every
+position and every divider value. The set is therefore much larger than what is known to occur. The other hardware registers have the documented values,
+which are the same for the three kinds.
+
+\section{The movie}\label{movie}
+
+The state of the console contains counters, and all of them must come back. We went through them one by one.
+
+\begin{itemize}[nosep]
+\item Score, lines and level stop at 999{,}999, 9{,}999 and 20. So the movie first plays until they are full.
+\item The divider wraps every 65{,}536 clocks, and a frame has $70{,}224=2^4\cdot 4{,}389$ clocks. The game never writes to the divider. The state
+  can therefore only repeat after a multiple of $2^{16}/2^{4}=4{,}096$ frames. Our loop has exactly this length, the shortest possible.
+\item Everything else (the board, the queue of pieces, timers, sprite tables, stack leftovers) must be brought back by play.
+\end{itemize}
+
+One lap starts with an empty field, drops 80 pieces, clears 32 rows as 8 Tetrises, each of which leaves the field empty,
+and ends with the same three pieces waiting. The movie consists of 1{,}281{,}808 frames of prefix (about 6 hours) and the lap of
+4{,}096 frames. The music is off, since a tune has a period of its own; the simulator also found a loop with music,
+72 laps long, which we did not check in Lean.
+
+The movie was found with an ordinary emulator written in C and a beam search over placements and landing times. The search picked pieces
+whose draw survives a timing error of some clocks. Nothing of this has to be trusted, because the movie is only a list of buttons, and the checker plays it from power-on.
+
+\section{From every start to the movie}
+
+The movie works from one start only, because the game draws its pieces from the divider. Idle frames in front of it do not repair that: a frame moves the
+divider by a multiple of 4 M-cycles, so three quarters of its values stay out of reach.
+
+\paragraph{How the two resets work.} Holding A, B, Select and Start makes the game start over by itself. Its first routine then waits for the picture to reach a
+certain line, switches the picture off and clears all memory. After that nothing is left of the old registers, the old memory or the old position of the picture; only
+the divider still knows where we came from, and the game has not looked at it yet. How long a reset takes varies by a few M-cycles with
+the moment of the press, and this small variation moves the divider by amounts that idle frames cannot give. So a route is: wait, reset, wait, reset, and join the movie at
+its input byte~13. A search over the lengths of the waits found that two resets are enough for each of the 16{,}384 values that the divider can have in
+M-cycles, with at most 72 seconds between the first and the last clearing of memory, and 34 on average. One reset reaches only 2{,}144 of them.
+
+The search is not trusted. Its result is two tables, one with 4{,}094 resets and one that names two of them for each divider value, and a wrong table can only make a check fail.
+
+\section{The proof}
+
+The logical core is short and knows nothing about the Game Boy (\path{GBLean/Replay.lean}):
+
+\begin{lean}
+theorem replay_loop_forever (step : σ → ι → σ) (bad : σ → Prop) (s0 : σ)
+    (pre loop : List ι) (hne : loop ≠ [])
+    (hloop : run step (run step s0 pre) loop = run step s0 pre)
+    (hgood : ∀ k, k < loop.length → ¬ bad (run step (run step s0 pre) (loop.take k))) :
+    ∀ n, pre.length ≤ n → ¬ bad (runStream step s0 (script pre loop hne) n)
+\end{lean}
+
+If a prefix leads to a state $S$, a loop leads from $S$ back to exactly $S$, and no state on the way round is bad, then prefix,
+loop, loop, \dots\ never meets a bad state again. The theorem that is used is the same idea for a machine that executes many
+instructions per input, and it speaks about \emph{every instruction boundary}, not only about frames (\path{Replay.Clocked.forever}).
+
+On top of it sits a program, \texttt{checkTetris}. It compares the SHA-1 of the ROM, plays the prefix, remembers the state, plays
+the loop, compares the complete state with the remembered one, and tests the conditions of Theorem~\ref{main} at every instruction. It is proved
+sound:
+\begin{lean}
+theorem GB.tetris_forever (rom : ByteArray) (fill : UInt8) (mv : Movie)
+    (h : checkTetris rom fill mv = true) : ∃ u : Nat → UInt8, ...   -- the four parts
+\end{lean}
+Both theorems depend only on Lean's three standard axioms. What remains is the hypothesis: that \texttt{checkTetris}
+returns \texttt{true} for this ROM and this movie. That is about 9{,}590 million steps of the machine, 8{,}080 million of them in the
+game's three-instruction wait loop (counted before the correction of Section~\ref{limits}). We let Lean evaluate it as compiled code with \texttt{native\_decide}. The compiled
+program does many rounds of the wait loop at once; that it gives the same result as the original one is proved.
+
+\paragraph{Every start.} The rest is an argument about looking away. A second version of the machine keeps a note of each byte of memory that has not been written yet, and of every look at such a byte or at the
+divider. We prove that a run in which nothing was noted is also the run of every console with other memory contents and another divider value (\path{Shift.lean},
+\path{Track.lean}). So a finite number of runs is enough:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Computation & What it shows\\
+\midrule
+\texttt{starts\_ok} & 3 register sets $\times$ 17{,}556 picture positions, each with 8 input clocks: memory is cleared, and the states then agree but for the divider and two small remainders of the start\\
+\texttt{mids\_ok} & 48 runs from there on, in which the two remainders vanish: one standard state for each input clock\\
+\texttt{edges\_ok} & each of the 4{,}094 resets leads from one standard state to another and moves the divider as the table says\\
+\texttt{cover\_ok} & for each of the 16{,}384 divider values two resets add up to the right amount\\
+\texttt{join\_ok} & the last standard state is the state of the movie before its input byte 13\\
+\texttt{checked} & the movie: the hypothesis above\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The divider has 65{,}536 values in clocks. That its two lowest bits never matter is proved without computation. Each of the six is evaluated as compiled code. Lean records this
+honestly as one extra axiom for each, visible in the output of \texttt{\#print axioms}:
+
+\begin{lean}
+propext, Classical.choice, Quot.sound, cover_ok._native.native_decide.ax_1_1, edges_ok...,
+join_ok..., mids_ok..., starts_ok..., TetrisClosed.checked._native.native_decide.ax_1_1
+\end{lean}
+
+A kernel-only replay was estimated and not attempted.
+
+\section{What is trusted}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Step & Rests on\\
+\midrule
+A closed loop never ends; the checker is sound & Lean's kernel and its three standard axioms\\
+The six computations & also the Lean compiler and its runtime, the C compiler behind it, and the computer; two use Lean's tasks for several cores\\
+The model behaves like a Game Boy & tests and documents (Section~\ref{tests}), nothing else\\
+\texttt{FFE1}, \texttt{FFAB} and \texttt{FF9C} mean what we say & observation of the game\\
+A real console starts in one of our states & published tests on a few units\\
+The file is the cartridge & its SHA-1\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Tests}\label{tests}
+
+None of this is proof.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Test & Result\\
+\midrule
+SingleStepTests/sm83 & 500{,}000 tests, 0 failures, comparing registers, RAM and every bus access. The bus trace of the 1{,}000 \texttt{HALT} tests is not
+compared. The 1{,}000 \texttt{STOP} tests are rejected as not modelled.\\
+mooneye acceptance tests & 65 of 75 pass. Nine of the ten failures are made for other consoles, and one needs a cartridge with RAM.\\
+gbmicrotest & 508 of 513 programs assemble with our assembler; 457 pass, 23 fail, 28 give no result. Of the 23, 18 need the
+window, which the model does not cover. All 47 power-on position tests pass, and only at our beam position.\\
+A demo game written for this project & the good movie is accepted, seven spoiled ones are rejected\\
+Random play of Tetris & 440{,}000 frames without a fault\\
+Routes, in the simulator & 2{,}000 random starts, each with other memory contents, all reach the movie's state\\
+Routes, in SameBoy & 200 random starts, placed by us, all reach the state that the movie expects\\
+Damaged tables & one digit changed in either table: refused. Nine wrong resets, routes and movies: refused\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Two emulators, then a third.} The simulator that found the movie and the Lean model were written separately, and they agree on
+the movie. They also agreed on a mistake, see Section~\ref{limits}. The third witness is SameBoy~1.0.5, which other people wrote. Its boot program is a rewrite that hands over at another divider and picture position, on line 144. \textbf{So the
+movie alone fails there}: the game is over at frame 759. When SameBoy is started the way a DMG is documented to start, the loop closes: we ran 153 laps, and
+after each one all 16{,}825 bytes that the program can see were unchanged. With the two resets for its own start, SameBoy as shipped plays the game as well, and only buttons are
+sent to it: the whole lead-in and then three laps, after each of which RAM and divider were the same. (Our program reads the divider from the emulator to choose the route.) SameBoy's own complete state does not come
+back: some hidden sound counters differ, which the program cannot read. So ``the complete state repeats'' is a statement about our model.
+
+\paragraph{How exact the start has to be for the movie alone.} We moved the start in both programs. The loop survives a beam position that is off by
+$-1$ to $+6$ M-cycles and a divider that is off by $-1$ to $+2$. The Lean model and SameBoy fail at the same frames outside these limits (at frame
+946 for a beam 2 M-cycles early, 1{,}059 for one 7 late).
+
+\section{Limits, and a correction}\label{limits}
+
+\begin{itemize}[nosep]
+\item No real console was used. The movie would need six hours without one late press.
+\item The buttons depend on the start. There is no claim about one list for all consoles.
+\item Super Game Boy, Color and Advance are not covered, nor a start with other values in the remaining hardware registers, nor a console that skips or changes the boot program.
+\item Sound is not modelled. The proof includes that the program never reads a sound register in these runs.
+\item Picture positions finer than one M-cycle are not covered.
+\item ``For ever'' is about the model. A real battery is not modelled.
+\end{itemize}
+
+The first version of the theorem was about a machine with an error. Both emulators took the vertical-blank and
+picture interrupts one M-cycle later than published tests measure on hardware. Since both had the same error, their agreement
+could not show it. A reviewing agent found it with gbmicrotest, and a separate cross-check found it with two other
+test sets. The rule was corrected in both, the tests joined the suite, and the theorem was proved again. The same
+movie is accepted by the corrected machine.
+
+\section{Earlier work}
+
+\begin{itemize}[nosep]
+\item \textbf{Abstract Tetris.} \path{PabloRaigoza/tetris-killer}~\cite{killer} came earlier and answers a different question. It is
+about abstract Tetris with a 7-bag randomiser and hold, against \emph{every} order of the bags, clearing only Tetrises; the evidence is a certificate with independent
+checking programs. There the opponent deals the pieces; here a particular program does, from the
+console's clock.
+\item \textbf{Consoles in Lean.} \path{gunboatsss/lean-gameboy}~\cite{leangb} is a Game Boy emulator in Lean~4 with proofs about its parts, and
+\path{Beneficial-AI-Foundation/nes-lean}~\cite{neslean} does the same for the NES. We did not use their code.
+\item \textbf{Proofs about real games.} Harmonic's proof that a Celeste Classic speedrun is optimal~\cite{celeste} appeared a month before this work.
+\item \textbf{Mathematics of Tetris.} Besides~\cite{brz,burgiel}, Demaine, Hohenberger and Liben-Nowell~\cite{hard} showed that the offline game is NP-hard.
+\end{itemize}
+
+PixelZen Longplays published a game of 12 hours on the cartridge on 16 December 2026 (\url{https://www.youtube.com/watch?v=9J0uzh2S97Q}). We found no earlier endless game on it (search of 24 December 2026). Web searches cannot show that there is nothing.
+
+The model rests on public knowledge that others collected over many years: Pan Docs, the mooneye test suite, gbmicrotest, Gambatte's and Wilbert Pol's
+tests, SingleStepTests, and the disassembly \path{kaspermeerts/tetris}, which the search used as a reading aid.
+
+\section{How it was made}
+
+AI agents (Claude) wrote the emulator, the search, the Lean model, the proofs, the tests and this text. The person in the project, jfulfo, chose the direction and the games, supplied their own
+copies of the games and made the decisions. This is an independent project, not one of Anthropic. The Lean project took under four hours from its first commit to the report on
+the corrected machine, in one night, and the theorem for every start about two hours more. Different agents wrote the simulator and the Lean model without reading each other's emulator code.
+Another agent had the task of attacking the results, and it found the interrupt error. \textbf{No person has read or checked the statement or the proof so far.}
+
+\section{Checking it yourself}
+
+You need your own copy of the cartridge, Lean 4.37.1 (installed by \texttt{elan} from the \path{lean-toolchain} file) and some patience: on a busy desktop PC the whole check took seven to eight minutes with up to 14 threads, and the simple case alone under two minutes on one.
+Put the dump at \path{rom/tetris.gb} and run \texttt{sh check.sh}. It compares the SHA-1, deletes old results, builds both theorems and compares their statements and axioms with the published ones. Without a ROM, \texttt{sh checks/demo.sh} runs the same chain on a small game that
+we wrote. We cannot supply the ROM. Do not pass on the build folder, because it contains the bytes of yours.
+
+\begin{thebibliography}{9}\small
+\bibitem{brz} J.~Brzustowski, \emph{Can you win at Tetris?}, Master's thesis, University of British Columbia, 1992.
+\bibitem{burgiel} H.~Burgiel, How to lose at Tetris, \emph{The Mathematical Gazette} 81 (491), 1997, 194--200.
+\bibitem{hard} E.~D.~Demaine, S.~Hohenberger, D.~Liben-Nowell, Tetris is hard, even to approximate, 2002, arXiv:cs/0210020.
+\bibitem{killer} \url{https://github.com/PabloRaigoza/tetris-killer}
+\bibitem{leangb} \url{https://github.com/gunboatsss/lean-gameboy}
+\bibitem{neslean} \url{https://github.com/Beneficial-AI-Foundation/nes-lean}
+\bibitem{celeste} Harmonic, Celeste Classic speedrun, 23 November 2026, \url{https://www.harmonic.fun/news/celeste-classic-speedrun/}
+\bibitem{tests} \url{https://github.com/Gekkio/mooneye-test-suite}, \url{https://github.com/aappleby/gbmicrotest},
+\url{https://github.com/SingleStepTests/sm83}, \url{https://github.com/pokemon-speedrunning/gambatte-core},
+\url{https://github.com/wilbertpol/mooneye-gb}, \url{https://gbdev.io/pandocs/}, \url{https://github.com/LIJI32/SameBoy}
+\end{thebibliography}
+\end{document}

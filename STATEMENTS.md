@@ -22,3 +22,10 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 | claim | label | main limit |
 |---|---|---|
 | On the NTSC cartridge no legal race shows less than 5.57 seconds, and 5.57 is reached, in our model of the console. | PROVED (kernel only) | Legal means: neither a false start nor a blown engine. The time itself was known before. Another machine-checked proof appeared on 24 December 2026 (US time), before ours. |
+
+## Game Boy Tetris
+
+| claim | label | main limit |
+|---|---|---|
+| For every start-up state in a large set there are button presses with which the original cartridge is, from some point on, never game over and completes rows again and again, in our model of the console. | PROVED (trusts compiler) | The buttons depend on the start, which nobody can see on a console. |
+| For the documented start of DMG-CPU A/B/C one list of buttons, in this repository, does it. | PROVED (trusts compiler) | One exact start-up timing. |

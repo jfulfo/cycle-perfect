@@ -1,0 +1,9 @@
+GB.TetrisPieces.forever : ∃ u,
+  have c := GB.play GB.TetrisPieces.rom 0 u;
+  (∀ (n : Nat), (c n).fst.bus.fault = 0) ∧
+    (∃ N, ∀ (n : Nat), N ≤ n → (c n).fst.ram GB.stateByte = 0 ∧ (c n).fst.ram GB.pauseByte = 0) ∧
+      (∀ (N : Nat), ∃ n, N ≤ n ∧ (c n).fst.ram GB.flashByte = 6) ∧ ∀ (F : Nat), ∃ n, F ≤ (c n).snd
+'GB.TetrisPieces.forever' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ GB.TetrisPieces.checked._native.native_decide.ax_1_1]

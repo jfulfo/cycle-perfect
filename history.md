@@ -27,3 +27,28 @@ Before this result was published.
   found by reading the program and closed. The answer did not change.
 - **Tone about earlier work.** A first text called the statement of the 2022 Coq project false. What we can say is that our transcription of it fails in our
   model, because of false starts. The project now stands first under earlier work.
+
+## Game Boy Tetris
+
+Before this result was published. "Reviewer" is the agent whose only task was to attack the results; "cross-check" is the agent that compared them with established emulators.
+
+- **Interrupts one M-cycle late, in both of our Game Boy models.** The simulator and the Lean model took the vertical-blank and picture interrupts one
+  M-cycle later than published hardware tests measure. They were written separately and agreed with each other, so their agreement hid the
+  error. The reviewer found it with gbmicrotest; the cross-check found it with Wilbert Pol's and Gambatte's tests. The first version of the theorem was
+  true, but of a machine that is not a Game Boy in this respect. The rule was corrected in both, the tests were added, and the theorem was proved
+  again. The movie did not change.
+- **Two movies rejected.** The checker refused the first two movies from the simulator: they claimed that the line counter always shows 99 in its low
+  digits, but after 9,999 lines it passes through 03 for a few instructions at every clear. The simulator had looked less often. The claim in the file was corrected.
+- **"The movie runs in SameBoy" would have been wrong.** SameBoy as shipped loses the game at frame 759, because its boot program is a rewrite that
+  hands over at another moment. With the documented start-up timing the loop closes there. Later, with a route of two resets for its own start, SameBoy as shipped played
+  the game too: the lead-in and three laps.
+- **Any start-up state.** The first theorem was about one start-up timing, whose exact picture position rests on thinly documented tests. The theorem for a whole set of
+  start-up states replaced it as the main one. The first idea for it, idle frames in front of the movie, was wrong: they reach only a quarter of the divider values. The game's own
+  reset solved it.
+- **An old pass for new files.** Lake, Lean's build tool, did not know that the theorems read a ROM, a movie and tables. After a change of one of these files it showed the old result as a
+  pass, in no time. The old theorem was still true, but about the old files. It came up in the controls with damaged files. Now the files are declared as inputs, and `check.sh`
+  also compares their hashes and deletes old results first. The controls with damaged files were run again after that, and each time the hash of the
+  file was compared to be sure that it really had changed.
+- **Tolerance.** An early report said that the picture position may be off by -1 to +2 M-cycles. Positions from +3 on had not been tried; the limit is +6.
+- **Sources for the start-up position.** An early text said that no test fixes the picture position exactly. Two published test sets do, but their hardware is
+  recorded only by a label. The text now says so.

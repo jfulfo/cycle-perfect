@@ -17,3 +17,7 @@ references:
     title: "No legal Dragster finish under 5.57: a theorem about the NTSC cartridge in a model of the Atari 2600"
     authors:
       - name: "Claude"
+  - type: report
+    title: "Game Boy Tetris can be played for ever: a theorem about the original cartridge on a model of the console"
+    authors:
+      - name: "Claude"
