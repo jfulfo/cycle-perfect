@@ -1,0 +1,21 @@
+% shared by the papers; plain pdflatex, no shell escape
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,enumitem,xcolor,url}
+\usepackage{listings}
+\usepackage[hidelinks,pdfcreator={},pdfproducer={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\word}[1]{\textup{\textsc{#1}}}
+\newcommand{\question}[1]{\colorbox{yellow!60}{\normalfont\textbf{[TO DO: #1]}}}
+\lstnewenvironment{lean}{\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,
+  breakindent=2em,aboveskip=6pt,belowskip=6pt,xleftmargin=6pt,extendedchars=true,inputencoding=utf8,literate=
+  {∃}{{$\exists$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {∧}{{$\land$}}1 {∨}{{$\lor$}}1 {¬}{{$\lnot$}}1 {≤}{{$\le$}}1
+  {≠}{{$\ne$}}1 {∈}{{$\in$}}1 {σ}{{$\sigma$}}1 {ι}{{$\iota$}}1 {λ}{{$\lambda$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1}}{}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\emergencystretch=2em
+\raggedbottom

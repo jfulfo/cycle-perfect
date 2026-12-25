@@ -1,0 +1,246 @@
+# Pac-Man (arcade, the original program of 1980, MAME set `pacman`)
+
+**A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,337,960 on one coin, beating the record score of 3,333,360 by 4,600.** It uses a bug in the game's adding of points, which once, on level 16, gives 9,800 points too many. The coin goes in 12 seconds after power-on; after that only the joystick is used. It was
+played in stock MAME 0.289 only. **The claim is for this emulator:** the bug depends on exact timing, and a real board probably makes the processor wait where MAME does not; then this list of moves would not work there as it is. A program made the game, so it is no human record and no leaderboard record. The bug, the games and the texts are the work of AI agents (Claude), and **no person has checked them yet**.
+
+![Two Pac-Man screens, two frames apart: the score goes from 279,990 to 290,040; it should be 280,240](score-jump.png)
+
+A second tool-assisted game on one coin scores 3,335,360. Its wrong addition comes earlier, after 12 minutes, so it is the one to watch. [The paper](paper.pdf) explains the error step by step.
+
+## See it yourself in 12 minutes
+
+You need [MAME](https://www.mamedev.org) **0.289** and your own ROM set `pacman`; the game is not included. In this folder:
+
+```sh
+export MAME=/path/to/mame ROMS=/folder/that/holds/the/set     # the folder with pacman.zip; on Windows use Git Bash and paths like C:/...
+sh recordings/play.sh watch short NEWFOLDER
+```
+
+A window opens and the game with 3,335,360 points plays by itself. After 11 min 54 s, on level 8, Pac-Man eats the second energizer of the level at **109,950** points. He gets 50 points for it and 200 for the ghost that follows him, so the score should be 110,200. It jumps to **120,000**. Then close the window.
+In the game with 3,337,960 points the same happens on level 16, after 24 min 45 s: from 279,990 to 290,040. [More commands](#how-to-watch) play the whole games and their controls.
+
+## How exact it is
+
+With the same joystick moves we tried 43 neighbouring times for the coin, from 18 frames earlier to 24 later. In the first game 13 of them give the gain, in the second game 11. The others give the right sum.
+
+**We think that no person can play these movies.** For the second game we measured it. Up to the wrong addition it needs 2,186 pushes of the joystick, and 1,748 of them have to come in one exact frame. With only the pushes of level 8 shifted at random by up to one frame, no try gave the wrong addition: 0 of 822. Even with every push
+of level 8 inside its own window, so that the path stays the same, it came in only 118 of 164 tries. For the first game the joystick was not measured; it was made in the same way. Whether there is a pattern that a person could play is not known. All these tests were made in our own emulator, without wait states, not in MAME.
+
+## The scores
+
+Status: **TESTED**. All games here run on the original 1980 program, MAME set `pacman`. We found no earlier report of this bug (search of 24 December 2026).
+
+| category | score | coins before the game | coins during play | switches | |
+|---|---|---|---|---|---|
+| **one coin** | **3,337,960** | 1, after 12 seconds | 0 | 5 lives, bonus life at 10,000 | one wrong addition |
+| one coin, second game | 3,335,360 | 1, after 12 seconds | 0 | the same | one wrong addition |
+| one coin, every point added correctly | 3,333,360 | 1 | 0 | the same | the "perfect" score, reached before us by others |
+| coins during play | 3,350,500 | 1 | 5 | 5 lives, bonus life at 20,000 | four wrong additions |
+| | 3,340,670 | 1 | 2 | the same | one wrong addition |
+| | 3,349,790 | 1 | 4 | the same | three wrong additions; not in this folder |
+
+**Limits, for all of these games:**
+
+- **A computer made them.** Search programs found the presses. Nobody played them.
+- **The timing is that of MAME 0.289.** The error needs an interrupt between two particular instructions. A real board probably has wait states that MAME leaves out; if so, these recordings would not work there as they are.
+  What we know about them is second hand, and we found no published measurement on a real board. In our own model of a board with such wait states the error exists too, on levels 5 and 15, with other inputs and with coins during play; the games on one coin were not tried with wait states. That is a model.
+  **No original board was tried.**
+- **None of the scores is shown to be the highest possible.**
+- The game counts only six digits. The score starts again at 0 three times, so the last screen of the first game shows **337,960**.
+- All games start at power-on and use coins, start button and joystick only: no change of memory, and no service switch. The one for skipping levels (rack advance) was not used.
+- No person has checked these results so far.
+
+## 1. One coin: 3,337,960
+
+| | |
+|---|---|
+| the coin | input frame 720, 12 seconds after power-on |
+| after that | the start button once, then only the joystick |
+| the wrong addition | level 16, 24 min 45 s after power-on, at the second energizer: from 279,990 to **290,040**. Right would be 280,240 |
+| lives | none is lost before level 256. There all are used up, as in a perfect game, for the dots that come back with each life |
+| end | 4 h 48 min after power-on |
+
+**The control.** The same play with the coin 24 frames later has no wrong addition and ends with 3,328,160 points. The difference is exactly 9,800, and it appears on level 16.
+
+| | |
+|---|---|
+| a perfect game | 3,333,360 |
+| left behind on level 16, so that the score fits: two ghosts at the first energizer | - 2,400 |
+| left behind on level 16: three ghosts after the wrong addition | - 2,800 |
+| **awarded** | **3,328,160** |
+| the error | + 9,800 |
+| **score** | **3,337,960** |
+
+Files: `recordings/pacman-one-coin-3337960.inputs.gz`, a recording of it by MAME itself (`pacman-one-coin-3337960.inp`, SHA-1 `ace9473bd8384586ace8366b1afad1d094a4cf17`), and the control (`pacman-one-coin-control-3328160`).
+
+### The second game: 3,335,360
+
+It scores 2,600 points less, but the bug can be seen after 12 minutes. The coin goes in at input frame 732, 12 seconds after power-on. The wrong addition comes on level 8, 11 min 54 s after power-on, at the second energizer: from 109,950 to **120,000**. Right would be 110,200. The control, with the coin 18 frames later, ends with 3,325,560 points and has no wrong addition.
+Left behind are the last ghost at one energizer of level 1 (1,600), and on level 8 two ghosts at the first energizer (2,400), the first fruit (1,000) and three ghosts after the wrong addition (2,800): 3,333,360 - 7,800 + 9,800 = 3,335,360.
+
+Files: `recordings/pacman-one-coin-3335360.inputs.gz`, the same up to the wrong addition (`pacman-one-coin-short`), and the control (`pacman-one-coin-control-3325560`).
+
+### Why the time of the coin matters
+
+The interrupt that comes with every frame also keeps a clock of hours, minutes and seconds from power-on. The more digits change, the longer this takes: 276 processor cycles for an ordinary tenth of a second, 362 for a full second. The time of the coin decides which step falls into the frame of the energizer.
+In both games the ghosts stand so that an ordinary tenth of a second is enough.
+
+## 2. One coin, every addition correct: 3,333,360
+
+A complete game with the known perfect score, coin 10 seconds after power-on: `recordings/pacman-one-coin-perfect-3333360.inputs.gz`. People reached this score long before us. It is here as a comparison.
+
+## 3. Coins during play: 3,350,500
+
+Here coins are put in while the game is being played, which has nothing to do with playing the maze. A coin gives the program a little extra work, and that moves its addition to the moment at which it goes wrong. The error then happens four times:
+
+| level | time | the score goes from | to | it should be |
+|---|---|---|---|---|
+| 8 | 11 min 28 s | 109,970 | **119,970** | 110,170 |
+| 12 | 18 min 44 s | 189,970 | **199,970** | 190,170 |
+| 13 | 20 min 32 s | 219,970 | **229,970** | 220,170 |
+| 15 | 24 min 30 s | 269,970 | **279,970** | 270,170 |
+
+Also in this folder: a simpler game with 3,340,670 points and one such error, on level 15 (259,870 to 269,870 instead of 260,070), and two short games that stop on level 5. One goes from 19,970 to **29,970**, the other loses 10,000 and goes to **10,170**; both should be at 20,170.
+
+**Where the points come from**
+
+| | the game with four errors | the game with 3,340,670 |
+|---|---|---|
+| a perfect game | 3,333,360 | 3,333,360 |
+| left behind: one fruit each on levels 6 and 7 | - 1,700 | |
+| left behind: ghosts on levels 11 and 14, so that the score fits | - 11,200 | |
+| ghosts that cannot be eaten any more after an error, on the levels where it happens | - 8,800 | - 2,400 |
+| nine dots on level 256 for each life lost | - 360 | - 90 |
+| **awarded** | **3,311,300** | **3,330,870** |
+| the errors, 9,800 each | + 39,200 | + 9,800 |
+| **score** | **3,350,500** | **3,340,670** |
+
+We computed this level by level from the list of score changes. A game in between, with three errors, has 3,349,790 points; it is not included.
+
+## What goes wrong
+
+The score of player 1 is kept in three bytes, two decimal digits in each: `4E80` (tens and ones), `4E81` (thousands and hundreds), `4E82` (above). One routine, at `2A5A`, adds points to it, one byte after the other. It is
+reached in two ways:
+
+- for dots, energizers and fruit from the **main loop**, which works through a list of tasks;
+- for a ghost directly from the **interrupt** that comes once per frame (the call at `1780`).
+
+Nothing stops the interrupt from coming while the main loop is in the middle of its own addition. Then the ghost's points are added to a half-finished score, and afterwards the main loop writes
+back a byte that it had worked out before.
+
+In the two short games with coins during play Pac-Man eats an energizer (50 points) at 19,920, and a ghost (200 points) in the next interrupt.
+
+| | `4E82` | `4E81` | `4E80` | score |
+|---|---|---|---|---|
+| before | 01 | 99 | 20 | 19,920 |
+| main loop has added 50 to the lowest byte | 01 | 99 | 70 | 19,970 |
+| **gain:** it has worked out the middle byte, 99, but not yet written it (`2A70`). The interrupt adds 200 | 02 | 01 | 70 | 20,170, correct |
+| the main loop goes on and writes 99 | 02 | **99** | 70 | **29,970** |
+| **loss:** it has also written the middle byte and worked out the upper one, 01, but not yet written it (`2A77`). The interrupt adds 200 | 02 | 01 | 70 | 20,170, correct |
+| the main loop goes on and writes 01 | **01** | 01 | 70 | **10,170** |
+
+This is the case in which the lowest byte gives no carry. In both games on one coin it does. In the first, 27 99 90 plus 50 is 27 99 40 with 1 to carry, so the main loop works out 00 for the middle byte with again 1 to carry. The interrupt adds 200 to the half-finished 27 99 40 and leaves 28 01 40. Then the main loop writes its 00 and adds its 1 to the 28: 29 00 40.
+The step over 280,000 is counted twice.
+
+In both cases the gain is 10,000 for the carry minus the 200 that are overwritten. It needs 98 or 99 in the middle byte. The other gains have 99 there too, except the one at 259,820,
+which has 98: 25 98 70 becomes 26 00 70 in the interrupt and 26 **98** 70 after it. With any other value there, the same moment just loses the ghost's 200 points. In the loss the high score
+on the screen shows the correct 20,170, since it was updated inside the interrupt.
+
+**How the moment is hit.** The interrupt has to come right before the instruction at `2A6F` or `2A70` for the gain, and at `2A76` or `2A77` for the loss: a few processor cycles out of 50,688 in a frame. When the main loop
+gets to its addition depends on how much other work there is. In the games on one coin the positions of the ghosts and a step of the clock give it, and the time of the coin decides in which frame which step falls. In the other games a coin put in during play does. The searches tried starting times, coin times and
+joystick moves until everything fitted.
+
+## How to watch
+
+You need **MAME 0.289** and your own ROM set `pacman`. The game is not included.
+
+```sh
+export MAME=/path/to/mame ROMS=/folder/that/holds/the/set
+sh recordings/play.sh watch  short   NEWFOLDER    # the second game up to its wrong addition, 11 min 54 s, in a window at normal speed
+sh recordings/play.sh report short   NEWFOLDER    # the same without a window; lists all changes of the score and those that the rules do not explain
+sh recordings/play.sh watch  onecoin NEWFOLDER    # the whole game with 3,337,960 points, 4 h 48 min; its wrong addition comes after 24 min 45 s
+sh recordings/play.sh report onecoin NEWFOLDER    # the same without a window
+sh recordings/play.sh fast   onecoin NEWFOLDER    # MAME's own recording of it, no window and no script; the picture of the end in snap/ shows 337,960
+sh recordings/play.sh report control NEWFOLDER    # its control: 3,328,160
+sh recordings/play.sh report second        NEWFOLDER   # the whole second game: 3,335,360; also watch
+sh recordings/play.sh report secondcontrol NEWFOLDER   # its control: 3,325,560
+sh recordings/play.sh report perfect NEWFOLDER    # 3,333,360
+sh recordings/play.sh watch  full    NEWFOLDER    # with coins during play: 3,350,500 points, 4 h 47 min
+sh recordings/play.sh watch  one     NEWFOLDER    # 3,340,670 points; the error comes after 23 min 11 s
+sh recordings/play.sh watch  gain    NEWFOLDER    # the short game: the error comes after 10 min 38 s
+sh recordings/play.sh watch  loss    NEWFOLDER    # after 9 min 56 s
+sh recordings/play.sh nocoin full    NEWFOLDER    # control: the same inputs without the coins put in during play
+sh recordings/play.sh late   full    NEWFOLDER    # control: these coins one frame later
+```
+
+On Windows run it in Git Bash and give both paths in the form `C:/...`. The script uses a new folder and one of the two files in `recordings/cfg`, which hold nothing but the switches. The games on one coin are lists of inputs, two bytes for each frame, which a script gives to MAME's input ports. The script only reads the memory.
+
+Tested on Windows 11 with Git Bash; not tried on Linux or macOS. The script needs `gzip` and `sha256sum`.
+
+**Your ROM set.** MAME checks it by itself: `mame -rompath ROMS -verifyroms pacman` must say that it is good. If your set is split, `puckman.zip` has to be there too. The files and their SHA-1:
+
+| file | SHA-1 |
+|---|---|
+| pacman.6e | `e87e059c5be45753f7e9f33dff851f16d6751181` |
+| pacman.6f | `674d3a7f00d8be5e38b1fdc208ebef5a92d38329` |
+| pacman.6h | `8e47e8c2c4d6117d174cdac150392042d3e0a881` |
+| pacman.6j | `d4a70d56bb01d27d094d73db8667ffb00ca69cb9` |
+| pacman.5e | `06ef227747a440831c9a3a613b76693d52a2f0a9` |
+| pacman.5f | `4a937ac02216ea8c96477d4a15522070507fb599` |
+| 82s123.7f | `8d0268dee78e47c712202b0ec4f1f51109b1f2a5` |
+| 82s126.4a | `19097b5f60d1030f8b82d9f1d3a241f93e5c75d6` |
+| 82s126.1m | `bbcec0570aeceb582ff8238a4bc8546a23430081` |
+| 82s126.3m | `0c4d0bee858b97632411c440bea6948a74759746` |
+
+## What was checked
+
+| check | result |
+|---|---|
+| the game with 3,337,960 points in stock MAME 0.289, played completely by the coordinating agent and by the agent that made it, with separate scripts that only read memory | 3,337,960; one coin, one start, otherwise only the joystick |
+| the same with `play.sh report`: every change of the score, compared with what the rules can give in one frame | one place is not explained, on level 16. It is spread over two frames: 279,990 to 279,940, the half-finished score, and then to 290,040 |
+| MAME's own recording of this game, played back once without any script (`play.sh fast onecoin`) and once with a script that only reads memory | the last screen shows 337,960; 3,337,960 |
+| control: the same play with the coin 24 frames later, by the same agents and with `play.sh report` | 3,328,160; every change is explained |
+| `play.sh report short` | 109,950, then 109,900, the half-finished score, then 120,000; nothing else that the rules do not explain |
+| the whole second game in stock MAME 0.289, by two agents with separate scripts, and with `play.sh report` | 3,335,360; the same place, and no other, is not explained |
+| its control, by the same agents | 3,325,560; no wrong sum. A frame ends in the middle of the same addition, but later in it (109,950, then 100,000, then the right sum 110,200); the script lists this apart |
+| `play.sh watch short`, the whole 12 minutes at normal speed, with the window and the sound turned off; and 25 seconds in a real window on Windows | the jump from 109,950 to 120,000 after 11 min 54 s; the window opens and plays |
+| `play.sh watch` for the whole games on one coin | not tried |
+| the perfect game on one coin, by two agents | 3,333,360, with the bonus life at 10,000 and at 20,000 |
+| the game with 3,350,500 points in stock MAME 0.289, by two agents with separate scripts that only read memory | 3,350,500 |
+| every change of the score in it, compared with what the rules can give in one frame | four changes are not explained, the four in the table above |
+| the same game without any script | the last screen shows 350,500 |
+| control: without the coins put in during play | 3,311,300, which is 4 x 9,800 less, and no wrong change |
+| control: these coins one frame later | the same: 3,311,300 |
+| the game with 3,340,670 points, all of the checks above | 3,340,670 and one wrong change; both controls 3,330,870 and none |
+| both short games, by the agent that made them, a second agent and with `play.sh report` | the scores above, and only the one wrong change |
+| control for the short games: without the last coins, or with them one frame later | everything the same up to the last score, which is 20,170 |
+| all games with coins during play from the plain input files (`*.inputs`), through MAME's input ports | every change of the score on the same frame as in the recording |
+| the game's own addition run for every score from 0 to 9,990 with the interruption at each of 15 places (our emulator) | wrong sums only at the four places named above; 9,800 too many for the 20 scores from 9,800 to 9,990 |
+
+The last row comes from our working notes and was not repeated for this folder.
+
+## What is not known
+
+We do not claim that 3,337,960 is the most on one coin, or 3,350,500 the most with coins during play. More errors in one game, or cheaper ones, would give more points. We have no upper limit that includes the error.
+
+## Earlier work
+
+**We found no earlier report of this bug.** We searched on 24 December 2026; that is no proof that nobody knows it. We also found no tool-assisted game above 3,333,360 on the original program.
+
+- *Read:* the bug page for the arcade game on tcrf.net (opened by a person; four entries, none about the score); the annotated Ms. Pac-Man disassembly in BleuLlama/GameDocs, which describes both ways into
+  the routine and marks other bugs, but not this one; the Pac-Man disassembly on cubeman.org; Don Hodges' articles on Pac-Man (archive copies); an article on debigare.com; part of a thread from 2008 on
+  classicarcadegaming.com about a wrong picture when an energizer and a ghost are touched together, with no word about the score.
+- *Also read:* [perfectpacman.com, 6 September 2021](https://perfectpacman.com/2021/09/06/dot-two/), which lists claims of 1982 and 1983 far above 3,333,360, up to 12,719,060. They were never verified. The article suspects, among other things, the rack-advance switch, and does not speak of a score error. So we do not say that
+  ours is the first score above 3,333,360. By "the record score" we mean 3,333,360, the perfect score that is generally accepted.
+- *Another machine:* for the 20th Anniversary machine, whose program is different and has a tenth hidden dot, [3,338,420 points were claimed in November 2020](https://www.youtube.com/watch?v=mgonRaE9oJM). That machine has another maximum, and the claimed score is higher than ours without coins during play.
+- *Another tool-assisted run:* FitterSpace made one of the [first maze](https://www.youtube.com/watch?v=VYmuyFJ1Xqw) in 2021.
+- *Searched:* YouTube (21 searches), the web (31) and GitHub (9).
+- *Not seen:* the Fandom wiki, Reddit and the forums of AtariAge, KLOV and Twin Galaxies themselves.
+
+A different kind of score error is known from another game: in Phoenix the score can jump to about 204,000, by Don Hodges' analysis because the program writes past the memory of the score.
+
+## Credits
+
+A project by jfulfo and Claude. jfulfo chose the direction and the game, supplied their own copy of it and made the decisions. Claude, an AI model by Anthropic working as several agents, found the bug, wrote the emulator and the searches, and made the games, the tests and the texts. The project is independent: Anthropic and the makers of Pac-Man and MAME have nothing to do with it.
+
+Thanks to the authors of MAME; to Jamey Pittman for the [Pac-Man Dossier](https://pacman.holenet.info/); to Don Hodges for his articles; to the authors of the annotated disassemblies in [BleuLlama/GameDocs](https://github.com/BleuLlama/GameDocs) and on cubeman.org; and to [perfectpacman.com](https://perfectpacman.com/2021/09/06/dot-two/) for the history of the high scores.

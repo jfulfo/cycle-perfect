@@ -1,0 +1,48 @@
+# Tool-assisted games and findings about real video games
+
+This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
+
+## Arcade Pac-Man: 3,337,960 points on one coin
+
+**A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,337,960 points on one coin, beating the record score of 3,333,360 by 4,600.** It uses a bug that sometimes makes the game add points wrongly.
+
+![Two Pac-Man screens, two frames apart: the score goes from 279,990 to 290,040; it should be 280,240](pac-man/score-jump.png)
+
+[All about it](pac-man/README.md) | [the paper, six pages](pac-man/paper.pdf) | [the recordings](pac-man/recordings)
+
+- **Tool-assisted.** A program chose the joystick moves, frame by frame. Nobody played this game by hand, and we think that no person could. It is no human record and no leaderboard record.
+- **In an emulator only.** It was played in MAME 0.289. The bug depends on exact timing, and an arcade machine probably differs from MAME there; then these moves would not work on it as they are. No arcade machine was tried.
+- **The original program only.** Other Pac-Man machines have other programs and other maximum scores. By the record score we mean 3,333,360, the perfect score of the original program, which people reached long before us.
+- **Not the highest possible score**, as far as we know. We found no earlier report of this bug (search of 24 December 2026), which does not prove that nobody knows it.
+
+### See it yourself in 12 minutes
+
+You need [MAME](https://www.mamedev.org) **0.289** and your own copy of the game, the ROM set `pacman`. The game is not included; [here are the SHA-1 sums](pac-man/README.md#how-to-watch) of its files.
+
+```sh
+git clone https://github.com/jfulfo/cycle-perfect && cd cycle-perfect
+export MAME=/path/to/mame ROMS=/folder/that/holds/the/set
+sh pac-man/recordings/play.sh watch short NEWFOLDER
+```
+
+On Windows run this in Git Bash, which comes with [Git](https://git-scm.com), and write the paths like `C:/games/mame.exe`. `ROMS` is the folder that holds `pacman.zip`, not the zip file. `NEWFOLDER` is any folder name that does not exist yet.
+
+MAME opens a window, and a recorded game plays by itself. After 11 minutes and 54 seconds, on level 8, Pac-Man eats the second energizer of the level at 109,950 points. He gets 50 points for it and 200 for the ghost behind him, so the score should become 110,200. **It jumps to 120,000.** Then close the window.
+
+This is the beginning of our second game, which ends with 3,335,360 points. In the game with 3,337,960 points the same happens on level 16, 24 minutes and 45 seconds after power-on.
+
+## Files for all results
+
+| | |
+|---|---|
+| [STATEMENTS.md](STATEMENTS.md) | every claim in one sentence, with its status and its main limit |
+| [FILES.md](FILES.md) | size and SHA-256 of the recordings |
+| [history.md](history.md) | what was wrong on the way |
+| [THIRD_PARTY.md](THIRD_PARTY.md) | the work of others |
+
+## Credits
+
+A project by jfulfo and Claude. jfulfo chose the direction and the games, supplied their own copies of the games and made the decisions. Claude, an AI model by Anthropic working as several agents, wrote the emulators, the searches, the tests and the texts. The project is independent: Anthropic and the makers of the games and of MAME have nothing to do with it.
+Thanks to the authors of MAME; each folder names the others whose work we used.
+
+Our own files are under [Apache-2.0](LICENSE). The games belong to their owners. How to cite: [CITATION.cff](CITATION.cff).

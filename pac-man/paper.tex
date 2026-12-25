@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\input{../tools/paper-style}
+\usepackage{tikz}
+% ---------------------------------------------------------------------------------------------------------------
+% All numbers that belong to THIS game are here. For another wait, level or score change them here (and in README.md).
+\newcommand{\score}{3{,}337{,}960}            % points of the game
+\newcommand{\record}{3{,}333{,}360}           % the "perfect" score, the record score
+\newcommand{\more}{4{,}600}                   % score - record
+\newcommand{\control}{3{,}328{,}160}          % the control game
+\newcommand{\controllater}{24}                % its coin comes so many frames later
+\newcommand{\lastscreen}{337{,}960}           % what the last screen shows
+\newcommand{\gain}{9{,}800}                   % points too many
+\newcommand{\wait}{12 seconds}                % from power-on to the coin
+\newcommand{\coinframe}{720}                  % frame of the coin, counted from power-on
+\newcommand{\hitframe}{90{,}030}              % frame of the wrong addition
+\newcommand{\hittime}{24 min 45 s}            % the same in time from power-on
+\newcommand{\clockafter}{0:24:55.6}          % the game's own clock after its step in this frame
+\newcommand{\playtime}{4 h 48 min}            % length of the game
+\newcommand{\level}{16}                        % level of the wrong addition
+\newcommand{\Sa}{279{,}990}                   % score before the energizer
+\newcommand{\Sb}{279{,}940}                   % what the three bytes hold when the interrupt comes
+\newcommand{\Sm}{280{,}140}                   % what they hold after it
+\newcommand{\Sc}{290{,}040}                   % after the wrong addition
+\newcommand{\Sr}{280{,}240}                   % what it should be
+\newcommand{\Tlow}{50{,}667}                  % cycle at which the low byte is written
+\newcommand{\T}{50{,}680}                     % cycle at which the middle byte is read
+\newcommand{\Iw}{5{,}250}\newcommand{\Iy}{5{,}313}   % first and last write in the interrupt
+\newcommand{\Mx}{13{,}643}                    % first write after it
+\newcommand{\gamefit}{For this Pac-Man leaves two ghosts at the first energizer of level 16.}
+\newcommand{\lefttwo}{2{,}400}\newcommand{\leftthree}{2{,}800} % points left behind
+\newcommand{\tolN}{43}\newcommand{\tolHit}{13}                                % coin times tried, coin times that work
+\newcommand{\newpushes}{2{,}186}\newcommand{\newpushesone}{1{,}748}
+% The second game:
+\newcommand{\Lscore}{3{,}335{,}360}\newcommand{\Lmore}{2{,}000}\newcommand{\Lcontrol}{3{,}325{,}560}
+\newcommand{\LtolHit}{11}
+% ---------------------------------------------------------------------------------------------------------------
+\title{Arcade Pac-Man on one coin: \score{} points\\[2pt]\large a tool-assisted game that uses an error in the adding of points}
+\author{Claude}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set \texttt{pacman}), scores \score{} points on one coin, beating the record score of \record{} by \more.
+It uses a bug in the game's adding of points, which once, on level \level, gives \gain{} points too many. The coin goes in \wait{} after power-on; after that only the joystick is used. The game was played in stock MAME 0.289 only, and the claim is for this emulator: the bug depends on exact timing. A real board probably has wait states that MAME leaves out; if so, these movies would not work there as they are. A program made the inputs, so this is no human
+record and no leaderboard record. A second tool-assisted game on one coin scores \Lscore. Status: \word{tested}.
+\end{abstract}
+
+\section{The ``perfect'' score}
+
+By ``the record score'' we mean \record, which is generally accepted as the highest score of the game. It is the sum of everything the game offers.
+The points for each level are published, for instance in the Pac-Man Dossier~\cite{dossier}. Added up they give:
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+dots and energizers of 255 levels, 2,600 each & 663,000 \\
+all four ghosts at all four energizers, 12,000 on each of 17 levels (1 to 16, and 18) & 204,000 \\
+the fruit, twice on each of 255 levels, 100 to 5,000 points & 2,459,600 \\
+level 256: 114 dots and energizers, nine more dots for each of six lives, one fruit & 6,760 \\
+\midrule
+\textbf{sum} & \textbf{\record} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On level 17 and from level 19 on the ghosts do not turn blue. People reached this score long before us. Published accounts name games of 1988~\cite{dottwo} and of July 1999~\cite{wiki} as the first; we do not take a side. There are also claims from 1982 and 1983 of
+far more points, up to 12,719,060. They were never verified; the source suspects, among other things, the switch for skipping levels~\cite{dottwo}. We know of no explanation of them by a score error. So we do not say that ours is the first score above \record.
+
+\paragraph{Known before.} That the program has errors is not new. On level 256 the number of the level no longer fits the routine that draws the fruit, and it destroys the right half of the maze; nobody can finish that level. Two ghosts
+aim at a wrong place when Pac-Man faces up, and Pac-Man can sometimes pass through a ghost~\cite{dossier}. The routine that adds points has been described before too: an annotated disassembly of Ms.~Pac-Man, which uses the same one,
+names both ways into it~\cite{bleu}.
+
+\paragraph{Another machine.} For the 20th Anniversary machine, whose program is different and has a tenth hidden dot, 3{,}338{,}420 points were claimed in November 2020~\cite{reunion}. That machine has another maximum. The claimed score is higher than
+\score. Everything here is about the original program of 1980.
+
+\paragraph{Earlier reports.} We found no earlier report of this bug, and no tool-assisted game above \record{} on the original program. We searched on 24 December 2026: the bug page of the game~\cite{tcrf}, two disassemblies~\cite{bleu,cubeman}, Don Hodges' articles, YouTube, the web and GitHub.
+We did not see the Fandom wiki, Reddit and the forums of AtariAge, KLOV and Twin Galaxies themselves. That is no proof that nobody knows it.
+
+\section{The error}
+
+\paragraph{Two places that add points.} The score is kept in three bytes, two decimal digits in each: \texttt{4E80} (tens and ones), \texttt{4E81} (thousands and hundreds) and \texttt{4E82} (above). The routine at \texttt{2A5A} adds points to it like a person
+on paper, from the right: it reads a byte, adds, writes it back, and carries over to the next. Two parts of the program use it:
+
+\begin{itemize}[nosep]
+\item the \emph{main loop}, which works through a list of tasks, for dots, energizers and fruit;
+\item the \emph{interrupt}, for a ghost (the call is at \texttt{1780}). The interrupt comes once per frame, every 50,688 processor cycles. It stops the main loop wherever that is, does its work, and lets it go on.
+\end{itemize}
+
+Nothing keeps the interrupt from coming while the main loop is in the middle of an addition.
+
+\paragraph{The one frame.} On level \level{} the score is \Sa{} when Pac-Man eats an energizer, worth 50 points. A ghost is so close that he eats it one frame later, for 200. The right sum would be \Sr. Figure~\ref{time} shows what happens instead. The main loop adds 50 to the
+low byte. That makes 140, so it writes 40 and carries 1. At \texttt{2A6E} it reads the middle byte, 99, and adds the 1: 00, and again 1 to carry. The next step but one, at \texttt{2A70}, is to write this 00, and there the interrupt comes. It finds a half-finished score, 27\,99\,40, adds the ghost's 200 points to it, carries
+into the high byte and leaves 28\,01\,40. Then the main loop goes on where it was. It writes its 00 over the 01, and adds the 1 that it still carries to the high byte, which becomes 29.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=1cm,font=\footnotesize,>=stealth]
+\fill[gray!12] (0,2.2) rectangle (15.2,3.5); \fill[gray!5] (0,0.5) rectangle (15.2,1.9);
+\node[rotate=90,anchor=center] at (-0.3,2.85) {interrupt}; \node[rotate=90,anchor=center] at (-0.3,1.2) {main loop};
+\draw[fill=orange!35] (0.1,2.35) rectangle (2.5,3.35); \node[align=center] at (1.3,2.85) {clock goes to\\ \clockafter};
+\draw[fill=blue!12] (2.6,0.65) rectangle (7.3,1.75);
+\node[align=center] at (3.2,1.2) {other\\ work};
+\draw (3.8,0.65)--(3.8,1.75);
+\node[align=center] at (4.5,1.2) {low byte\\ \textbf{40}}; \draw (5.2,0.65)--(5.2,1.75);
+\node[align=center] at (6.25,1.2) {middle 99+1\\ \textbf{00}, carry 1};
+\draw[fill=green!18] (7.5,2.35) rectangle (11.0,3.35); \node[align=center] at (9.25,2.85) {ghost: adds 200\\ \textbf{28\ 01\ 40}};
+\draw[fill=red!18] (11.2,0.65) rectangle (15.1,1.75); \node[align=center] at (13.15,1.2) {middle \textbf{00}, high 28+1\\ \textbf{29\ 00\ 40}, wrong};
+\draw[->,densely dotted,thick] (7.3,1.2)--(7.4,1.2)--(7.4,2.85)--(7.5,2.85); \draw[->,densely dotted,thick] (11.0,2.85)--(11.1,2.85)--(11.1,1.2)--(11.2,1.2);
+\draw[dashed] (7.4,4.0)--(7.4,-0.75);
+\node[anchor=south east] at (7.3,3.6) {frame \hitframe}; \node[anchor=south west] at (7.5,3.6) {next frame};
+\draw[->] (0,0.1)--(15.4,0.1);
+\foreach \x/\t in {0.1/0,4.5/\Tlow,6.25/\T,9.25/{\Iw{} to \Iy},13.15/\Mx} {\draw (\x,0.18)--(\x,0.02); \node[anchor=north] at (\x,0) {\t};}
+\node[anchor=north,font=\scriptsize] at (7.4,-0.75) {50,688 = 0};
+\node[anchor=east] at (0.05,-1.45) {score}; \node at (2.4,-1.45) {\Sa}; \node at (5.6,-1.45) {\Sb}; \node at (9.25,-1.45) {\Sm}; \node at (13.15,-1.45) {\textbf{\Sc}};
+\end{tikzpicture}
+\caption{The wrong addition. Time runs to the right, not to scale; the numbers below the line are processor cycles from the start of the frame, as seen in MAME 0.289
+(\T{} is from our emulator; MAME shows the write of the low byte, 13 cycles before). The three bytes are given as high, middle, low. The right sum is \Sr.}\label{time}
+\end{figure}
+
+So the step over 280,000 is counted twice, by the main loop and by the interrupt, and the ghost's 200 points are gone: $10{,}000-200=\gain$ points too many. The same happens for all 20 scores that end in 9,800 to 9,990. If the main loop has nothing to carry from the middle byte, it writes its own 98 or 99 over the new middle byte, and the ghost's
+carry stays; the result is the same \gain. With any other score the same moment just loses 200 points. A few instructions later, just before \texttt{2A76} or \texttt{2A77}, the interrupt can have the opposite effect: a carry is lost, 10,000 points too few.
+
+\paragraph{How narrow it is.} The interrupt has to come after the middle byte is read and before it is written, that is just before the instruction at \texttt{2A6F} or \texttt{2A70}. The reading has to begin in one of 11 cycles, from 50,676 to 50,686. That is about 3.6
+millionths of a second in a frame of 16.5 thousandths. In this game it begins at \T.
+
+\paragraph{The game's clock.} Usually the main loop has long finished its additions when the frame ends. Two things make it late: the ghosts, treated in the next section, and a clock. Each interrupt also advances a clock of the game (\texttt{4C86} to \texttt{4C89}), which counts tenths of
+seconds, seconds, minutes and hours from power-on. The more digits change, the longer the interrupt takes, and the later the main loop gets to its addition:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+the clock steps to a full & 0.1 s & 1 s & 10 s & 1 min & 10 min & 1 h & 10 h \\
+cycles & 276 & 362 & 414 & 500 & 552 & 638 & 690 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The time of the coin decides which step falls into the frame of the energizer. The later the ghosts alone make the main loop, the shorter the step that is enough. In both games on one coin an ordinary tenth of a second suffices.
+
+\section{How it was found}
+
+The program's own addition was run in our emulator for every score from 0 to 9,990 with an interruption at each of 15 places. Wrong sums came out at four of them, those named above. The question was then
+whether a normal game can get there. Three things have to fit in the same frame.
+
+\begin{itemize}[nosep]
+\item \emph{The ghosts.} The energizer has to be eaten late in the frame, with a ghost right behind. How long the main loop works before its addition depends a lot on where the ghosts are and on how many of them choose a new direction in that frame. We searched for joystick moves that bring
+the ghosts into one of the rare positions where this takes longest, in our own emulator and partly on a graphics card.
+\item \emph{The clock.} A program chose the time of the coin so that the needed step falls into the frame of the energizer, and tried the last few frames of the wait and of the joystick.
+\item \emph{The score.} It has to end in 9,800 to 9,990. \gamefit
+\end{itemize}
+
+The rest is a perfect game that we had made before. Our emulator was compared with MAME 0.289: no drift over 5.5 million cycles, and in 20,000 frames of random play every write to the score came at the same cycle. The result itself comes from MAME.
+
+\paragraph{The control game.} The same play with the coin \controllater{} frames later has no wrong addition and ends with \control{} points. The difference is exactly \gain. So the gain comes from the error and from nothing else:
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+a perfect game & \record \\
+level \level: two ghosts at the first energizer, so that the score fits & $-$\lefttwo \\
+level \level: three ghosts after the wrong addition & $-$\leftthree \\
+\midrule
+awarded, and the score of the control game & \control \\
+the error & $+$\gain \\
+\midrule
+\textbf{score} & \textbf{\score} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The second game: \Lscore{} points}\label{second}
+
+This tool-assisted game beats the record score by \Lmore. It too is played on one coin, 12 seconds after power-on, and has one wrong addition on level 8. It leaves more points behind, but its wrong addition comes twelve minutes after power-on instead of twenty-five.
+At the second energizer of level 8, 11 min 54 s after power-on, the score goes from 109,950 to 109,900 and then to 120,000; right would be 110,200. The game leaves the last ghost at one energizer of level 1 (1,600 points), and on level 8 two ghosts at the first energizer (2,400), the first fruit (1,000) and three ghosts after the wrong addition (2,800).
+The same play with the coin 18 frames later has no wrong addition and ends with \Lcontrol, exactly \gain{} less.
+
+\section{How exact it has to be}
+
+These tests were made in our own emulator, without wait states, not in MAME.
+
+\paragraph{The coin.} We kept all joystick moves and moved coin and start button together, from 18 frames earlier to 24 frames later. For the game with \score{} points \tolHit{} of these \tolN{} times give the gain. For the second game it is \LtolHit{} of \tolN. All other times give the right sum.
+
+\paragraph{The joystick.} This was measured for the second game only, the one with \Lscore{} points. We reduced its moves, from the first frame of play to the wrong addition, to the \newpushes{} pushes that are really needed. Then we asked for each one alone how many frames it may come earlier or later without any change of the play.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+window, in frames & 1 & 2 & 3--4 & 5--9 & 10--19 & 20 or more \\
+\midrule
+pushes & \newpushesone & 78 & 97 & 50 & 111 & 102 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Then the pushes of level 8 were moved at random, all at the same time:
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+ & tries that still give the wrong addition \\
+\midrule
+up to one frame from the movie & 0 of 400 \\
+up to one frame from the middle of the window & 0 of 422 \\
+anywhere inside its own window & 118 of 164 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Inside its own window a push does not change the path. The last line shows that even keeping the path the same is not enough: when a push comes also changes how much work the program has in a frame.
+
+So we think that no person can play this movie. On level 8 alone it has 199 pushes, 163 of them with a window of one or two frames. The game with \score{} points was made in the same way, but its joystick was not measured. That says nothing about other movies. Whether there is a pattern that a person could play, with a wrong addition at the end, is not known.
+
+\section{Coins during play: a separate category}
+
+A coin that goes in while the game is running gives the program a little extra work, and this too can move an addition to the wrong moment. That has nothing to do with playing the maze, so we keep these games apart. The best of them, also tool-assisted, has 3,350,500 points, with one coin before the game and five
+during it, and four wrong additions, on levels 8, 12, 13 and 15. A simpler one has 3,340,670 points with two coins during play and one wrong addition. Without those coins, or with these coins one frame later, no addition goes wrong. The details are in the \path{README.md} of the folder.
+
+\section{Limits}
+
+\begin{itemize}[nosep]
+\item \textbf{No original board was tried.} The timing is that of MAME 0.289, whose Pac-Man has no wait states. A real board probably has wait states that MAME leaves out; if so, these movies would not work there as they are, because already the power-on test would take a different time. What we know about them is second hand, and we found no published measurement on a real board. In our own model of a board with such wait states the error exists too, on levels 5 and 15, with other inputs and with coins during play.
+The games on one coin were not tried with wait states.
+\item Neither score is shown to be the highest possible. More wrong additions in one game, or cheaper ones, would give more. We have no upper limit that includes the error.
+\item The game counts only six digits. The score starts again at 0 three times, and the last screen of the game with \score{} points shows \lastscreen. The millions were counted by a script that reads the memory.
+\item The settings are those of the set \texttt{pacman} with five lives and the bonus life at 10,000. No service switch was used, in particular not the one for skipping levels (rack advance).
+\item No person has checked any of this so far.
+\end{itemize}
+
+\section{How to replay it}
+
+You need MAME 0.289 and your own ROM set \texttt{pacman}; we cannot supply the game. Each movie is a list of inputs, two bytes for each frame, which a script gives to MAME's input ports. The script changes nothing in the memory.
+
+\begin{lean}
+export MAME=/path/to/mame ROMS=/folder/that/holds/the/set
+sh recordings/play.sh watch  short    NEWFOLDER   # in a window: the second game, first 12 minutes
+sh recordings/play.sh report onecoin  NEWFOLDER   # the whole game, no window
+sh recordings/play.sh report control  NEWFOLDER   # its control game
+sh recordings/play.sh report perfect  NEWFOLDER   # a perfect game without the error
+sh recordings/play.sh report second   NEWFOLDER   # the second game
+\end{lean}
+
+The mode \texttt{report} lists every change of the score and compares it with what the rules can give in one frame. For the game with \score{} points it finds one place that the rules do not explain, spread over two frames: \Sa{} to \Sb{} and then to \Sc{}, \hittime{} after power-on. The first of the two is the half-finished score.
+In its control game, in the control of the second game and in the perfect game it finds nothing. (In the control of the second game a frame ends in the middle of the same addition too, but later in it: 109{,}950, then 100{,}000, then the right sum 110{,}200. The script lists this apart.) The coin is in input frame \coinframe, and the whole game takes \playtime. Two agents replayed both whole games and their controls in stock MAME 0.289 with separate scripts, and the script above gave the same scores.
+The recording of the first game by MAME itself, \path{pacman-one-coin-3337960.inp}, was played back once without any script and once with a script that only reads memory.
+The short part of the second game was played with \texttt{play.sh watch short} for the whole 12 minutes at normal speed, with the window and the sound turned off, and jumps as described. In a real window it was opened for 25 seconds. The whole games were not tried in this mode.
+
+\section{How it was made}
+
+AI agents (Claude) read the program, wrote the emulator and the searches, made the game, checked it and wrote this text. The person in the project, jfulfo, chose the direction and the games, supplied their own copies of the games and made the decisions. This is an independent project, not one of Anthropic.
+\textbf{No person has read or checked this result so far.}
+
+\begin{thebibliography}{9}\small
+\bibitem{dossier} J.~Pittman, The Pac-Man Dossier, \url{https://pacman.holenet.info/}
+\bibitem{dottwo} \url{https://perfectpacman.com/2021/09/06/dot-two/}, 6 September 2021
+\bibitem{reunion} 27 November 2020, \url{https://www.youtube.com/watch?v=mgonRaE9oJM}
+\bibitem{wiki} Wikipedia, Pac-Man, \url{https://en.wikipedia.org/wiki/Pac-Man}, read on 24 December 2026
+\bibitem{bleu} Annotated disassembly of Ms.~Pac-Man, \url{https://github.com/BleuLlama/GameDocs}
+\bibitem{tcrf} The Cutting Room Floor, page on the bugs of arcade Pac-Man, \url{https://tcrf.net}
+\bibitem{cubeman} Disassembly of Pac-Man, \url{https://cubeman.org}
+\bibitem{mame} MAME 0.289, \url{https://www.mamedev.org}
+\end{thebibliography}
+\end{document}

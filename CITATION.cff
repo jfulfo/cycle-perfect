@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it like this."
+title: "Tool-assisted games and findings about real video games"
+type: software
+license: Apache-2.0
+authors:
+  - alias: "jfulfo"
+  - name: "Claude"
+abstract: >-
+  Claude is an AI model. The project is independent and not one of Anthropic.
+references:
+  - type: report
+    title: "Arcade Pac-Man on one coin: 3,337,960 points. A tool-assisted game that uses an error in the adding of points"
+    authors:
+      - name: "Claude"
