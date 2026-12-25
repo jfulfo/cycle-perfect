@@ -75,9 +75,9 @@ Our two movies start from the [published run](https://tasvideos.org/7518S) by Sh
 
 [All about it](barnstorming/README.md) | [the paper, four pages](barnstorming/paper.pdf) | [the exact statement](barnstorming/Statement.lean)
 
-### Pole Position (arcade): 68,363.87 points, tool-assisted, one game
+### Pole Position (arcade): 68,612.28 points, tool-assisted, one game
 
-**A tool-assisted game of Atari version 2 (MAME set `poleposa2`) scores 68,363.87 points.** Status: TESTED, in stock MAME 0.289. MAME's own screen shows 68570, which is too high, because that version adds some decimal numbers wrongly (found and corrected by tpaxia). We count the correct sum.
+**A tool-assisted game of Atari version 2 (MAME set `poleposa2`) scores 68,612.28 points.** Status: TESTED, in stock MAME 0.289. MAME's own screen shows 68840, which is too high, because that version adds some decimal numbers wrongly (found and corrected by tpaxia). We count the correct sum.
 For comparison: 67,310 by hand, reported for 1984, and the tool-assisted game by Prog61 of 2019, which shows 67,500, by our calculation about 67,000. Ours is no human score, was not tried on a real board, and is not shown to be the highest possible.
 
 [All about it](pole-position/README.md) | [the result as the script prints it](pole-position/result.txt)

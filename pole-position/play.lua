@@ -23,7 +23,7 @@ local fr,ok,bad,over=0,0,0,0 local function pt(x) return string.format("%d.%02d"
 emu.register_frame_done(function() fr=fr+1
   local q=model[fr] if q then if w(0x8184)==q[1] and sw(0x8188)==q[2] and sw(0x825c)==q[3] and w(0x8258)==q[4] then ok=ok+1 else bad=bad+1 if bad==1 then print("first different tick: frame "..fr) end end end
   local c=plan[fr] if c then for i=1,5 do F[i]:set_value(c[i]) end end
-  if fr>13500 and w(0x8012)==4 and over>=0 then over=over+1 if over==60 then over=-1
+  if fr>12919 and w(0x8012)==4 and over>=0 then over=over+1 if over==60 then over=-1
     print("ticks compared with the model: "..(ok+bad)..", different: "..bad)
     print("CORRECT SUM       "..pt(sum).."  = distance "..pt(n.dist).." + pole "..pt(n.pole).." + "..n.cars.." cars "..pt(n.car).." + "..n.secs.." seconds "..pt(n.sec))
     print("MAME'S OWN TOTAL  "..pt(bcd(s:read_u32(0x81b8))).."  (screen cuts to tens; too high because MAME 0.289 adds decimal numbers wrongly)")

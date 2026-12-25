@@ -59,7 +59,7 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 
 | claim | label | main limit |
 |---|---|---|
-| A tool-assisted game of Atari version 2 (MAME set `poleposa2`) scores 68,363.87 points, counted as the correct sum of all awards. | TESTED | In stock MAME 0.289 only, whose own screen shows 68570 because it adds some decimal numbers wrongly (found and corrected by tpaxia). No real board; other versions of the program may give other scores. Not shown to be the highest possible. No human score. |
+| A tool-assisted game of Atari version 2 (MAME set `poleposa2`) scores 68,612.28 points, counted as the correct sum of all awards. | TESTED | In stock MAME 0.289 only, whose own screen shows 68840 because it adds some decimal numbers wrongly (found and corrected by tpaxia). No real board; other versions of the program may give other scores. Not shown to be the highest possible. No human score. |
 
 ## NES Tetris
 

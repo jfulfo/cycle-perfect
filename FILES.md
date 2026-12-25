@@ -126,14 +126,14 @@ The two movies that reach the bounds. The proof uses them in the form of `Barn/M
 
 ## Pole Position
 
-The game with 68,363.87 points, for MAME 0.289.
+The game with 68,612.28 points, for MAME 0.289.
 
 | file | bytes | SHA-256 | what |
 |---|---:|---|---|
-| pole-position/controls.txt | 251009 | ab39b5fa92e2ab4315591444d263b0ee4aa8327e361c73631dfb27d56f91d062 | wheel, gas, brake, lever and coin, one line for each change |
-| pole-position/model.txt | 258616 | fe16769b871ee79ba298e0caa50b80d904cf625168cbec6b1552537ef3ed3042 | what our model predicts for every tick |
+| pole-position/controls.txt | 248699 | 8f57042ff5640b84210e445ab2ffba5e84c265c4419a8b88f7df2e98c71f49eb | wheel, gas, brake, lever and coin, one line for each change |
+| pole-position/model.txt | 269261 | 56179898b613a0038055b724d448f07861e118a97a1ce23321b0655528481685 | what our model predicts for every tick |
 | pole-position/cfg/poleposa2.cfg | 559 | 3144b1e6328835b848c5feacffaf56ccc52ec36516422ecff79f1ba6a43a6d31 | settings for MAME: switches and the kind of lever |
-| pole-position/end-screen.png | 3151 | f68b732463123a4d05b1862fc759bd628b1ce8b242a094de584227b35fac0b0e | the last screen in MAME |
+| pole-position/end-screen.png | 3129 | 272f7623f11e36bb4937e66c2f2711f46f0d53c6b9df3ceccc6b9be01f016c78 | the last screen in MAME |
 
 ## NES Tetris
 

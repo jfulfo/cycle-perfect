@@ -108,12 +108,13 @@ Before this result was published. "Reviewer" is the agent whose only task was to
 
 ## Pole Position
 
-Before this result was published.
+Before this result was published, except the line with a date.
 
 - **MAME's score was wrong.** The first totals came from MAME's screen. Then we saw that MAME 0.289 adds some decimal numbers wrongly and gives this game 100 to 430 points too many. Since then we count the correct sum. That tpaxia had found and corrected the fault before, we learned later.
 - **Correct adding from a wrong start.** Some of our totals added correctly, but began with a score that MAME had already made 80 to 170 points too high by the start of the race. They were withdrawn. Only totals counted from the start of the game are used.
 - **Driving wide does not help.** An early idea was that cars far to the side count as passed sooner. A closer reading of the program showed that this is not so on this road.
 - **The target moved.** The first target was 67,310, by hand. Then a search found the tool-assisted game by Prog61 of 2019, which shows 67,500, and that became the target.
+- **68,363.87 became 68,612.28.** On 25 December another game replaced the first public one. The car waits longer before the qualifying lap, which gives other traffic, and a longer search found a race with 144 cars passed and 37 seconds left instead of 143 and 36.
 
 ## NES Tetris
 

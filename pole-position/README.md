@@ -1,27 +1,27 @@
-# Pole Position (arcade): 68,363.87 points, tool-assisted, one game
+# Pole Position (arcade): 68,612.28 points, tool-assisted, one game
 
-**A tool-assisted game of arcade Pole Position, Atari version 2 (MAME set `poleposa2`), scores 68,363.87 points.** 143 cars are passed, 36 seconds are left, and the race takes 208"29 on the clock of the game.
+**A tool-assisted game of arcade Pole Position, Atari version 2 (MAME set `poleposa2`), scores 68,612.28 points.** 144 cars are passed, 37 seconds are left, and the race takes 207"99 on the clock of the game.
 
-**MAME's own screen shows 68570. That number is too high, and we do not claim it.** MAME 0.289 adds some decimal numbers wrongly. We count the correct sum of all awards; [see below](#why-mame-shows-another-number). The fault was found and corrected by [tpaxia](https://github.com/mamedev/mame/pull/15866), not by us.
+**MAME's own screen shows 68840. That number is too high, and we do not claim it.** MAME 0.289 adds some decimal numbers wrongly. We count the correct sum of all awards; [see below](#why-mame-shows-another-number). The fault was found and corrected by [tpaxia](https://github.com/mamedev/mame/pull/15866), not by us.
 
 **Status: TESTED**, in stock MAME 0.289.
 
 | | points |
 |---|---:|
-| distance, in 11,752 small awards (qualifying lap 10,008.52, race 40,005.35) | 50,013.87 |
+| distance, in 10,436 small awards (qualifying lap 10,007.08, race 40,005.20) | 50,012.28 |
 | pole position | 4,000 |
-| 143 cars passed, 50 each | 7,150 |
-| 36 seconds left, 200 each | 7,200 |
-| **correct sum** | **68,363.87** |
-| what MAME 0.289 adds up | 68,574.43 (the screen cuts this to tens) |
+| 144 cars passed, 50 each | 7,200 |
+| 37 seconds left, 200 each | 7,400 |
+| **correct sum** | **68,612.28** |
+| what MAME 0.289 adds up | 68,848.60 (the screen cuts this to tens) |
 
-![The last screen in MAME, with 68570 points and a race time of 208"29](end-screen.png)
+![The last screen in MAME, with 68840 points and a race time of 207"99](end-screen.png)
 
 ## Compared with others
 
 | game | points | how |
 |---|---:|---|
-| this one | 68,363.87 | tool-assisted, correct sum |
+| this one | 68,612.28 | tool-assisted, correct sum |
 | Prog61, 2019, [\[TAS\] Pole Position arcade (67500)](https://www.youtube.com/watch?v=MmVUi23AGcE) | 67,500 on the screen of MAME | tool-assisted. Its title and description give 140 cars and 30 seconds left. By our own calculation that is a correct sum of about 67,000; we did not measure it |
 | reported for 1 July 1984 | 67,310 | by hand; we know of no photo or film |
 | filmed on an original board | 67,260 | by hand |
@@ -30,7 +30,7 @@ The scores by hand are as we read them in forum posts. The game settings here ar
 
 ## What this is not
 
-- **No human score.** A program picked every input. In places the lever flicks to the low gear for one tick about every third tick, which a person can hardly do.
+- **No human score and no leaderboard entry.** A program picked every input. In places the lever flicks to the low gear for one tick about every third tick, which a person can hardly do.
 - **Not shown to be the highest possible.** It is the best game that our search had found.
 - **Not tried on a real board.**
 - **This version of the program only.** `poleposa2` is Atari's version. We compared the versions a little: the same driving meets other traffic in Atari version 1, in the World version and in the Japanese one. So these inputs do not fit them, and their scores may be different.
@@ -38,7 +38,7 @@ The scores by hand are as we read them in forum posts. The game settings here ar
 
 ## Why MAME shows another number
 
-The game keeps its score in decimal digits. After each addition the processor, a Z8002, corrects the digits with an instruction named DAB. MAME 0.289 does this wrongly for 1,320 of the 20,000 possible additions of two digits, and the score grows too fast. In this game that makes 210.56 points.
+The game keeps its score in decimal digits. After each addition the processor, a Z8002, corrects the digits with an instruction named DAB. MAME 0.289 does this wrongly for 1,320 of the 20,000 possible additions of two digits, and the score grows too fast. In this game that makes 236.32 points.
 
 - **The race is not affected.** In our own emulator of the two processors we ran a whole game with correct and with faulty adding. Clock, car, traffic and random numbers were the same.
 - **What is correct?** The rule in Zilog's manual. It agrees with all of tpaxia's published measurements of a real Z8001. The boards of the game have a Z8002, which should behave the same; we did not test one.
@@ -66,10 +66,10 @@ At the end it prints the correct sum, MAME's own total and the comparison with o
 
 | check | result |
 |---|---|
-| replay from nothing, by the agent that made the game | 68,363.87; all 10,465 ticks as in `model.txt` |
-| the same with the files here, by the agent that wrote this page, without a window. (The inputs are the same; in `controls.txt` there are now commas where the first agent's file had spaces.) | the same, and the same picture of the last screen |
-| a separate script by the coordinating agent, in stock MAME. It reads the number that the game is about to add, in the registers of the processor, before every addition, and uses neither MAME's adding nor our formula | 11,752 awards for the distance with 50,013.87 points, 143 of 50, 36 of 200 for the seconds and 20 of 200 for the pole position: 68,363.87 |
-| our own emulator with correct adding | 68,363.87 |
+| replay from nothing, by the agent that made the game | 68,612.28; all 11,001 ticks as in `model.txt` |
+| the same with the files here, by the agent that wrote this page, without a window | the same, and the same picture of the last screen |
+| a separate script by the coordinating agent, in stock MAME, which counts the awards by itself | 50,012.28 points for the distance, 144 awards for cars and 37 for seconds; the total on the machine is 68,848.60 |
+| our own emulator, once with correct adding and once with MAME's | 68,612.28 and 68,848.60 |
 
 ## How it was made
 

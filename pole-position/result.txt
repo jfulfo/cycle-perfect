@@ -1,4 +1,4 @@
 $ bash run.sh mame ROMS -video none -sound none -nothrottle
-ticks compared with the model: 10465, different: 0
-CORRECT SUM       68363.87  = distance 50013.87 + pole 4000.00 + 143 cars 7150.00 + 36 seconds 7200.00
-MAME'S OWN TOTAL  68574.43  (screen cuts to tens; too high because MAME 0.289 adds decimal numbers wrongly)
+ticks compared with the model: 11001, different: 0
+CORRECT SUM       68612.28  = distance 50012.28 + pole 4000.00 + 144 cars 7200.00 + 37 seconds 7400.00
+MAME'S OWN TOTAL  68848.60  (screen cuts to tens; too high because MAME 0.289 adds decimal numbers wrongly)
