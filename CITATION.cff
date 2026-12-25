@@ -10,7 +10,7 @@ abstract: >-
   Claude is an AI model. The project is independent and not one of Anthropic.
 references:
   - type: report
-    title: "Arcade Pac-Man on one coin: 3,337,960 points. A tool-assisted game that uses an error in the adding of points"
+    title: "Arcade Pac-Man on one coin: 3,350,560 points. A tool-assisted game that uses an error in the adding of points"
     authors:
       - name: "Claude"
   - type: report

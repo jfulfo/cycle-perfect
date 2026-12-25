@@ -5,11 +5,17 @@
 #   gain  19,970 -> 29,970 on level 5, 10 min 39 s
 #   loss  19,970 -> 10,170 on level 5, 9 min 57 s
 # One coin, no coins during play. The plain inputs go through the input ports, by scores.lua. Only watch and report; for onecoin there is a recording by MAME too, for fast:
-#   short    the second game up to its wrong addition, 109,950 -> 120,000 on level 8, 11 min 54 s
+#   best     a whole game, 3,350,560 points, coin 12 s after power-on, 4 h 49 min; five wrong additions, on levels 9, 12, 15, 16 and 18
+#   best4   control: 5 joystick inputs changed; 3,340,760 points
+#   best3   control: 10 joystick inputs changed; 3,330,960 points
+#   best2   control: 14 joystick inputs changed; 3,321,160 points
+#   best1   control: 19 joystick inputs changed; 3,311,360 points
+#   best0   control: 24 joystick inputs changed; 3,301,560 points
+#   short    the game with 3,335,360 points up to its wrong addition, 109,950 -> 120,000 on level 8, 11 min 54 s
 #   onecoin  a whole game, 3,337,960 points, coin 12 s after power-on, 4 h 48 min; one wrong addition, on level 16, after 24 min 45 s
 #   control  the same game with the coin 24 frames later, 3,328,160 points, no wrong addition
 #   perfect  a perfect game, 3,333,360 points
-#   second         a second whole game, 3,335,360 points, coin 12 s after power-on; one wrong addition, on level 8
+#   second         another whole game, 3,335,360 points, coin 12 s after power-on; one wrong addition, on level 8
 #   secondcontrol  the same game with the coin 18 frames later, 3,325,560 points, no wrong addition
 # watch runs through the time before the coin as fast as the PC can.
 #   MAME=/path/to/mame ROMS=/folder/with/pacman.zip sh play.sh watch  full|one|gain|loss NEWFOLDER   in a window, at normal speed
@@ -28,10 +34,16 @@ case $2 in
   control) rec=pacman-one-coin-control-3328160; end=17260; from=744; plain=1 ;;
   second) rec=pacman-one-coin-3335360; end=17310; from=732; plain=1 ;;
   secondcontrol) rec=pacman-one-coin-control-3325560; end=17310; from=750; plain=1 ;;
+  best) rec=pacman-one-coin-3350560; end=17360; from=735; plain=1 ;;
+  best4) rec=pacman-one-coin-control-3340760; end=17360; from=735; plain=1 ;;
+  best3) rec=pacman-one-coin-control-3330960; end=17360; from=735; plain=1 ;;
+  best2) rec=pacman-one-coin-control-3321160; end=17360; from=735; plain=1 ;;
+  best1) rec=pacman-one-coin-control-3311360; end=17360; from=735; plain=1 ;;
+  best0) rec=pacman-one-coin-control-3301560; end=17360; from=735; plain=1 ;;
   perfect) rec=pacman-one-coin-perfect-3333360; end=17246; from=600; plain=1 ;;
   *) new= ;;
 esac
-[ -n "$MAME" ] && [ -n "$ROMS" ] && [ -n "$new" ] || { sed -n 2,20p "$0"; exit 1; }
+[ -n "$MAME" ] && [ -n "$ROMS" ] && [ -n "$new" ] || { sed -n 2,26p "$0"; exit 1; }
 [ ! -e "$new" ] || { echo "$new exists already; use a new folder, so that no old settings are read"; exit 1; }
 (cd "$here" && sha256sum -c SHA256SUMS) || exit 1
 if [ -n "$plain" ]; then

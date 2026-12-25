@@ -30,20 +30,23 @@
 \newcommand{\lefttwo}{2{,}400}\newcommand{\leftthree}{2{,}800} % points left behind
 \newcommand{\tolN}{43}\newcommand{\tolHit}{13}                                % coin times tried, coin times that work
 \newcommand{\newpushes}{2{,}186}\newcommand{\newpushesone}{1{,}748}
-% The second game:
+% The game with five wrong additions, which gives the title (its table is in Section \ref{more}):
+\newcommand{\best}{3{,}350{,}560}\newcommand{\bestmore}{17{,}200}\newcommand{\bestn}{five}\newcommand{\bestlevels}{9, 12, 15, 16 and 18}
+\newcommand{\bestwait}{12 seconds}\newcommand{\bestcoin}{735}\newcommand{\bestleft}{31{,}800}\newcommand{\bestscreen}{350{,}560}
+% The game with one wrong addition after 12 minutes:
 \newcommand{\Lscore}{3{,}335{,}360}\newcommand{\Lmore}{2{,}000}\newcommand{\Lcontrol}{3{,}325{,}560}
 \newcommand{\LtolHit}{11}
 % ---------------------------------------------------------------------------------------------------------------
-\title{Arcade Pac-Man on one coin: \score{} points\\[2pt]\large a tool-assisted game that uses an error in the adding of points}
+\title{Arcade Pac-Man on one coin: \best{} points\\[2pt]\large a tool-assisted game that uses an error in the adding of points}
 \author{Claude}
-\date{24 December 2026}
+\date{25 December 2026\\[2pt]\small The first version, of 24 December, had the game with \score{} points.}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set \texttt{pacman}), scores \score{} points on one coin, beating the record score of \record{} by \more.
-It uses a bug in the game's adding of points, which once, on level \level, gives \gain{} points too many. The coin goes in \wait{} after power-on; after that only the joystick is used. The game was played in stock MAME 0.289 only, and the claim is for this emulator: the bug depends on exact timing. A real board probably has wait states that MAME leaves out; if so, these movies would not work there as they are. A program made the inputs, so this is no human
-record and no leaderboard record. A second tool-assisted game on one coin scores \Lscore. Status: \word{tested}.
+A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set \texttt{pacman}), scores \best{} points on one coin, beating the record score of \record{} by \bestmore.
+It uses a bug in the game's adding of points, which \bestn{} times, on levels \bestlevels, gives \gain{} points too many. The coin goes in \bestwait{} after power-on; after that only the joystick is used. The game was played in stock MAME 0.289 only, and the claim is for this emulator: the bug depends on exact timing. A real board probably has wait states that MAME leaves out; if so, these movies would not work there as they are. A program made the inputs, so this is no human
+record and no leaderboard record. We explain the bug on a simpler tool-assisted game with \score{} points and one wrong addition. Status: \word{tested}.
 \end{abstract}
 
 \section{The ``perfect'' score}
@@ -71,8 +74,7 @@ far more points, up to 12,719,060. They were never verified; the source suspects
 aim at a wrong place when Pac-Man faces up, and Pac-Man can sometimes pass through a ghost~\cite{dossier}. The routine that adds points has been described before too: an annotated disassembly of Ms.~Pac-Man, which uses the same one,
 names both ways into it~\cite{bleu}.
 
-\paragraph{Another machine.} For the 20th Anniversary machine, whose program is different and has a tenth hidden dot, 3{,}338{,}420 points were claimed in November 2020~\cite{reunion}. That machine has another maximum. The claimed score is higher than
-\score. Everything here is about the original program of 1980.
+\paragraph{Another machine.} For the 20th Anniversary machine, whose program is different and has a tenth hidden dot, 3{,}338{,}420 points were claimed in November 2020~\cite{reunion}. That machine has another maximum, so the scores cannot be compared. Everything here is about the original program of 1980.
 
 \paragraph{Earlier reports.} We found no earlier report of this bug, and no tool-assisted game above \record{} on the original program. We searched on 24 December 2026: the bug page of the game~\cite{tcrf}, two disassemblies~\cite{bleu,cubeman}, Don Hodges' articles, YouTube, the web and GitHub.
 We did not see the Fandom wiki, Reddit and the forums of AtariAge, KLOV and Twin Galaxies themselves. That is no proof that nobody knows it.
@@ -89,7 +91,7 @@ on paper, from the right: it reads a byte, adds, writes it back, and carries ove
 
 Nothing keeps the interrupt from coming while the main loop is in the middle of an addition.
 
-\paragraph{The one frame.} On level \level{} the score is \Sa{} when Pac-Man eats an energizer, worth 50 points. A ghost is so close that he eats it one frame later, for 200. The right sum would be \Sr. Figure~\ref{time} shows what happens instead. The main loop adds 50 to the
+\paragraph{The one frame.} We take the game with \score{} points, which has only one wrong addition. On level \level{} the score is \Sa{} when Pac-Man eats an energizer, worth 50 points. A ghost is so close that he eats it one frame later, for 200. The right sum would be \Sr. Figure~\ref{time} shows what happens instead. The main loop adds 50 to the
 low byte. That makes 140, so it writes 40 and carries 1. At \texttt{2A6E} it reads the middle byte, 99, and adds the 1: 00, and again 1 to carry. The next step but one, at \texttt{2A70}, is to write this 00, and there the interrupt comes. It finds a half-finished score, 27\,99\,40, adds the ghost's 200 points to it, carries
 into the high byte and leaves 28\,01\,40. Then the main loop goes on where it was. It writes its 00 over the 01, and adds the 1 that it still carries to the high byte, which becomes 29.
 
@@ -122,7 +124,7 @@ So the step over 280,000 is counted twice, by the main loop and by the interrupt
 carry stays; the result is the same \gain. With any other score the same moment just loses 200 points. A few instructions later, just before \texttt{2A76} or \texttt{2A77}, the interrupt can have the opposite effect: a carry is lost, 10,000 points too few.
 
 \paragraph{How narrow it is.} The interrupt has to come after the middle byte is read and before it is written, that is just before the instruction at \texttt{2A6F} or \texttt{2A70}. The reading has to begin in one of 11 cycles, from 50,676 to 50,686. That is about 3.6
-millionths of a second in a frame of 16.5 thousandths. In this game it begins at \T.
+millionths of a second in a frame of 16.5 thousandths. In this game it begins at \T{}, in the game with \bestn{} wrong additions at 50{,}681, 50{,}683, 50{,}683, 50{,}681 and 50{,}678 (from our emulator).
 
 \paragraph{The game's clock.} Usually the main loop has long finished its additions when the frame ends. Two things make it late: the ghosts, treated in the next section, and a clock. Each interrupt also advances a clock of the game (\texttt{4C86} to \texttt{4C89}), which counts tenths of
 seconds, seconds, minutes and hours from power-on. The more digits change, the longer the interrupt takes, and the later the main loop gets to its addition:
@@ -136,9 +138,9 @@ cycles & 276 & 362 & 414 & 500 & 552 & 638 & 690 \\
 \end{tabular}
 \end{center}
 
-\noindent The time of the coin decides which step falls into the frame of the energizer. The later the ghosts alone make the main loop, the shorter the step that is enough. In both games on one coin an ordinary tenth of a second suffices.
+\noindent The time of the coin decides which step falls into the frame of the energizer. The later the ghosts alone make the main loop, the shorter the step that is enough. In the two games with one wrong addition an ordinary tenth of a second suffices. In the game with \best{} points this step comes only on levels 16 and 18; on levels 9, 12 and 15 the ghosts alone are enough.
 
-\section{How it was found}
+\section{How the game with \score{} points was found}
 
 The program's own addition was run in our emulator for every score from 0 to 9,990 with an interruption at each of 15 places. Wrong sums came out at four of them, those named above. The question was then
 whether a normal game can get there. Three things have to fit in the same frame.
@@ -169,9 +171,47 @@ the error & $+$\gain \\
 \end{tabular}
 \end{center}
 
-\section{The second game: \Lscore{} points}\label{second}
+\section{Five wrong additions: \best{} points}\label{more}
 
-This tool-assisted game beats the record score by \Lmore. It too is played on one coin, 12 seconds after power-on, and has one wrong addition on level 8. It leaves more points behind, but its wrong addition comes twelve minutes after power-on instead of twenty-five.
+The game in the title was made in the same way, with \bestn{} such frames. Its coin goes in at input frame \bestcoin, \bestwait{} after power-on; after that only the joystick is used. Each time Pac-Man eats the second energizer of the level and one frame later the ghost behind him.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+level & after power-on & score before & after & right would be \\
+\midrule
+9 & 13 min 44 s & 129{,}950 & \textbf{140{,}000} & 130{,}200 \\
+12 & 18 min 54 s & 189{,}990 & \textbf{200{,}040} & 190{,}240 \\
+15 & 24 min 44 s & 269{,}830 & \textbf{279{,}880} & 270{,}080 \\
+16 & 26 min 11 s & 289{,}810 & \textbf{299{,}860} & 290{,}060 \\
+18 & 29 min 10 s & 329{,}810 & \textbf{339{,}860} & 330{,}060 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The fault has two forms here. On levels 9 and 12 it goes as in Figure~\ref{time}: the 50 points carry into the middle byte, 99, and the high byte gets its 1 twice. On levels 15, 16 and 18 the middle byte is 98 and there is nothing to carry into it. On level 15, for example, the main loop makes 26\,98\,80 of 26\,98\,30 and has read the 98. The interrupt adds the ghost's 200 and leaves 27\,00\,80, the right sum. Then the main loop writes its old 98 back: 27\,98\,80. Both forms give \gain{} points too many. The game leaves \bestleft{} points behind, partly so that the score is right for the next wrong addition: both fruits of level 1 (200); two ghosts at the first energizer of each of the levels 9, 12, 15, 16 and 18 (12{,}000); three ghosts after each wrong addition (14{,}000); three ghosts at the last two energizers of level 15 (4{,}000); one ghost at a later energizer of level 16 (1{,}600).
+So the score is $\record-\bestleft+5\cdot\gain=\best$.
+
+\paragraph{The controls.} Five more games have the same coin and the same length. Only four or five joystick inputs around an event differ, and one wrong addition after the other disappears. Each step is exactly \gain.
+
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+of 1,050,985 inputs & wrong additions on levels & score \\
+\midrule
+this game & 9, 12, 15, 16, 18 & \textbf{\best} \\
+5 joystick inputs changed & 9, 12, 15, 16 & 3{,}340{,}760 \\
+10 joystick inputs changed & 9, 12, 15 & 3{,}330{,}960 \\
+14 joystick inputs changed & 9, 12 & 3{,}321{,}160 \\
+19 joystick inputs changed & 9 & 3{,}311{,}360 \\
+24 joystick inputs changed & none & 3{,}301{,}560 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{One wrong addition after 12 minutes: \Lscore{} points}\label{second}
+
+This tool-assisted game beats the record score by \Lmore. It too is played on one coin, 12 seconds after power-on, and has one wrong addition on level 8. It leaves more points behind than the one with \score{} points, but its wrong addition comes twelve minutes after power-on instead of twenty-five.
 At the second energizer of level 8, 11 min 54 s after power-on, the score goes from 109,950 to 109,900 and then to 120,000; right would be 110,200. The game leaves the last ghost at one energizer of level 1 (1,600 points), and on level 8 two ghosts at the first energizer (2,400), the first fruit (1,000) and three ghosts after the wrong addition (2,800).
 The same play with the coin 18 frames later has no wrong addition and ends with \Lcontrol, exactly \gain{} less.
 
@@ -179,9 +219,9 @@ The same play with the coin 18 frames later has no wrong addition and ends with 
 
 These tests were made in our own emulator, without wait states, not in MAME.
 
-\paragraph{The coin.} We kept all joystick moves and moved coin and start button together, from 18 frames earlier to 24 frames later. For the game with \score{} points \tolHit{} of these \tolN{} times give the gain. For the second game it is \LtolHit{} of \tolN. All other times give the right sum.
+\paragraph{The coin.} We kept all joystick moves and moved coin and start button together, from 18 frames earlier to 24 frames later. For the game with \best{} points only the time in the movie gives all \bestn{} gains; 3 of the other times give two of them, 7 give one and 32 none. For the game with \score{} points \tolHit{} of the \tolN{} times give the gain, for the one with \Lscore{} points \LtolHit; all others give the right sum.
 
-\paragraph{The joystick.} This was measured for the second game only, the one with \Lscore{} points. We reduced its moves, from the first frame of play to the wrong addition, to the \newpushes{} pushes that are really needed. Then we asked for each one alone how many frames it may come earlier or later without any change of the play.
+\paragraph{The joystick.} This was measured for the game with \Lscore{} points only. We reduced its moves, from the first frame of play to the wrong addition, to the \newpushes{} pushes that are really needed. Then we asked for each one alone how many frames it may come earlier or later without any change of the play.
 
 \begin{center}\small
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -209,11 +249,11 @@ anywhere inside its own window & 118 of 164 \\
 
 \noindent Inside its own window a push does not change the path. The last line shows that even keeping the path the same is not enough: when a push comes also changes how much work the program has in a frame.
 
-So we think that no person can play this movie. On level 8 alone it has 199 pushes, 163 of them with a window of one or two frames. The game with \score{} points was made in the same way, but its joystick was not measured. That says nothing about other movies. Whether there is a pattern that a person could play, with a wrong addition at the end, is not known.
+So we think that no person can play this movie. On level 8 alone it has 199 pushes, 163 of them with a window of one or two frames. The games with \best{} and \score{} points were made in the same way, but their joystick was not measured. That says nothing about other movies. Whether there is a pattern that a person could play, with a wrong addition at the end, is not known.
 
-\section{Coins during play: a separate category}
+\section{An older category: coins during play}
 
-A coin that goes in while the game is running gives the program a little extra work, and this too can move an addition to the wrong moment. That has nothing to do with playing the maze, so we keep these games apart. The best of them, also tool-assisted, has 3,350,500 points, with one coin before the game and five
+A coin that goes in while the game is running gives the program a little extra work, and this too can move an addition to the wrong moment. That has nothing to do with playing the maze, so we keep these games apart. They were made before the games on one coin, and the best game on one coin has more points now. The best with coins during play, also tool-assisted, has 3,350,500 points, with one coin before the game and five
 during it, and four wrong additions, on levels 8, 12, 13 and 15. A simpler one has 3,340,670 points with two coins during play and one wrong addition. Without those coins, or with these coins one frame later, no addition goes wrong. The details are in the \path{README.md} of the folder.
 
 \section{Limits}
@@ -221,8 +261,8 @@ during it, and four wrong additions, on levels 8, 12, 13 and 15. A simpler one h
 \begin{itemize}[nosep]
 \item \textbf{No original board was tried.} The timing is that of MAME 0.289, whose Pac-Man has no wait states. A real board probably has wait states that MAME leaves out; if so, these movies would not work there as they are, because already the power-on test would take a different time. What we know about them is second hand, and we found no published measurement on a real board. In our own model of a board with such wait states the error exists too, on levels 5 and 15, with other inputs and with coins during play.
 The games on one coin were not tried with wait states.
-\item Neither score is shown to be the highest possible. More wrong additions in one game, or cheaper ones, would give more. We have no upper limit that includes the error.
-\item The game counts only six digits. The score starts again at 0 three times, and the last screen of the game with \score{} points shows \lastscreen. The millions were counted by a script that reads the memory.
+\item None of the scores is shown to be the highest possible. More wrong additions in one game, or cheaper ones, would give more. We have no upper limit that includes the error.
+\item The game counts only six digits. The score starts again at 0 three times, and the last screen of the game with \best{} points shows \bestscreen. The millions were counted by a script that reads the memory.
 \item The settings are those of the set \texttt{pacman} with five lives and the bonus life at 10,000. No service switch was used, in particular not the one for skipping levels (rack advance).
 \item No person has checked any of this so far.
 \end{itemize}
@@ -233,17 +273,19 @@ You need MAME 0.289 and your own ROM set \texttt{pacman}; we cannot supply the g
 
 \begin{lean}
 export MAME=/path/to/mame ROMS=/folder/that/holds/the/set
-sh recordings/play.sh watch  short    NEWFOLDER   # in a window: the second game, first 12 minutes
-sh recordings/play.sh report onecoin  NEWFOLDER   # the whole game, no window
+sh recordings/play.sh watch  short    NEWFOLDER   # in a window, 12 minutes: see above
+sh recordings/play.sh report best     NEWFOLDER   # the game with 3,350,560 points
+sh recordings/play.sh report best0    NEWFOLDER   # its last control
+sh recordings/play.sh report onecoin  NEWFOLDER   # the whole game with 3,337,960 points
 sh recordings/play.sh report control  NEWFOLDER   # its control game
 sh recordings/play.sh report perfect  NEWFOLDER   # a perfect game without the error
-sh recordings/play.sh report second   NEWFOLDER   # the second game
+sh recordings/play.sh report second   NEWFOLDER   # the whole game with 3,335,360 points
 \end{lean}
 
 The mode \texttt{report} lists every change of the score and compares it with what the rules can give in one frame. For the game with \score{} points it finds one place that the rules do not explain, spread over two frames: \Sa{} to \Sb{} and then to \Sc{}, \hittime{} after power-on. The first of the two is the half-finished score.
-In its control game, in the control of the second game and in the perfect game it finds nothing. (In the control of the second game a frame ends in the middle of the same addition too, but later in it: 109{,}950, then 100{,}000, then the right sum 110{,}200. The script lists this apart.) The coin is in input frame \coinframe, and the whole game takes \playtime. Two agents replayed both whole games and their controls in stock MAME 0.289 with separate scripts, and the script above gave the same scores.
-The recording of the first game by MAME itself, \path{pacman-one-coin-3337960.inp}, was played back once without any script and once with a script that only reads memory.
-The short part of the second game was played with \texttt{play.sh watch short} for the whole 12 minutes at normal speed, with the window and the sound turned off, and jumps as described. In a real window it was opened for 25 seconds. The whole games were not tried in this mode.
+In its control game, in the control of the game with \Lscore{} points and in the perfect game it finds nothing. (In the control of the game with \Lscore{} points a frame ends in the middle of the same addition too, but later in it: 109{,}950, then 100{,}000, then the right sum 110{,}200. The script lists this apart.) The coin is in input frame \coinframe, and the whole game takes \playtime. For the game with \best{} points it finds five such places, those of the table in Section~\ref{more}, and in its control without a wrong addition none. Two agents replayed this game completely in stock MAME 0.289 with separate scripts. One of them replayed the control without a wrong addition too, and another agent did so with the script above; the other four controls were replayed by the agent that made them. Two agents replayed the two whole games with one wrong addition and their controls in stock MAME 0.289 with separate scripts, and the script above gave the same scores.
+The recording of the game with \score{} points by MAME itself, \path{pacman-one-coin-3337960.inp}, was played back once without any script and once with a script that only reads memory.
+The first 12 minutes of the game with \Lscore{} points were played with \texttt{play.sh watch short} for the whole 12 minutes at normal speed, with the window and the sound turned off, and the score jumps as described. In a real window it was opened for 25 seconds. The whole games were not tried in this mode.
 
 \section{How it was made}
 

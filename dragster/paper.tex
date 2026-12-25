@@ -20,7 +20,7 @@ kernel, including the SHA-1 of the cartridge. That our model matches the real ma
 In Dragster you hold the clutch, rev the engine without blowing it, shift through four gears and cross the line. The clock advances
 by 0.0334 seconds each time the game serves a player, so finishing times come in steps, and the ones that matter here show as 5.51, 5.54 and 5.57. A time of
 5.51 from 1982 was removed from the Twin Galaxies record list in January 2018, after a dispute in which the
-speedrunner Omnigamer modelled the program and wrote in 2017 that 5.51 is not possible in his model~\cite{omni}; searches in 2018 found 5.57 as the best~\cite{esnard,mrwint}. The theorem is about what the program allows. It says nothing about how any past time came about.
+speedrunner Omnigamer modelled the program and wrote in 2017 that 5.51 is not possible in that model~\cite{omni}; searches in 2018 found 5.57 as the best~\cite{esnard,mrwint}. The theorem is about what the program allows. It says nothing about how any past time came about.
 
 \begin{theorem}\label{main}
 Let $R$ be the 2{,}048 bytes of the cartridge (Dragster, NTSC), with the SHA-1
@@ -164,8 +164,8 @@ reverse order. We transcribed the statement into our model in both readings, and
 transcription in our model. We did not run the Coq project. With ``neither \word{early} nor \word{blown}'' added, the intended statement is the
 one that Theorem~\ref{main} proves for our model.
 
-\paragraph{Analysis by players.} Others had reached the same limit before, by calculation and search. Omnigamer modelled the program~\cite{wiki}; his submission of May 2017~\cite{omni} has 5.57, says that 5.51 is not possible in
-his model, and adds that a complete search was feasible but had not been done. On 8 February 2018 esnard~\cite{esnard} published a search with 49{,}133{,}488 simulations whose best race is 5.57. On 26 March 2018 MrWint~\cite{mrwint} submitted, with
+\paragraph{Analysis by players.} Others had reached the same limit before, by calculation and search. Omnigamer modelled the program~\cite{wiki}; the submission of May 2017~\cite{omni} has 5.57, says that 5.51 is not possible in
+that model, and adds that a complete search was feasible but had not been done. On 8 February 2018 esnard~\cite{esnard} published a search with 49{,}133{,}488 simulations whose best race is 5.57. On 26 March 2018 MrWint~\cite{mrwint} submitted, with
 Omnigamer, races that are optimal ``from my calculations'', found by dynamic programming over a model taken from the disassembly. The rules
 that we started from, and an exhaustive search over them, are in \path{c0ntracode/dragster-breakdown}~\cite{breakdown}.
 

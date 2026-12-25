@@ -11,11 +11,17 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 
 | file | bytes | SHA-256 | what |
 |---|---:|---|---|
+| pac-man/recordings/pacman-one-coin-3350560.inputs.gz | 20273 | 21394b3694bbfde6a6ca99e95d2befad7a45700f3550ce5182d767f3e80086a7 | plain inputs, one coin, 3,350,560 points |
+| pac-man/recordings/pacman-one-coin-control-3340760.inputs.gz | 20273 | 6e169c3631cb4a477cf7e99e867871345398798bb4bb59ae564d642ca87288b5 | control of it, 3,340,760 points |
+| pac-man/recordings/pacman-one-coin-control-3330960.inputs.gz | 20270 | 1ac13437323a3c6db0c96fc0f7ea6f62dd95f79bffa1caf09289845bbfd06416 | control of it, 3,330,960 points |
+| pac-man/recordings/pacman-one-coin-control-3321160.inputs.gz | 20271 | 67bcba3d787fb80ce70b031c5aeb18e5314fca50c77e032d2b97f5a502c726ae | control of it, 3,321,160 points |
+| pac-man/recordings/pacman-one-coin-control-3311360.inputs.gz | 20270 | ec5b4f4207130cdc677ec72b324289c4fe61b72637f1880e3d074002c5d243c8 | control of it, 3,311,360 points |
+| pac-man/recordings/pacman-one-coin-control-3301560.inputs.gz | 20269 | 880911310993e453f2d3f2601a5f3bbc389342c01318f14a204f6c8e7f11af14 | control of it, 3,301,560 points |
 | pac-man/recordings/pacman-one-coin-3337960.inputs.gz | 19050 | 348889e532d0075a2f0d8cfbf60a54309e05366fca6999add0c94bd85c6e1bc8 | plain inputs, one coin, 3,337,960 points |
 | pac-man/recordings/pacman-one-coin-3337960.inp | 8628100 | 25e27174f89d09b8e359561e9476b63a89244be5bbda5e560ff9df388cfc8353 | recording by MAME of the same game |
 | pac-man/recordings/pacman-one-coin-control-3328160.inputs.gz | 19050 | 75ad5b8b3dc9ea8977b2d52310c421996665cfde190ba31e09aecd246ef3a49d | its control |
-| pac-man/recordings/pacman-one-coin-3335360.inputs.gz | 19231 | afbc1faf2029b72be0cf6c869441c6de648c606f68b177cd6cd9e21468712618 | plain inputs, the second game on one coin |
-| pac-man/recordings/pacman-one-coin-short.inputs.gz | 2538 | e9cb503074fdeeda1605b10e084366f5557315927a4a39d0e6ea6b77730679d0 | the second game up to its wrong addition |
+| pac-man/recordings/pacman-one-coin-3335360.inputs.gz | 19231 | afbc1faf2029b72be0cf6c869441c6de648c606f68b177cd6cd9e21468712618 | plain inputs, one coin, 3,335,360 points |
+| pac-man/recordings/pacman-one-coin-short.inputs.gz | 2538 | e9cb503074fdeeda1605b10e084366f5557315927a4a39d0e6ea6b77730679d0 | the same up to its wrong addition |
 | pac-man/recordings/pacman-one-coin-control-3325560.inputs.gz | 19231 | 690872611a2bdc958b7ebbbc3a182b46fc85c9ab5c3b2ca75cd106b14d2d62f1 | its control |
 | pac-man/recordings/pacman-one-coin-perfect-3333360.inputs.gz | 18664 | deefa12c40df153bd6fe3aa7dbe248b66dc6d2ab22b4b7309da28dc608bd464c | the perfect game |
 | pac-man/recordings/pacman-3340670.inp | 8665616 | c31ac124a29cc60422f439df52085384e2448c6cfe262ad8f10ed7bae74d1146 | recording |

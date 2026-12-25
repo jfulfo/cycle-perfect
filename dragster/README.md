@@ -84,7 +84,7 @@ transcription of that statement; in our model it needs the exclusion of false st
 The rules come from [c0ntracode/dragster-breakdown](https://github.com/c0ntracode/dragster-breakdown) (MIT), which also has an exhaustive search over them. Others had reached the same limit before,
 by calculation and search:
 
-- **Omnigamer** modelled the program. His [submission of May 2017](https://tasvideos.org/5517S) has 5.57 and says that 5.51 is not possible in his model. It also says that a complete search was feasible but had not been done.
+- **Omnigamer** modelled the program. The [submission of May 2017](https://tasvideos.org/5517S) has 5.57 and says that 5.51 is not possible in that model. It also says that a complete search was feasible but had not been done.
 - **esnard**, [esnard/dragster](https://github.com/esnard/dragster), 8 February 2018: a search with 49,133,488 simulations; its best race is 5.57.
 - **MrWint**, [submission of 26 March 2018](https://tasvideos.org/5876S) with Omnigamer and [MrWint/dragster](https://github.com/MrWint/dragster): dynamic programming over a model taken from the disassembly; the times are optimal "from my calculations".
 

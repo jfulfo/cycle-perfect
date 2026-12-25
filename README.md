@@ -2,13 +2,15 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
 
-## Arcade Pac-Man: 3,337,960 points on one coin
+## Arcade Pac-Man: 3,350,560 points on one coin
 
-**A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,337,960 points on one coin, beating the record score of 3,333,360 by 4,600.** It uses a bug that sometimes makes the game add points wrongly.
+**A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,350,560 points on one coin, beating the record score of 3,333,360 by 17,200.** It uses a bug that sometimes makes the game add points wrongly, here five times.
+
+The first version of this page, on 24 December 2026, had 3,337,960 with one wrong addition; [that game is still here](pac-man/README.md#one-coin-one-wrong-addition-3337960). The clip shows it.
 
 ![Pac-Man, level 16: at 279,990 points he eats an energizer and a ghost, and the score goes to 290,040 instead of 280,240](pac-man/score-jump.gif)
 
-[All about it](pac-man/README.md) | [the paper, six pages](pac-man/paper.pdf) | [the recordings](pac-man/recordings)
+[All about it](pac-man/README.md) | [the paper, seven pages](pac-man/paper.pdf) | [the recordings](pac-man/recordings)
 
 - **Tool-assisted.** A program chose the joystick moves, frame by frame. Nobody played this game by hand, and we think that no person could. It is no human record and no leaderboard record.
 - **In an emulator only.** It was played in MAME 0.289. The bug depends on exact timing, and an arcade machine probably differs from MAME there; then these moves would not work on it as they are. No arcade machine was tried.
@@ -29,7 +31,7 @@ On Windows run this in Git Bash, which comes with [Git](https://git-scm.com), an
 
 MAME opens a window, and a recorded game plays by itself. After 11 minutes and 54 seconds, on level 8, Pac-Man eats the second energizer of the level at 109,950 points. He gets 50 points for it and 200 for the ghost behind him, so the score should become 110,200. **It jumps to 120,000.** Then close the window.
 
-This is the beginning of our second game, which ends with 3,335,360 points. In the game with 3,337,960 points the same happens on level 16, 24 minutes and 45 seconds after power-on.
+This is the beginning of another of our games, which ends with 3,335,360 points. In the game with 3,350,560 points the same happens on levels 9, 12, 15, 16 and 18, for the first time 13 minutes and 44 seconds after power-on.
 
 ## Other results
 
