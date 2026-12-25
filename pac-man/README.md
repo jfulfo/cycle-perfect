@@ -3,7 +3,7 @@
 **A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,337,960 on one coin, beating the record score of 3,333,360 by 4,600.** It uses a bug in the game's adding of points, which once, on level 16, gives 9,800 points too many. The coin goes in 12 seconds after power-on; after that only the joystick is used. It was
 played in stock MAME 0.289 only. **The claim is for this emulator:** the bug depends on exact timing, and a real board probably makes the processor wait where MAME does not; then this list of moves would not work there as it is. A program made the game, so it is no human record and no leaderboard record. The bug, the games and the texts are the work of AI agents (Claude), and **no person has checked them yet**.
 
-![Two Pac-Man screens, two frames apart: the score goes from 279,990 to 290,040; it should be 280,240](score-jump.png)
+![Pac-Man, level 16: at 279,990 points he eats an energizer and a ghost, and the score goes to 290,040 instead of 280,240](score-jump.gif)
 
 A second tool-assisted game on one coin scores 3,335,360. Its wrong addition comes earlier, after 12 minutes, so it is the one to watch. [The paper](paper.pdf) explains the error step by step.
 

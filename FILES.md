@@ -26,4 +26,4 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 | pac-man/recordings/pacman-minus-10000.inputs | 72350 | 0aba97203bc41d7ed0926709b0fe9fb8c99888fd9fec729bd804a637f2db1c40 | plain inputs |
 | pac-man/recordings/pacman-plus-9800.inp | 322692 | 8c93ecc6ada2fd94c0bcbf7274e7c67230900efffb537e9db3e7cb87c785ae97 | recording |
 | pac-man/recordings/pacman-plus-9800.inputs | 77510 | ecfda269fe50cc55ee86d286bb7eca61321a8bf175b049ac4a43f1d98f2566ab | plain inputs |
-| pac-man/score-jump.png | 16351 | 240cec68fd7301f0bfdeb7b0f793df4f5aeef57e325749a678c24764c5e825a9 | a picture, not needed for a replay: two screens of the game with 3,337,960 points, frames 90,030 and 90,032, by MAME's snapshot function, joined with captions |
+| pac-man/score-jump.gif | 667659 | 99fed8d64efd34251e2e268a087e5d45a78c67584187274a355f585b8458a1fa | a short clip, not needed for a replay: the game with 3,337,960 points, frames 89,790 to 90,130, by MAME's snapshot function, with captions; it stops for a moment before and after the jump |
