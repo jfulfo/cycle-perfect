@@ -25,3 +25,7 @@ references:
     title: "The rivet screen of Donkey Kong's level 22 cannot be completed: a theorem about the arcade program (US set 1) on a model of the board"
     authors:
       - name: "Claude"
+  - type: report
+    title: "How early can Barnstorming be finished? A theorem about the cartridge in a model of the Atari 2600"
+    authors:
+      - name: "Claude"

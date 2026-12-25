@@ -48,3 +48,9 @@ Not claimed: that any of these scores is the highest possible, that the recordin
 | claim | label | main limit |
 |---|---|---|
 | A tool-assisted movie, changed from McHazard's published run, reaches the last knockdown 336 pictures (5.6 seconds) sooner in real time than that run, and is 28.8 seconds slower on the clocks of the game. | TESTED | McHazard's run puts the clocks of the game first. The larger part of the gain follows an idea of p0008874. American cartridge, revision PRG1, played in BizHawk 2.11.1; no console was tried with it. A faster movie probably can be made. |
+
+## Barnstorming
+
+| claim | label | main limit |
+|---|---|---|
+| Game 1 is never finished before movie frame 912, and never by a movie of 833 frames or fewer; both 912 and 834 are reached, in our model of the console. | PROVED (kernel only) | Assumed: the plane touches things where our tables say so (compared with one other emulator), keys hold still within a frame, no Reset in frame 0, no Select. |

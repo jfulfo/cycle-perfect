@@ -1,0 +1,96 @@
+structure Barn.Code.Shows (i : Barn.Input) (K : Nat → Nat) : Prop
+number of parameters: 2
+fields:
+  Barn.Code.Shows.up : K 256 / 16 % 2 = (!i.up).toNat
+  Barn.Code.Shows.down : K 256 / 32 % 2 = (!i.down).toNat
+  Barn.Code.Shows.any : K 256 = 255 ↔ i.up = false ∧ i.down = false ∧ i.other = false
+  Barn.Code.Shows.reset : K 257 % 2 = (!i.reset).toNat
+  Barn.Code.Shows.select : K 257 / 2 % 2 = 1
+  Barn.Code.Shows.leftA : K 257 / 64 % 2 = i.leftA.toNat
+  Barn.Code.Shows.rightA : K 257 / 128 % 2 = i.rightA.toNat
+  Barn.Code.Shows.button : K 258 / 128 % 2 = (!i.button).toNat
+  Barn.Code.Shows.byte : K 256 < 256 ∧ K 257 < 256 ∧ K 258 < 256
+constructor:
+  Barn.Code.Shows.mk {i : Barn.Input} {K : Nat → Nat} (up : K 256 / 16 % 2 = (!i.up).toNat)
+    (down : K 256 / 32 % 2 = (!i.down).toNat) (any : K 256 = 255 ↔ i.up = false ∧ i.down = false ∧ i.other = false)
+    (reset : K 257 % 2 = (!i.reset).toNat) (select : K 257 / 2 % 2 = 1) (leftA : K 257 / 64 % 2 = i.leftA.toNat)
+    (rightA : K 257 / 128 % 2 = i.rightA.toNat) (button : K 258 / 128 % 2 = (!i.button).toNat)
+    (byte : K 256 < 256 ∧ K 257 < 256 ∧ K 258 < 256) : Barn.Code.Shows i K
+structure Barn.Code.Chips (K : Nat → Nat) (s : Barn.Code.MS) (io : Mach.Atari.Io) : Prop
+number of parameters: 3
+fields:
+  Barn.Code.Chips.keys : Mach.Sym.Known K io
+  Barn.Code.Chips.goose : s.cpu.pc = 62192 →
+      Mach.Mos.bit7 (s.cpu.a ||| io 2 % 256) = Barn.Code.gooseTouched s.ram s.cpu.x
+  Barn.Code.Chips.building : s.cpu.pc = 62597 → Mach.Mos.bit7 (s.cpu.a ||| io 2 % 256) = Barn.Code.buildingTouched s.ram
+constructor:
+  Barn.Code.Chips.mk {K : Nat → Nat} {s : Barn.Code.MS} {io : Mach.Atari.Io} (keys : Mach.Sym.Known K io)
+    (goose : s.cpu.pc = 62192 → Mach.Mos.bit7 (s.cpu.a ||| io 2 % 256) = Barn.Code.gooseTouched s.ram s.cpu.x)
+    (building : s.cpu.pc = 62597 → Mach.Mos.bit7 (s.cpu.a ||| io 2 % 256) = Barn.Code.buildingTouched s.ram) :
+    Barn.Code.Chips K s io
+structure Mach.Sym.Known (ρ : Nat → Nat) (io : Mach.Atari.Io) : Prop
+number of parameters: 2
+fields:
+  Mach.Sym.Known.sticks : io 640 % 256 = ρ 256
+  Mach.Sym.Known.switches : io 642 % 256 = ρ 257
+  Mach.Sym.Known.fire : Mach.Mos.bit7 (io 12 % 256) = Mach.Mos.bit7 (ρ 258)
+constructor:
+  Mach.Sym.Known.mk {ρ : Nat → Nat} {io : Mach.Atari.Io} (sticks : io 640 % 256 = ρ 256)
+    (switches : io 642 % 256 = ρ 257) (fire : Mach.Mos.bit7 (io 12 % 256) = Mach.Mos.bit7 (ρ 258)) : Mach.Sym.Known ρ io
+def Barn.Code.gooseTouched : (Nat → Nat) → Nat → Bool :=
+fun ram k => Barn.cart.goose k (ram 15) (ram (104 + k)) (decide (ram (96 + k) % 16 ≠ 0)) (ram (109 + k) / 16) (ram 16)
+def Barn.Code.buildingTouched : (Nat → Nat) → Bool :=
+fun ram =>
+  if ram 115 ≠ 0 then decide (ram 95 < 184) && Barn.cart.barn (ram 15) (ram 95) (ram 16)
+  else
+    decide (ram 104 < 160) && decide (ram 36 ≠ 0) && Barn.cart.kind (ram 36) == 3 &&
+      Barn.cart.mill (ram 15) (ram 104) (ram 16) (ram 17)
+inductive Barn.Code.Steps : (Nat → Nat) → Barn.Code.MS → Barn.Code.MS → Prop
+number of parameters: 2
+constructors:
+Barn.Code.Steps.one : ∀ {K : Nat → Nat} {s : Barn.Code.MS} {io : Mach.Atari.Io} {t : Barn.Code.MS},
+  Barn.Code.Chips K s io → Mach.Atari.next Barn.rom io s = some t → Barn.Code.Steps K s t
+Barn.Code.Steps.more : ∀ {K : Nat → Nat} {s : Barn.Code.MS} {io : Mach.Atari.Io} {t u : Barn.Code.MS},
+  Barn.Code.Steps K s t →
+    t.cpu.pc ≠ Barn.Code.mark → Barn.Code.Chips K t io → Mach.Atari.next Barn.rom io t = some u → Barn.Code.Steps K s u
+inductive Barn.Code.Exec : (Nat → Barn.Input) → Nat → Barn.Code.MS → Prop
+number of parameters: 1
+constructors:
+Barn.Code.Exec.power : ∀ {inp : Nat → Barn.Input} {K : Nat → Nat} {s t : Barn.Code.MS},
+  Mach.Atari.PowerOn Barn.rom s → Barn.Code.Steps K s t → t.cpu.pc = Barn.Code.mark → Barn.Code.Exec inp 0 t
+Barn.Code.Exec.frame : ∀ {inp : Nat → Barn.Input} {K : Nat → Nat} {n : Nat} {s t : Barn.Code.MS},
+  Barn.Code.Exec inp n s →
+    Barn.Code.Shows (inp n) K → Barn.Code.Steps K s t → t.cpu.pc = Barn.Code.mark → Barn.Code.Exec inp (n + 1) t
+def Barn.Code.MFinished : Barn.Code.MS → Prop :=
+fun s => s.ram 79 % 2 = 1 ∧ 128 ≤ s.ram 48
+def Mach.Atari.PowerOn : Nat → Mach.Atari.State → Prop :=
+fun rom s => s.Bytes ∧ s.cpu.pc = Mach.Atari.romByte rom 4092 + 256 * Mach.Atari.romByte rom 4093
+barnstorming_bounds : Barn.Sha1.sha1 Barn.rom 64 = 314850548055539609706631411001880116430399176518 ∧
+  (∀ (inp : Nat → Barn.Input),
+      (inp 0).reset = false →
+        ∀ (n : Nat) (s : Barn.Code.MS), Barn.Code.Exec inp n s → Barn.Code.MFinished s → 913 ≤ n) ∧
+    (∀ (m : Barn.Movie),
+        (m.keys 0).reset = false →
+          List.length m ≤ 833 → ∀ (n : Nat) (s : Barn.Code.MS), Barn.Code.Exec m.input n s → ¬Barn.Code.MFinished s) ∧
+      (List.length Barn.igt912 = 867 ∧
+          (Barn.igt912.keys 0).reset = false ∧
+            ∀ (s : Barn.Code.MS), Barn.Code.Exec Barn.igt912.input 913 s → Barn.Code.MFinished s) ∧
+        List.length Barn.short913 = 834 ∧
+          (Barn.short913.keys 0).reset = false ∧
+            ∀ (s : Barn.Code.MS), Barn.Code.Exec Barn.short913.input 914 s → Barn.Code.MFinished s
+@Barn.Code.machine_runs : ∀ {inp : Nat → Barn.Input} {n : Nat} {s : Barn.Code.MS},
+  Barn.Code.Exec inp n s →
+    (∀ (k : Nat), k ≤ n → ¬Barn.Finished (Barn.run Barn.cart inp k)) →
+      ∀ {K : Nat → Nat},
+        Barn.Code.Shows (inp n) K →
+          ∀ {t : Barn.Code.MS},
+            t = s ∨ Barn.Code.Steps K s t ∧ t.cpu.pc ≠ Barn.Code.mark →
+              ∀ (io : Mach.Atari.Io), Barn.Code.Chips K t io → ∃ u, Mach.Atari.next Barn.rom io t = some u
+@Barn.Code.boot_runs : ∀ {s : Barn.Code.MS},
+  Mach.Atari.PowerOn Barn.rom s →
+    ∀ {K : Nat → Nat} {t : Barn.Code.MS},
+      t = s ∨ Barn.Code.Steps K s t ∧ t.cpu.pc ≠ Barn.Code.mark →
+        ∀ (io : Mach.Atari.Io), Barn.Code.Chips K t io → ∃ u, Mach.Atari.next Barn.rom io t = some u
+'barnstorming_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Barn.Code.machine_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Barn.Code.boot_runs' depends on axioms: [propext, Classical.choice, Quot.sound]

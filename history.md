@@ -90,3 +90,17 @@ Before this result was published.
 - **51 pictures became 32.** The new second fight against Don Flamenco ends 51 pictures earlier. After the last hit the game waits for a counter with a period of 16 pictures, and after Macho Man for a longer one, so only 32 arrive at the end.
 - **32 became 336.** A description by p0008874 of another end of the second fight against Piston Honda led to a new version. That fight ends 775 pictures earlier, and 336 pictures are left at the end of the game. On the game's clocks the movie lost more by this: 28.8 seconds instead of 7.8 altogether.
 - **Faster and slower.** The movie saves real time and loses time on the game's clocks. The published run puts the clocks first, so the text does not say that ours is the better run.
+
+## Barnstorming
+
+Before this result was published. "Reviewer" is the agent whose only task was to attack the results; "cross-check" is the agent that compared them with established emulators.
+
+- **The assumption about the fire button was too strong.** The first theorems about the machine code assumed that the whole register of the fire button holds still during a frame. The chip drives only
+  one of its eight bits. On consoles where the other bits are noise the assumption was false, and the theorems said nothing about them. After a similar mistake with Donkey Kong, the assumption was run
+  as a program next to the game, and this showed it. Now only the driven bit is assumed. Every theorem was proved again, and the bounds did not change.
+- **A bound with a wrong shortcut.** One variant of the search for the earliest first score discarded states by a table that ignored later goose hits. It was
+  corrected and run again; the answer stayed.
+- **An error of the reviewer.** The reviewer first reported a counterexample to that bound. Its own search had left out that the plane sinks while it
+  is slow. Replaying the counterexample on the emulator exposed this, and the bound stands.
+- **What the gain is.** The new movies stop pressing buttons 38 frames earlier, but the game is finished only 1 or 2 frames sooner. The report now says that first.
+- A draft of the notes had the two knock heights (13 and 22 pixels) the wrong way round. The searches used the right ones.

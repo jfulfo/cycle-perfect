@@ -1,0 +1,8 @@
+.lake/
+/rom/*
+!/rom/README.md
+/local/
+/testdata/
+*.a26
+*.bin
+*.log

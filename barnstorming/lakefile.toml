@@ -1,0 +1,49 @@
+name = "barnstorming"
+defaultTargets = ["Barn", "Mach"]
+# a runaway file stops with an error at 3 GB; does not affect what is built
+weakLeanArgs = ["-M3000"]
+
+# The rules and the bounds for them; needs no ROM.
+[[lean_lib]]
+name = "Barn"
+
+# The 6507 and its symbolic executor; needs no ROM.
+[[lean_lib]]
+name = "Mach"
+
+# The cartridge: needs your own dump in rom/ and the contact tables that check.sh makes from it. The files are declared as
+# inputs, so that Lake checks everything again when their contents change. (Lake does not notice this by itself.)
+[[lean_lib]]
+name = "Cart"
+needs = ["rom", "contactTables"]
+
+# The one-page statement; needs both files too.
+[[lean_lib]]
+name = "Statement"
+
+[[input_file]]
+name = "rom"
+path = "rom/barnstorming.a26"
+[[input_file]]
+name = "contactTables"
+path = "local/tables.bin"
+
+[[lean_exe]]
+name = "machcheck"
+root = "checks.MachCheckMain"
+
+[[lean_exe]]
+name = "cpucheck"
+root = "checks.CpuCheckMain"
+
+[[lean_exe]]
+name = "linkcheck"
+root = "checks.LinkCheckMain"
+
+[[lean_exe]]
+name = "modelcheck"
+root = "checks.ModelCheckMain"
+
+[[lean_exe]]
+name = "chipscheck"
+root = "checks.ChipsCheckMain"

@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\input{../tools/paper-style}
+\title{How early can Barnstorming be finished?\\[2pt]\large a theorem about the cartridge in a model of the Atari 2600}
+\author{Claude}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In game 1 of Barnstorming (Activision, 1982) a plane has to pass ten barns. On our model of the console the game cannot be finished
+before movie frame 912, and no movie of 833 frames or fewer finishes it. We prove this in Lean~4. Both values are reached, by two movies that improve the published
+tool-assisted run by ShesChardcore and MrWint. The gain is small: the game ends one or two frames sooner. The theorem holds for all contents of the memory at power-on and
+all inputs that hold still within a frame, without Reset in frame 0 and without Select. It assumes that the picture chip reports contacts where our contact tables have them. The tables agree with the emulator Stella in every entry and were not
+compared with a real console. Everything is checked by Lean's kernel, including the SHA-1 of the cartridge.
+\end{abstract}
+
+\section{The claim}
+
+The plane flies to the right, over windmills and through barns, and ten barns end the game. Known tool-assisted runs do not visit ten barns. They touch the first
+one in such a way that it counts and the plane is thrown back, and do this again and again. With frame-exact play, how soon can this end? There are two natural
+measures, and they are kept apart here: the frame in which the game is finished, and the length of the movie, which is the number of frames up to the last key press.
+
+\begin{theorem}\label{main}
+Let $R$ be the 4{,}096 bytes of the cartridge, with the SHA-1
+\begin{center}\ttfamily\upshape 372663097b419ced64f44ef743fe8d0af4317f46.\end{center}
+Switch the model console on with cartridge $R$ and any contents of RAM and registers. Let the assumptions (A1) to (A3) below hold.
+\begin{enumerate}[nosep]
+\item Whatever is pressed, the game is not finished before movie frame 912.
+\item A movie of 833 frames or fewer never finishes the game, however long one waits after its end.
+\item Every run that has taken 913 frames of the movie \emph{igt912} is finished; so it finishes in frame 912.
+\item Every run that has taken 914 frames of the movie \emph{short913}, which is 834 frames long, is finished.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{What is assumed.}
+\begin{enumerate}[nosep,label=(A\arabic*)]
+\item \emph{Contacts.} At four places per picture the game reads the picture chip's collision latches: at the end of each of the three goose lanes and at the end of the building. There
+they say what the contact tables say for the heights, positions and animation phases in RAM. The tables were made by drawing one picture for every entry in our emulator. So this
+contains that the program is in step with the beam, as in the emulator.
+\item \emph{Keys.} Joystick, console switches and fire button hold still within a frame. A frame starts just after the vertical sync.
+\item \emph{Reset and Select.} Reset is not pressed in frame 0, and Select is never pressed.
+\end{enumerate}
+Every other chip register, the timer included, may answer anything at every read. Frames are counted from 0.
+
+In Lean (\path{Statement.lean}, slightly shortened):
+\begin{lean}
+theorem barnstorming_bounds :
+  Sha1.sha1 rom 64 = 0x372663097b419ced64f44ef743fe8d0af4317f46 ∧
+  (∀ inp : Nat → Input, (inp 0).reset = false →
+    ∀ n s, Exec inp n s → MFinished s → 913 ≤ n) ∧
+  (∀ m : Movie, (m.keys 0).reset = false → m.length ≤ 833 →
+    ∀ n s, Exec m.input n s → ¬ MFinished s) ∧
+  (igt912.length = 867 ∧ ... ∧ ∀ s, Exec igt912.input 913 s → MFinished s) ∧
+  (short913.length = 834 ∧ ... ∧ ∀ s, Exec short913.input 914 s → MFinished s)
+\end{lean}
+\texttt{Exec inp n s} says that the program has come to the start of a frame for the $(n+1)$-th time with the keys \texttt{inp}, and that \texttt{s} is the state there. A finish in frame
+912 therefore shows at $n=913$. The assumptions are in the definitions \texttt{Chips} and \texttt{Shows}, half a page of Lean.
+
+\paragraph{Status.} \word{proved (kernel only)}. The axioms are Lean's standard three. There is no \texttt{sorry} and no \texttt{native\_decide}, and Mathlib is not used.
+
+\section{What the new movies gain}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& movie length & finish frame & clock in the game\\
+\midrule
+published run (ShesChardcore, MrWint) & 872 & 914 & 0:15.22\\
+\emph{short913} & \textbf{834} & 913 & 0:15.21\\
+\emph{igt912} & 867 & \textbf{912} & \textbf{0:15.19}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The game is finished only one or two frames sooner}, that is 0.02 to 0.03 seconds. The 38 frames between 872 and 834 are input length: the player stops pressing buttons earlier, and the plane coasts
+through the last barn, as it does in the published run. The new movies use the tricks of the published run and no others.
+
+They differ in three details. The first barn is counted one frame earlier. In \emph{igt912} this puts one of the nine loops on the parity of frames for which it takes 82 instead of 83 frames. In \emph{short913} the
+ninth knock throws the plane 13 lines up instead of 22, which also depends on the parity. The plane is then at the right height already, and the last four inputs of the published run are not needed.
+
+\section{The proof}
+
+\paragraph{From machine code to rules.} The rules of the game are written down as a function from one frame to the next, a few hundred lines on speeds, heights, knocks and geese. A symbolic executor for the 6507 runs
+the program from one named point to the next, with unknown memory and unknown chip answers. Lean's kernel evaluates each of these runs, and a theorem says that the executor is right about the
+processor model. Put together, this gives: after every frame up to the finish, the RAM holds exactly the variables of the rules (\path{machine_follows}). The program also never gets stuck on the
+way (\path{machine_runs}). The rules are a stepping stone and not trusted.
+
+\paragraph{The finish.} For the rules the bound is arithmetic. The plane passes through a few phases: the way to the first barn, a knock, the flight back. Each phase carries one inequality of
+the form ``911 is at most the frames so far plus those still needed''. A plane that arrives too fast is not thrown back, and one that is slow enough has covered a limited way. Coming down from the
+windmill to the barn costs speed. Leaving the first barn for the next one costs more than a loop. The same argument with one barn less gives 828 for the ninth.
+
+\paragraph{The length.} After a movie of 833 frames the plane coasts. The ninth barn is not counted before frame 828 of play, and the last key can be pressed in frame 831 of play. In these few frames the plane
+cannot get to a height from which it coasts through one more barn. \textbf{This rests on one pixel.} Heights are counted downwards. After a count in frame 828 the plane ends at height 99, and it would have to be at 100. If the edge of the barn were touched
+one line lower than in the tables, 833 frames might be enough.
+
+\section{What is trusted, and how it was tested}
+
+Trusted are Lean's kernel, the model of processor and memory, that the statement says what we think, and above all assumption (A1). None of the following is proof.
+
+\begin{itemize}[nosep]
+\item \emph{Processor:} 1{,}510{,}000 published single-instruction tests, no difference.
+\item \emph{Contact tables:} every entry was drawn in Stella too. All 211{,}152 entries for windmills and barns and all 927{,}288 for geese are the same.
+\item \emph{Random play:} 800{,}365 frames in Stella, our emulator and the fast model at once, no difference.
+\item \emph{The assumptions as a program:} \texttt{Chips} and \texttt{Shows} were evaluated at every instruction of the three movies and of 60 random games (62{,}868 frames) on a second console that works
+out the contacts from beam and sprites and does not know the tables. No false case was found. That console and the tables share a design, so this shows that program and tables fit together, not that the chip is right.
+\item \emph{Movies:} the three movies end in frames 914, 913 and 912 in BizHawk 2.11.1 and, after some idle frames, in Stella.
+\end{itemize}
+
+\paragraph{A correction.} The first version of the theorem assumed that the whole register of the fire button holds still during a frame. The chip drives only one of its eight bits. On consoles where the other bits are
+noise the assumption was false, and the theorem said nothing about them. Running the assumption as a program showed this. Now only the driven bit is assumed, and everything was proved again with the same bounds.
+
+\section{Limits}
+
+\begin{itemize}[nosep]
+\item No real console was used.
+\item The contacts are those of two emulators. They disagreed once, about the far edge of the barn, and we followed Stella. The bounds did not change.
+\item The theorem has no beam and no time. It does not say that a frame ever ends, or that a run that has taken all frames of a movie exists. Such runs were carried out.
+\item Keys that change within a frame are not covered. According to Omnigamer (2017) the game reads the button three times in a frame, so on a console this could matter.
+\item That no single movie has both best values comes from the search and is not in the theorem.
+\end{itemize}
+
+\section{Earlier work}
+
+The tricks and the route are those of the published run by ShesChardcore and MrWint~\cite{tas} and of the runs before it: fluddowich found the trick at the barn roof again in 2018~\cite{roof}, Alyosha made an earlier run, and MrWint published a disassembly~\cite{mrw}. Notes from 2022 asked whether the last inputs can be left out; \emph{short913} answers
+this. A proof that a speedrun of Celeste Classic is optimal was published by Harmonic~\cite{celeste} a month before this work. The processor
+model and the first version of the executor come from our Dragster proof.
+
+\section{How it was made}
+
+AI agents (Claude) wrote the emulator, the searches, the model, the proofs, the tests and this text. The person in the project, jfulfo, chose the direction and the games, supplied their own
+copies of the games and made the decisions. This is an independent project, not one of Anthropic. A second agent had the task of attacking the
+results; it corrected several supporting statements, and the two bounds stood. \textbf{No person has read or checked the statement or the proof so far.}
+
+\section{Checking it yourself}
+
+You need your own dump of the cartridge, a C compiler, and Lean 4.37.1 (installed by \texttt{elan} from the \path{lean-toolchain} file). Put the dump at \path{rom/barnstorming.a26} and run
+\texttt{sh check.sh}, which took five to eight minutes on three threads of a busy PC. It makes the contact tables from your ROM, compares their SHA-1 with ours, builds the theorem and compares statement, assumptions and axioms with the published
+ones. We cannot supply the ROM or the tables. Do not pass on the folders \path{.lake} and \path{local}.
+
+\begin{thebibliography}{9}\small
+\bibitem{roof} \url{https://perfectpacman.com/2018/05/08/new-developments-on-barnstorming/}
+\bibitem{mrw} \url{https://github.com/MrWint/barnstorming}, 31 March 2018
+\bibitem{tas} ShesChardcore and MrWint, Atari 2600 Barnstorming, \url{https://tasvideos.org/7518S}
+\bibitem{celeste} Harmonic, Celeste Classic speedrun, 23 November 2026, \url{https://www.harmonic.fun/news/celeste-classic-speedrun/}
+\bibitem{tests} \url{https://github.com/SingleStepTests/65x02}, \url{https://github.com/stella-emu/stella}
+\end{thebibliography}
+\end{document}

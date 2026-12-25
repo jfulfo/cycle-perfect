@@ -61,3 +61,10 @@ Attribution 2.0 license" ([site licence](https://tasvideos.org/SiteLicense), rea
 with adapted buttons. The author line in the file says so. McHazard has not endorsed the change.
 
 **The game.** No ROM is included. The movie is a list of button presses. Mike Tyson's Punch-Out!! is a trademark of its owner; the name is used only to say what the result is about.
+
+## Barnstorming
+
+**The two Barnstorming movies** in `barnstorming/runs/` started from the [published run](https://tasvideos.org/7518S) by ShesChardcore and MrWint. The content of TASVideos is under
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Our movies were changed by a search; stretches of the key presses are still the same, the longest 46 and 66 frames.
+
+**The game.** No ROM is included; you need your own copy for the check. Barnstorming is a trademark of its owner; the name is used only to say what the theorem is about.

@@ -68,6 +68,13 @@ The idea is Kosmic's, and the way to hold the barrels back was public before. Th
 
 [All about it](punch-out/README.md) | [the movie](punch-out/movies/punch-out-real-time.bk2)
 
+### Barnstorming on the Atari 2600: how early game 1 can be finished
+
+**Not before movie frame 912, and not with a movie of 833 frames or fewer; both limits are reached.** Status: PROVED (kernel only), for our model of the console. Assumed: the plane touches things where our tables say so (compared with one other emulator, not with a console), keys hold still within a frame, no Reset in frame 0, no Select.
+Our two movies start from the [published run](https://tasvideos.org/7518S) by ShesChardcore and MrWint. They finish the game itself only 1 or 2 frames sooner.
+
+[All about it](barnstorming/README.md) | [the paper, four pages](barnstorming/paper.pdf) | [the exact statement](barnstorming/Statement.lean)
+
 ## How to check a proof
 
 The proofs are written for [Lean](https://lean-lang.org), a program that checks every step. **They are about a model of the machine**, written by us. That the model behaves like the real machine was tested, not proved, and no real console was used. **PROVED (kernel only)** means that Lean's small core checked everything, including all computation; **PROVED (trusts compiler)** means that some large computations ran as compiled code, so you also trust the Lean compiler.
@@ -81,6 +88,7 @@ You need [elan](https://github.com/leanprover/elan), which installs the right Le
 | Game Boy Tetris, both theorems | `cd gameboy-tetris && sh check.sh` | `rom/tetris.gb` | 7 to 8 minutes with up to 14 threads, under 1 GB |
 | Game Boy Tetris, only the simple case | `cd gameboy-tetris && sh check.sh simple` | the same | 1 min 48 s, one thread, under 1 GB |
 | Donkey Kong 22-6 | `cd donkey-kong-22-6 && bash check.sh` | four files, see `rom/README.md` there | 61 minutes, 2 threads, 5 GB reserved; needs gcc and Python 3 |
+| Barnstorming | `cd barnstorming && sh check.sh` | `rom/barnstorming.a26` | 5 to 8 minutes, 3 threads, 2.1 GB; needs a C compiler |
 
 The build folders `.lake/` contain the bytes of your game. Git ignores them; do not share them.
 
