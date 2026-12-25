@@ -23,7 +23,7 @@ Played on the same program (MAME set `pacman`), without the bug.
 
 | claim | label | main limit |
 |---|---|---|
-| A tool-assisted perfect game, 3,333,360 points on one coin, takes 3:09:38.5 from the start button to the last dot, the fastest perfect game we know of. | TESTED | In stock MAME 0.289 only; no real machine. Made by a search program: no human record. The fastest one by a person that we know of is David Race's 3:28:49 of 2013. Not shown to be the shortest possible; a faster game can probably be made. |
+| A tool-assisted perfect game, 3,333,360 points on one coin, takes 3:08:31.4 from the start button to the last dot, the fastest perfect game we know of. | TESTED | In stock MAME 0.289 only; no real machine. Made by a search program: no human record. The fastest one by a person that we know of is David Race's 3:28:49 of 2013. Not shown to be the shortest possible; a faster game can very probably be made. |
 | We found no earlier complete tool-assisted perfect game with a time. | search of 25 December 2026 | Parts of one existed before: levels 1 to 21 (2023) and single boards of level 21. |
 
 ## Dragster

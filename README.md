@@ -35,9 +35,9 @@ This is the beginning of another of our games, which ends with 3,335,360 points.
 
 ## Other results
 
-### Arcade Pac-Man: a perfect game in 3:09:38, tool-assisted
+### Arcade Pac-Man: a perfect game in 3:08:31, tool-assisted
 
-**A tool-assisted perfect game, 3,333,360 points, takes 3 hours, 9 minutes and 38 seconds from the start button to the last dot, the fastest perfect game we know of.** Status: TESTED, in stock MAME 0.289 only. The fastest one by a person that we know of is David Race's 3:28:49 of 2013. A person played that one; ours was put together by a search program and played by an emulator, so it is no human record.
+**A tool-assisted perfect game, 3,333,360 points, takes 3 hours, 8 minutes and 31 seconds from the start button to the last dot, the fastest perfect game we know of.** Status: TESTED, in stock MAME 0.289 only. The fastest one by a person that we know of is David Race's 3:28:49 of 2013. A person played that one; ours was put together by a search program and played by an emulator, so it is no human record.
 It is an ordinary perfect game on one coin, without the bug above. It is not shown to be the shortest possible.
 
 [All about it](pac-man-fastest/README.md)

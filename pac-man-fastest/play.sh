@@ -1,8 +1,8 @@
 #!/bin/sh
 # Plays the fastest perfect game in stock MAME 0.289, in a new folder.
 #   MAME=/path/to/mame ROMS=/folder/with/pacman.zip sh play.sh report NEWFOLDER         no window, a few minutes; prints score, lives and time
-#   MAME=...           ROMS=...                     sh play.sh watch  NEWFOLDER [FROM]  in a window, 3 h 10 min; up to frame FROM as fast as the PC can
-here=$(cd "$(dirname "$0")" && pwd); mode=$1; new=$2; rec=pacman-perfect-3h09m38s
+#   MAME=...           ROMS=...                     sh play.sh watch  NEWFOLDER [FROM]  in a window, 3 h 9 min; up to frame FROM as fast as the PC can
+here=$(cd "$(dirname "$0")" && pwd); mode=$1; new=$2; rec=pacman-perfect-3h08m31s
 case $mode in watch|report) ;; *) echo "watch or report?"; exit 1 ;; esac
 [ -n "$MAME" ] && [ -n "$ROMS" ] || { echo "set MAME and ROMS"; exit 1; }
 [ -n "$new" ] && [ ! -e "$new" ] || { echo "give the name of a folder that does not exist yet"; exit 1; }

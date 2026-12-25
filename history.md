@@ -20,10 +20,11 @@ All of this happened on 24 December 2026 and in the night after it.
 
 ## Pac-Man, a fast perfect game
 
-Before this result was published, on 25 December 2026.
+Before this result was published, on 25 December 2026, except the last line.
 
 - **The first search for earlier work missed two.** It did not find the tool-assisted video of levels 1 to 21 and PacmanPatternFinder. A second search did, and both are now on the page.
 - **A control that changed nothing.** To see that the script notices a spoiled game, one joystick input was left out. The game stayed the same to the last dot. The control on the page leaves out 300 frames.
+- **3:09:38 became 3:08:31.** Another game replaced the first public one the same day. It is 67 seconds faster, mostly because finished boards were improved further. The first one stays in the git history, in commit 0041ceb.
 
 ## Dragster
 

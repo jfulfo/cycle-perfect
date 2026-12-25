@@ -60,11 +60,11 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 
 ## Pac-Man, a fast perfect game
 
-The perfect game in 3:09:38, for MAME 0.289.
+The perfect game in 3:08:31, for MAME 0.289.
 
 | file | bytes | SHA-256 | what |
 |---|---:|---|---|
-| pac-man-fastest/pacman-perfect-3h09m38s.inputs.gz | 11657 | d053a665e781824014f7531bc07a2d82d904522a668f3f66c0f1e6fd8c00d772 | plain inputs, two bytes for each frame, one coin, 3,333,360 points |
+| pac-man-fastest/pacman-perfect-3h08m31s.inputs.gz | 11760 | 9304f5e5189fcd9bd72fb390acfb59c97bc0720fc909525a32a43fdd4891c357 | plain inputs, two bytes for each frame, one coin, 3,333,360 points |
 | pac-man-fastest/pacman.cfg | 177 | 68889e6a98d0f6d4f0e3e7f4d6164d35e3f9cb64e6608589ea25b72c93ffebf5 | settings for MAME: the switches |
 | pac-man-fastest/check.lua | 3629 | 6f1dccdee36536bc5c0956622979b7baa336b918a4070d1a870e2561b79d000c | gives the inputs to MAME and prints levels, score, lives and time |
 
