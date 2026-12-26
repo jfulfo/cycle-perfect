@@ -44,6 +44,14 @@ Before this result was published, on 25 December 2026.
 - **The MiSTer core did not match.** Before we changed anything, we looked for a judge: Zilog's manual and the simulation of the chip's transistors both agree with our lengths of the three operations.
 - **"The coin may come in three pictures" was too short.** This is true only if the joystick stays where it is, or begins with the play of each level. If the whole recording is moved by one picture, the game goes wrong on level 1. The text says it now.
 
+## Castlevania
+
+Before this result was published, on 26 December 2026.
+
+- **A black screen first.** An earlier try reached the routine that loads the ending, but on the way it had switched off the interruption that draws the pictures. Nothing came for 5,000 frames, and it was not counted.
+- **Two of our tests hid the way.** They gave up before the routine had finished loading, and so threw away every case that goes through it. The searches made with them do not count.
+- **One of four failed in BizHawk.** Of the first four recordings that led to the ending in our emulator, one hung in BizHawk.
+
 ## Super C
 
 Before this result was published, on 26 December 2026.

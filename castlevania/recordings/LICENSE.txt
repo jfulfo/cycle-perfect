@@ -1,0 +1,12 @@
+ending.bk2 and control.bk2 are not covered by the Apache-2.0 license of this repository.
+
+Frames 1 to 9,000 are from "Castlevania warps in 4:34.431" by eien86, sharkface and Challenger,
+https://toolassisted.run/runs/M100196/ (its file castlevania-warps-16493.bk2), under the
+Creative Commons Attribution 4.0 International license, https://creativecommons.org/licenses/by/4.0/legalcode
+(license of the archive: https://github.com/ToolAssisted-run/archive/blob/main/LICENSE.md).
+By its authors' notes, stages 1 to 4 in it are unchanged from the run by Challenger and eien86,
+https://tasvideos.org/4840M, published under CC BY 2.0, https://creativecommons.org/licenses/by/2.0/legalcode
+
+Changed by jfulfo and Claude: a second controller was added, frames 9,001 to 9,377 have buttons of ours in place of theirs,
+the rest of their run is left out, and 6,000 empty frames follow. In control.bk2 one button of the last frame is missing.
+The changed files are under the same license, CC BY 4.0. The authors have not endorsed the change.

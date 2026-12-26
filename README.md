@@ -2,7 +2,7 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude). As far as we know, nobody outside the project has repeated or reviewed the results yet ([how results are checked](STATEMENTS.md#how-results-are-checked)).
 
-The scores, the full games and our own programs in Tempest and Super C ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
+The scores, the full games, the jump to the ending of Castlevania and our own programs in Tempest and Super C ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
 
 ## Arcade Pac-Man: 3,379,260 points on one coin
 
@@ -36,6 +36,15 @@ MAME opens a window, and a recorded game plays by itself. After 11 minutes and 5
 This is the beginning of another of our games, which ends with 3,335,360 points. In the game with 3,379,260 points the same happens on levels 9, 12 and 13 once each and on levels 14, 16 and 18 twice each, for the first time 13 minutes and 25 seconds after power-on.
 
 ## Other results
+
+### Castlevania (NES): from stage 5 straight to the ending, last button after 2:36.03, tool-assisted
+
+![Four pictures: stage 5 with Simon among suits of armor; a black screen; the castle on its hill in the evening light; the castle in ruins with the words THANK YOU FOR PLAYING](castlevania/ending.png)
+
+**The last button is pressed 2 minutes and 36.03 seconds after power-on, 1 minute and 58.4 seconds sooner than in the fastest tool-assisted run we know of, and the whole ending follows.** Status: TESTED, in BizHawk 2.11.1 and Mesen 2.1.1; it needs very exact timing, and in Mesen it works in 1 of 7 start phases. The first 9,000 of its 9,377 frames are from that run, [4:34.431 by eien86, sharkface and Challenger](https://toolassisted.run/runs/M100196/), and the crash that we use was found and used before us by sharkface and eien86.
+Ours is the way on from there: in stage 5 the game loses its place, runs the buttons of the two controllers as a program of four bytes, and lands in its own ending. Everything after stage 5 is skipped, Dracula too.
+
+[All about it](castlevania/README.md) | [the recordings](castlevania/recordings)
 
 ### Super C (NES): the credits after 80 seconds, and a program of our own, typed with two controllers, tool-assisted
 
@@ -178,4 +187,4 @@ The build folders `.lake/` contain the bytes of your game. Git ignores them; do 
 A project by jfulfo and Claude. jfulfo chose the direction and the games, supplied their own copies of the games and made the decisions. Claude, an AI model by Anthropic working as several agents, wrote the emulators, the searches, the proofs, the tests and the texts. The project is independent: Anthropic and the makers of the games and of MAME have nothing to do with it.
 Thanks to the authors of MAME; each folder names the others whose work we used.
 
-Our own files are under [Apache-2.0](LICENSE). The games belong to their owners. How to cite: [CITATION.cff](CITATION.cff).
+Our own files are under [Apache-2.0](LICENSE). Recordings that are built on the work of others have other licenses, see [THIRD_PARTY.md](THIRD_PARTY.md). The games belong to their owners. How to cite: [CITATION.cff](CITATION.cff).

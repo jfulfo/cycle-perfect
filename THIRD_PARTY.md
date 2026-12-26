@@ -28,6 +28,17 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **The game.** No ROM, disassembly, memory dump or picture is included. The recordings are lists of coin, button and joystick inputs. The model names a few addresses in the memory of the game, among them those of the score and the level.
 
+## Castlevania
+
+**The two Castlevania recordings**, [castlevania/recordings/ending.bk2](castlevania/recordings/ending.bk2) and its control, are changed versions of ["warps" in 4:34.431](https://toolassisted.run/runs/M100196/) by eien86, sharkface and Challenger (file `castlevania-warps-16493.bk2`). The [archive of toolassisted.run](https://github.com/ToolAssisted-run/archive/blob/main/LICENSE.md) has it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) (read on 26 December 2026). Our recordings are under the same license, not under Apache-2.0.
+**What we changed:** frames 1 to 9,000 are theirs, button for button. Frames 9,001 to 9,377 have our buttons, on two controllers; the rest of their run is left out, and empty frames follow. The author line in the files says so. By its authors' notes, stages 1 to 4 of their run are unchanged from [the run by Challenger and eien86](https://tasvideos.org/4840M), published under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). None of the authors has endorsed the change.
+
+**Known before us.** The crash, and the use of the list of figures as code, are by sharkface and eien86.
+
+**Used for a test.** We changed a copy of `tools/clocked` of [ratnes](https://github.com/mikolalysenko/ratnes) by Mikola Lysenko for one of the checks; it is not in this repository.
+
+**The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons. The page names a few addresses and instructions. The picture [castlevania/ending.png](castlevania/ending.png) was made with the running game; no license here covers the game's graphics in it. Castlevania is a trademark of its owner. The name is used only to say what the result is about.
+
 ## Super C
 
 **Read, not copied.** The [commented disassembly by vermiceli](https://github.com/vermiceli/nes-super-c) helped us to understand the game and to find the bug, and the public source of [BizHawk](https://github.com/TASEmulators/BizHawk) to correct our emulator, which is not in this repository. The buttons are our own; no run by others is in the recordings.

@@ -95,6 +95,16 @@ Inputs as plain files, two bytes for each picture from the end of the reset, pac
 | pac-man-board/recordings/control-3327880.inputs.gz | 24101 | c5d2ddf0d1eff0ba6d719b6d41f469b826ae11e7181e0f7c613e87b7c0c07867 | the control of A: coin five pictures later, 3,327,880 points |
 | pac-man-board/recordings/recording-b-3337680.inputs.gz | 24108 | 2f27b1fee617f5a867663f6c03123f302451226f0788e15bd60b16776d6f4095 | recording B, 3,337,680 points in the model if the tunnel byte is always 1B |
 
+## Castlevania
+
+Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at the end. Frames 1 to 9,000 are the work of eien86, sharkface and Challenger, see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| castlevania/recordings/ending.bk2 | 3177 | 28a4bf6ec474fcc94748677487e0ffc96cbafb35b07a915383d2978be11b8013 | the way to the ending; the last button is in frame 9,377; 15,377 frames |
+| castlevania/recordings/control.bk2 | 3216 | 3a36a32c098eb68c1f81d6e56c68d573acf7bcc78abed8de93a2d8a478007edd | its control: without Up on controller 1 in frame 9,377; no ending |
+| castlevania/ending.png | 9877 | 0e6f90a20706d58d8ce8b629d3d1ef0db7575f0f24b02c4d963a344b4d01fef5 | four pictures by BizHawk from ending.bk2, frames 9,376, 9,379, 9,700 and 13,300; not needed for a replay |
+
 ## Super C
 
 Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at the end.
