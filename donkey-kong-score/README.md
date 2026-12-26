@@ -116,14 +116,15 @@ The Lean proof covers only the simpler model. That model has no waits at the vid
 
 ## What is new, as far as we found
 
-By our searches of 24 December 2026: the demonstration in the unchanged game, from power-on, at full difficulty, and past the points where the difficulty starts again. One topic of the Donkey Kong Forum is known to us only from extracts in search results.
+By our searches of 24 and 26 December 2026: the demonstration in the unchanged game, from power-on, at full difficulty, and past the points where the difficulty starts again.
 
 We found no earlier round that repeats exactly, in any model. That does not prove that there is none.
 
 ## What is not ours
 
-- **The idea** of points without end on the first screen: Kosmic, [DK 1-1 TAS demo](https://www.youtube.com/watch?v=06UrBQ3TO1I) of 19 February 2025, an attempt that failed, and [Beyond the Donkey Kong Kill Screen](https://www.youtube.com/watch?v=kMiKd9Dzvow), where it was done in an edited game and the attempt in the real one was stopped by the rising difficulty. The same idea was posted on donkeykongforum.net, topic 688, known to us only from extracts in search results.
-- **The way to hold barrels back**: public since 31 January 2025, [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t).
+- **The idea and the way:** Jeffw, on the [Donkey Kong Forum](https://donkeykongforum.net/index.php?topic=688.msg12492#msg12492), 9 December 2013. With perfect control of the random numbers there is no upper limit on the first screen alone: Donkey Kong pauses again and again and never releases a barrel, and the fireballs give the points. For that, the lowest bit of the random number has to be 0 in 5 frames in a row out of every 32. The post calls it extremely tedious and shows no game.
+- **The first tries that we know of:** Kosmic, [DK 1-1 TAS demo](https://www.youtube.com/watch?v=06UrBQ3TO1I) of 19 February 2025, an attempt that failed, and [Beyond the Donkey Kong Kill Screen](https://www.youtube.com/watch?v=kMiKd9Dzvow), where it was done in an edited game and the attempt in the real one was stopped by the rising difficulty.
+- **A longer description of how to hold barrels back**: public since 31 January 2025, [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t).
 - **The best earlier tool-assisted score that we know**: 2,010,900, by Matthew Tecchio, 27 October 2026.
 
 The rivet screen of level 22, which cannot be completed, by our proof for a model of the machine, is the subject of [another result here](../donkey-kong-22-6/README.md).

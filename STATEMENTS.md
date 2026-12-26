@@ -24,7 +24,7 @@ All games run on the original 1980 program (MAME set `pacman`) in stock MAME 0.2
 | A tool-assisted game scores 3,379,260 on one coin, beating the record score of 3,333,360 by 45,900, by nine wrong additions of the game, on levels 9, 12 and 13 once each and on levels 14, 16 and 18 twice each. | TESTED | In the emulator only: a real board makes the processor wait where MAME does not, so the recording would not work there as it is. We think that no person can play it. |
 | A tool-assisted game on one coin scores 3,337,960 by one wrong addition on level 16, and another one 3,335,360 by one on level 8. | TESTED | The same. |
 | With five more coins during play, a tool-assisted game scores 3,350,500. | TESTED | The same. A separate category, because the coins cause the wrong additions. |
-| We found no earlier report of this bug. | search of 24 December 2026 | Not seen: the Fandom wiki, Reddit and three forums. On another machine, whose program and maximum are different, 3,338,420 was claimed in 2020. |
+| We found no earlier report of this bug. | searches of 24 and 26 December 2026 | Not seen: the Fandom wiki, Reddit and three forums. On another machine, whose program and maximum are different, 3,338,420 was claimed in 2020. |
 
 Not claimed: that any of these scores is the highest possible, that the recordings work on an arcade machine, or that nobody knew the bug.
 
@@ -35,7 +35,7 @@ Played on the same program (MAME set `pacman`), without the bug.
 | claim | label | main limit |
 |---|---|---|
 | A tool-assisted perfect game, 3,333,360 points on one coin, takes 3:08:31.4 from the start button to the last dot, the fastest perfect game we know of. | TESTED | In stock MAME 0.289 only; no real machine. Made by a search program: no human record. The fastest one by a person that we know of is David Race's 3:28:49 of 2013. Not shown to be the shortest possible; a faster game can very probably be made. |
-| We found no earlier complete tool-assisted perfect game with a time. | search of 25 December 2026 | Parts of one existed before: levels 1 to 21 (2023) and single boards of level 21. |
+| We found no earlier complete tool-assisted perfect game with a time. | searches of 25 and 26 December 2026 | Parts of one existed before: levels 1 to 21 (2023) and single boards of level 21. |
 
 ## Pac-Man, a level that a person could play
 
@@ -66,13 +66,13 @@ Played on the American version (NES), first revision, in BizHawk 2.11.1 and Mese
 
 ## Castlevania III
 
-Played on the American version (NES), in BizHawk 2.11.1, the second recording in Mesen 2.1.1 too.
+Played on the American version (NES), in BizHawk 2.11.1, the second recording in Mesen 2.1.1 too. Ours is not the fastest way through the game, and running the buttons as a program here is not ours first: in October 2024 scrimpeh [completed a new game that way in 1:12.83](https://www.youtube.com/watch?v=B3HiJJ_jZSQ), about six minutes sooner than ours, through the hidden stage select and Dracula, in an emulator.
 
 | claim | label | main limit |
 |---|---|---|
-| From power-on and a new game, a tool-assisted recording of two controllers alone takes the game from the clock tower, the second stage, straight to its whole ending, with the last button in frame 25,948 (7:11.76), by making the game run its own memory as a program. That is 6:53.9 faster than the fastest tool-assisted run we know of, 14:05.691 by zggzdydp and scrimpeh, counted in the same way, from power-on to the last button. | TESTED | In BizHawk only: the jump rests on what BizHawk answers where nothing is connected, so it cannot work in Mesen as it is, and we do not expect it to work on a console. No real console was tried. It skips everything after the clock tower, Dracula too, and a few letters in the ending are damaged. The way out of the stairs was known before, and the 14:05.691 goes through such rooms too. |
+| From power-on and a new game, a tool-assisted recording of two controllers alone takes the game from the clock tower, the second stage, straight to its whole ending, with the last button in frame 25,948 (7:11.76), by making the game run its own memory as a program, without the stage select and without Dracula. | TESTED | Not the fastest: scrimpeh's 1:12.83 is. In BizHawk only: the jump rests on what BizHawk answers where nothing is connected, so it cannot work in Mesen as it is, and we do not expect it to work on a console. No real console was tried. It skips everything after the clock tower, Dracula too, and a few letters in the ending are damaged. The way out of the stairs was known before. |
 | A second recording on the same way, with another last part, has its last button in frame 26,346 (7:18.38) and works in BizHawk and in Mesen. | TESTED | It needs very exact timing: in Mesen it works from power-on in 1 of 7 start phases. No real console was tried, and it may fail there. |
-| We found no earlier jump to the ending or code execution in this game, and no faster tool-assisted run from a new game. | search of 26 December 2026 | Of TASVideos we have read only the authors' notes on the 14:05.691, which mention no such jump; speedrun.com, tcrf.net, Reddit, GameFAQs and Bilibili could not be read. |
+| We found no earlier jump straight to the ending in this game. The fastest run from a new game that we know of without running memory as a program is 14:05.691 by zggzdydp and scrimpeh. | search of 26 December 2026 | Of TASVideos we have read only scrimpeh's post on the 1:12.83, which names a jump to the credits as perhaps possible, and the authors' notes on the 14:05.691; speedrun.com, tcrf.net, Reddit, GameFAQs and Bilibili could not be read. |
 
 ## Super C
 
@@ -91,7 +91,7 @@ Played on the American version (NES) in BizHawk 2.11.1 and Mesen 2.1.1. The jump
 | claim | label | main limit |
 |---|---|---|
 | From power-on, a tool-assisted recording of two controllers alone takes the game from the first level, long before its boss, to its whole ending, with the last button in frame 3,486 (58.00 s), by making the game run the positions of its bullets as a program. | TESTED | It needs very exact timing: in Mesen it works from power-on in 1 of 7 start phases. A real console was not tried. With two players and the code for 30 lives. A few figures of level 1 stay in the pictures of the ending. Another kind of run than those that play the game through. |
-| We know of one earlier jump to the ending in this game, contra-ace by Cattn, and found no other. | search of 26 December 2026 | We have read its description and not played it. TASVideos, speedrun.com, tcrf.net and Bilibili were not searched directly. |
+| We know of one earlier jump to the ending in this game, contra-ace by Cattn, and found no other. | search of 26 December 2026 | We have read its description and not played it. The project ratnes has been searching for one since 25 December, without a result so far. TASVideos, speedrun.com, tcrf.net and Bilibili were not searched directly. |
 
 ## Tempest
 
@@ -100,7 +100,7 @@ Played on revision 1 of the program (MAME set `tempest1`) in stock MAME 0.289.
 | claim | label | main limit |
 |---|---|---|
 | From power-on, two tool-assisted recordings of the controls alone (one coin, knob, buttons) make the machine run a program that is not in the game, 107 bytes, which writes THIS TEXT IS NOT / IN THE GAME on the screen. | TESTED | In MAME only; no arcade machine was tried. Revision 1 only: later chips have the bug corrected that it starts from. The first of the nine spike numbers is an undocumented instruction of the processor. |
-| We found no earlier case of a player's inputs making an arcade game run their own program. | search of 25 December 2026 | TASVideos could not be searched by us. The bug itself, the score endings and their effects were known from the 1980s on. |
+| We found no earlier case of a player's inputs making an arcade game run their own program. | searches of 25 and 26 December 2026 | TASVideos could not be searched by us. The bug itself, the score endings and their effects were known from the 1980s on. |
 
 ## Dragster
 
@@ -126,7 +126,7 @@ Played on revision 1 of the program (MAME set `tempest1`) in stock MAME 0.289.
 
 | claim | label | main limit |
 |---|---|---|
-| A tool-assisted game of the unchanged program (US set 1) scores 3,002,800 points on the first screen, from power-on, on one coin. | TESTED | In stock MAME 0.289 only. The recording ends because we stopped it, not because something in the game did. There is no known upper limit to the score this way; for MAME there is no proof that it can go on without end. The idea and the way to hold the barrels back are the work of others. No human record. |
+| A tool-assisted game of the unchanged program (US set 1) scores 3,002,800 points on the first screen, from power-on, on one coin. | TESTED | In stock MAME 0.289 only. The recording ends because we stopped it, not because something in the game did. There is no known upper limit to the score this way; for MAME there is no proof that it can go on without end. The idea and the way to hold the barrels back were named by Jeffw in 2013. No human record. |
 | In our model of the arcade board, a tool-assisted round of 589,824 frames on the first screen adds 1,000,000 points and ends in the same complete state in which it began, 1,082,291 frames after power-on. | TESTED | Not in MAME and not shown on a real board. Five rounds were played. It holds for one setting of two clocks that the drawing of the board leaves open, and for 1.9 % of the moments at which the reset can end. No formal proof for this model. |
 | In a simpler model, without the waits at the video memory, 329,992 frames and then any number n of rounds of 589,824 frames end in one and the same state, with 1,153,500 + n x 2,000,000 points added. | PROVED (trusts compiler) | Only for the simpler model. It says nothing about the round above, MAME or a real board. |
 

@@ -81,7 +81,8 @@ Each check prints `OK` or `FAILED`. Tested on Debian under Windows (WSL); not tr
 
 ## Limits
 
-- **In a model only.** No real board was tried, no measurement on one was made, and no film that we know shows the bug.
+- **In a model only.** No real board was tried, we made no measurement on one, and no film that we know shows the bug.
+- One published oscilloscope observation of Puck Man boards ([zzzaccaria.com](http://www.zzzaccaria.com/arcade/ArduinoMegaICT.htm)) agrees with our model that reads of the RAM meet WAIT while writes and ROM reads do not, but it gives read widths of "2, 3 or 5" without a unit; our model has reads of 2 or 3 processor clocks and nothing that matches the 5, so this neither confirms nor refutes our timing.
 - No human record, no leaderboard entry, and not shown to be the highest possible score.
 - [How results are checked](../STATEMENTS.md#how-results-are-checked)
 

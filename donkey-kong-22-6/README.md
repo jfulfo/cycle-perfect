@@ -1,6 +1,6 @@
 # Donkey Kong 22-6 (arcade, US set 1): the rivet screen of level 22 cannot be completed
 
-**The last kill screen of Donkey Kong cannot be beaten.** Since 2025 it is known that the famous end of the game, 22-1, can be passed. Five screens later, on 22-6, the rivet screen gives too little time. This folder has two results about it, of two different kinds. The [paper](paper.pdf) explains both.
+**The last kill screen of Donkey Kong cannot be beaten.** In 2025 it was shown that the famous end of the game, 22-1, can be passed. Five screens later, on 22-6, the rivet screen gives too little time. This folder has two results about it, of two different kinds. The [paper](paper.pdf) explains both.
 
 | | status |
 |---|---|
@@ -144,7 +144,7 @@ script and in empty folders: the same rivets and the same end. So did the copy i
 - **The recording is for MAME 0.289 and this ROM set.** Barrels and fires follow a random number that depends on single processor cycles. Another version of MAME, another
   emulator or a real board may give other enemies, and then a fixed list of inputs fails. Nothing was tried on a real board.
 - Seven rivets do not complete the screen.
-- "New" below means that our searches on 24 December 2026 found nothing earlier. One topic of the Donkey Kong Forum could not be read.
+- "New" below means that our searches on 24 and 26 December 2026 found nothing earlier.
 - [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Earlier work
@@ -153,8 +153,9 @@ script and in empty folders: the same rivets and the same end. So did the copy i
   the timer gives 1,107. The post stands in a thread about a run on the Japanese version and does not say for which version the numbers are. Ours is about US set 1. So we are not the first to say it. In our count the timer kills from frame 1,106 on; that the one frame is only a different start of
   counting is our guess. The post is a calculation; it has no search and gives no number of rivets.
 - zaphod77 wrote on [TASVideos in 2014](https://tasvideos.org/Forum/Topics/2465), without numbers, that the rivets are the true kill screen on versions with the skip glitch.
+- **Jeffw** wrote on the [Donkey Kong Forum](https://donkeykongforum.net/index.php?topic=688.msg12511#msg12511) on 9 December 2013 that the famous kill screen, 22-1, can be completed with perfect control of the random numbers, by holding the barrels back; up2ng agreed the next day after a look at the code. Neither showed a game or spoke of 22-6.
 - **Kosmic** was there before us, and passed 22-1 to 22-5 and reached 22-6 with tools in 2025. Kosmic's [video of 31 January 2025](https://www.youtube.com/watch?v=CoTQ53iM8c0) says that at best six of the eight rivets can be removed there. Press reports speak of save states in an emulator and [call the screen the true kill screen](https://www.gamesradar.com/games/donkey-kong/after-44-years-donkey-kong-player-discovers-that-the-legendary-kill-screen-isnt-really-the-end).
 - Don Hodges' articles explain the kill screen, and the disassembly furrykef/dkdasm helped us to read the program.
 - **Matthew Tecchio** published a [tool-assisted full game](https://www.youtube.com/watch?v=Uuv2kWmQ4CI) with 2,010,900 points on 27 October 2026 ([code](https://github.com/matttecchio/DK-x86-AI)). It too starts at power-on and reaches level 22. At the end of the video it is on 22-1, the first screen of that level.
   It scores far more than our recordings, which were not made for points. We did not replay it and used none of its code.
-- We are not the first to reach 22-6. As far as we found (search of 24 December 2026), new are the proof, the seventh rivet (one more than the best we found), and a run that gets to 22-6 from power-on with inputs only.
+- We are not the first to reach 22-6. As far as we found (searches of 24 and 26 December 2026), new are the proof, the seventh rivet (one more than the best we found), and a run that gets to 22-6 from power-on with inputs only.

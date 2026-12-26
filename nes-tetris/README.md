@@ -18,7 +18,7 @@
 
 **It also runs on [ratnes](https://github.com/mikolalysenko/ratnes)**, the NES project of Mikola Lysenko: the whole movie, 55,416,668 pictures, plays to the end on its small emulator `tools/clocked` without help, and the loop closes there but for a timer that the game never starts. That took about 76 minutes, some 200 times faster than real time. We did not run the formal model of ratnes, which is written in Rattle. The details are [below](#what-was-tested).
 
-**The idea of such a loop was proposed in 2013** (csense, Kitaru). We found no earlier one that was carried out on the unmodified game, with the complete state of the machine coming back (search of 24 December 2026). Others passed level 255 on the
+**The idea of such a loop was proposed in 2013** (csense, Kitaru). We found no earlier one that was carried out on the unmodified game, with the complete state of the machine coming back (searches of 24 and 26 December 2026). Others passed level 255 on the
 unmodified game before us, one of them five times in one game with the level and the row counter back at the values of a new game. See [Earlier work](#earlier-work).
 
 **Statement** (the first theorem; one page). Take the original NES cartridge of Tetris (Nintendo, USA) in our model of the console, switched on in the state above. There is an endless

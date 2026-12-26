@@ -76,7 +76,7 @@ names both ways into it~\cite{bleu}.
 
 \paragraph{Another machine.} For the 20th Anniversary machine, whose program is different and has a tenth hidden dot, 3{,}338{,}420 points were claimed in November 2020~\cite{reunion}. That machine has another maximum, so the scores cannot be compared. Everything here is about the original program of 1980.
 
-\paragraph{Earlier reports.} We found no earlier report of this bug, and no tool-assisted game above \record{} on the original program. We searched on 24 December 2026: the bug page of the game~\cite{tcrf}, two disassemblies~\cite{bleu,cubeman}, Don Hodges' articles, YouTube, the web and GitHub.
+\paragraph{Earlier reports.} We found no earlier report of this bug, and no tool-assisted game above \record{} on the original program. We searched on 24 and 26 December 2026: the bug page of the game~\cite{tcrf}, two disassemblies~\cite{bleu,cubeman}, Don Hodges' articles, YouTube, the web and GitHub.
 We did not see the Fandom wiki, Reddit and the forums of AtariAge, KLOV and Twin Galaxies themselves. That is no proof that nobody knows it.
 
 \section{The error}
@@ -273,7 +273,7 @@ during it, and four wrong additions, on levels 8, 12, 13 and 15. A simpler one h
 \section{Limits}
 
 \begin{itemize}[nosep]
-\item \textbf{No original board was tried.} The timing is that of MAME 0.289, whose Pac-Man has no wait states. A real board makes the processor wait where MAME does not, so these movies would not work there as they are. We read the waits from Midway's circuit diagram; we still found no published measurement on a real board. In our model of the board (folder \path{pac-man-board}) the game with \best{} points goes wrong on level 1 and ends with 2{,}190. Another tool-assisted game on one coin, made for that timing, gets the wrong addition on level 9 there and scores 3{,}337{,}680; one byte that the diagram does not tell can still spoil it. That is a model.
+\item \textbf{No original board was tried.} The timing is that of MAME 0.289, whose Pac-Man has no wait states. A real board makes the processor wait where MAME does not, so these movies would not work there as they are. We read the waits from Midway's circuit diagram. The only published measurement on Puck Man boards that we found~\cite{zacc} reports that reads of the RAM meet the WAIT signal and that writes and ROM reads do not, but it gives its widths without a unit, so it does not settle the exact timing. In our model of the board (folder \path{pac-man-board}) the game with \best{} points goes wrong on level 1 and ends with 2{,}190. Another tool-assisted game on one coin, made for that timing, gets the wrong addition on level 9 there and scores 3{,}337{,}680; one byte that the diagram does not tell can still spoil it. That is a model.
 \item None of the scores is shown to be the highest possible. More wrong additions in one game, or cheaper ones, would give more. We have no upper limit that includes the error.
 \item The game counts only six digits. The score starts again at 0 three times, and the last screen of the game with \best{} points shows \bestscreen. The millions were counted by a script that reads the memory.
 \item The settings are those of the set \texttt{pacman} with five lives and the bonus life at 10,000. No service switch was used, in particular not the one for skipping levels (rack advance).
@@ -308,6 +308,7 @@ As far as we know, nobody outside the project has repeated or reviewed this yet.
 \bibitem{dossier} J.~Pittman, The Pac-Man Dossier, \url{https://pacman.holenet.info/}
 \bibitem{dottwo} \url{https://perfectpacman.com/2021/09/06/dot-two/}, 6 September 2021
 \bibitem{reunion} 27 November 2020, \url{https://www.youtube.com/watch?v=mgonRaE9oJM}
+\bibitem{zacc} Arduino Mega Based In-Circuit Tester, section ``Support for Puck Man (Pacman)'', \url{http://www.zzzaccaria.com/arcade/ArduinoMegaICT.htm}
 \bibitem{wiki} Wikipedia, Pac-Man, \url{https://en.wikipedia.org/wiki/Pac-Man}, read on 24 December 2026
 \bibitem{bleu} Annotated disassembly of Ms.~Pac-Man, \url{https://github.com/BleuLlama/GameDocs}
 \bibitem{tcrf} The Cutting Room Floor, page on the bugs of arcade Pac-Man, \url{https://tcrf.net}

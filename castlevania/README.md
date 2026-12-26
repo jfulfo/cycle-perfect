@@ -68,6 +68,8 @@ sh play.sh check NEWFOLDER control    # a control, which must end with FAILED
 
 On 26 December 2026 we searched the web in English, Japanese, Chinese and Spanish, GitHub, and the [public archive of toolassisted.run](https://github.com/ToolAssisted-run/archive). We found no earlier jump to the ending in a cartridge version of Castlevania, and no tool-assisted run faster than the 4:34.431 by eien86, sharkface and Challenger.
 
+**The crash itself** stands in the [NESdev wiki](https://www.nesdev.org/wiki/Game_bugs), for the first American revision: too many figures, and then the wrong part of the cartridge at the interruption.
+
 **Running code in this game is not new, and buttons as a part of it are not either.** In May 2024 SBDWolf [reached the credits of the Disk System version that way](https://pastebin.com/75tbpnLJ): names and numbers of lost games in the save data are the program, and it ends with a jump to the credits whose first two bytes are the buttons held on controllers 1 and 2. SBDWolf also looked through the cartridge versions, not very rigorously by their own words, and found none that could be used. In 2026 sharkface and eien86 used the list of figures as code to skip stages on the cartridge. What is ours is the way to the ending in the cartridge version, from stage 5 and without save data.
 
 We did not search TASVideos, speedrun.com, tcrf.net or Reddit directly.

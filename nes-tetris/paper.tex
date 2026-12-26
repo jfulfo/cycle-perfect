@@ -10,7 +10,7 @@
 The original NES cartridge of Tetris (Nintendo, USA) can go on for ever: there is an endless sequence of button presses with which it is, from some point on, always in play and completes rows again and again. This holds on our
 \emph{model} of the console, switched on in one exact state: all RAM 0 and one position of the clock. A second theorem says the same for every power-on state of the model, except those with one pattern in the RAM; the buttons then depend on the start. For the first theorem the sequence is a prefix of 1{,}677{,}148 pictures and a loop of 53{,}739{,}520 pictures, about 10.3 days, after which
 the complete state of the machine is the same as before. We prove this in Lean~4. The proofs trust the Lean compiler for the replay of these pictures. Another agent built both theorems a second time. One rule of the hardware, on which emulators disagree, is an assumption. No real console was tried. The idea of
-such a loop was proposed in 2013 (csense, Kitaru~\cite{csense}). We found no earlier one that was carried out on the unmodified game (search of 24 December 2026). Others have passed level 255 on it before, also several times in one game.
+such a loop was proposed in 2013 (csense, Kitaru~\cite{csense}). We found no earlier one that was carried out on the unmodified game (searches of 24 and 26 December 2026). Others have passed level 255 on it before, also several times in one game.
 \end{abstract}
 
 \section{The claim}

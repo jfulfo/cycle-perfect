@@ -126,9 +126,9 @@ this one passes.) The movie alone tolerates a start that is off by -1 to +6 mach
 ## Earlier work
 
 [PabloRaigoza/tetris-killer](https://github.com/PabloRaigoza/tetris-killer) came earlier and shows something else: abstract 7-bag Tetris with hold can be played for ever
-against every bag order, clearing only Tetrises. [gunboatsss/lean-gameboy](https://github.com/gunboatsss/lean-gameboy) is a Game Boy emulator in Lean with proofs about its parts. The method for such abstract rules is much older: [Playing forever](https://harddrop.com/wiki/Playing_forever).
+against every bag order, clearing only Tetrises. [monism123/tetris-forever](https://github.com/monism123/tetris-forever) (25 December 2026) is about abstract rules too: without hold and without a preview, against every order inside the bag, the player never loses, by a table and a checker proved in Rattle. [gunboatsss/lean-gameboy](https://github.com/gunboatsss/lean-gameboy) is a Game Boy emulator in Lean with proofs about its parts. The method for such abstract rules is much older: [Playing forever](https://harddrop.com/wiki/Playing_forever).
 
 **Long games on the cartridge.** PixelZen Longplays published a [game of 12 hours](https://www.youtube.com/watch?v=9J0uzh2S97Q) on 16 December 2026, in which the counter of lines stands at 9999 near the end. In 2009 tet2br1k reached 9999 lines with saved states.
-We found no earlier endless game on the Game Boy cartridge (search of 24 December 2026).
+We found no earlier endless game on the Game Boy cartridge (searches of 24 and 26 December 2026).
 
 **Is endless Tetris not impossible?** Heidi Burgiel showed in 1997 that with truly random pieces every game ends. That is no contradiction: the console only imitates randomness, its pieces follow from the state of the machine and the buttons, and our buttons lead it round in a circle in which the bad sequences never come.

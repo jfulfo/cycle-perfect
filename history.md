@@ -54,13 +54,14 @@ Before this result was published, on 26 December 2026.
 
 ## Castlevania III
 
-Before this result was published, on 26 December 2026, except the last two lines.
+Before this result was published, on 26 December 2026, except the last three lines.
 
-- **The first way was too slow.** The first recording from a new game to the ending needed 14:34.3, longer than the known run. It needed a dagger that Grant throws, and a long wait for enemies to drop it; the candle needs neither.
+- **The first way was too slow.** The first recording from a new game to the ending needed 14:34.3, longer than the 14:05.691 by zggzdydp and scrimpeh, which plays on to Dracula. It needed a dagger that Grant throws, and a long wait for enemies to drop it; the candle needs neither.
 - **297 endings that were none.** In our emulator the number of the ending stood in the memory, but the crash had also switched off the interruption that draws the pictures, so nothing more would come; the one that we played in BizHawk showed a frozen picture. None of them was counted.
 - **A recording that we took back before publishing.** One in 9:26.28 played the whole ending in BizHawk. But it depended on what BizHawk answers for the empty lines of the controller port, and a console probably answers something else. Of the two recordings that are here now, the one for both emulators reaches the ending, in our emulator, with either answer. The faster one rests on the answers of BizHawk again, and its page says so.
 - **The first public recording was 29.8 seconds slower, and it worked in BizHawk only.** Its last button was in frame 31,155 (8:38.40). It broke another candle, in another room, and in the last frame it needed all four directions at once on controller 2, which an ordinary controller does not give. In Mesen 2.1.1 it left the path early in all 7 start phases, because the random number runs differently there. The next one, 8:08.58, needed no such buttons and worked in both, in Mesen in 1 of the 7 phases.
 - **Beating Grant was not necessary.** The 8:08.58 went through that fight and took Grant along. Trevor alone can leave the stairs before it, and both recordings that are here now go that way.
+- **We were not the first to run the buttons as a program here.** The first public versions, on 26 December, said that we had found no earlier code execution in this game, and compared our time only with the 14:05.691. A final review on the same day found scrimpeh's post and recording of October 2024, which complete a new game that way in 1:12.83, about six minutes sooner than ours. The claim and the comparison are gone, and scrimpeh is credited.
 
 ## Super C
 
@@ -153,7 +154,7 @@ Before this result was published.
 
 - **A search that went on from an old state.** After stepping back, the first version of the final search could go on from a state that no longer belonged to its list of inputs. It reported a good run, but in the replay a barrel came at frame 15,974 and Jumpman died at 16,389. The error was corrected and that part made again. Since then the search compares its own replay with what it found.
 - **The target moved.** At first we compared with the best human score, 1,272,800. Then we found the tool-assisted game of October 2026 with 2,010,900 points, and the run went on past that. The first public version, on 25 December, had 2,030,800 points after two hours; the same run was then carried on to 3,002,800.
-- **The idea is not ours.** The first text named only a forum topic as its source. A later search showed Kosmic's videos and the public note on holding barrels back. Since then we claim only the demonstration.
+- **The idea is not ours.** The first text named only a forum topic as its source. A later search showed Kosmic's videos and the public note on holding barrels back. Since then we claim only the demonstration. On 26 December the topic itself could be read: Jeffw had named the idea and the way there on 9 December 2013, and is now credited first.
 - **The round, first in a model that was too simple.** The first round that closed, and its proof, were for a model in which the processor never waits for the video memory. In the model with these waits the same inputs soon lose a life, so everything was made again for it, from power-on.
 - **One byte did not come back.** In the model with the waits, the first pass of the new round came back except for one byte, a left-over below the stack. The round is therefore counted from the end of the first pass, at frame 1,082,291, where all bytes agree.
 - **A counter that was read wrongly.** An earlier note said that with other settings the first life is lost at frame 1,578. The program counts one "death" there in every play, also in the right one, because the game sets up the screen. The lives are really lost at frames 2,010 and 2,239. The same note took a reset moment for a wrong one that belongs to the right 1.9 %.

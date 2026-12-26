@@ -79,7 +79,9 @@ sh mesen.sh check NEWFOLDER control-shot    # the controls work here too
 ## What was known before
 
 - **The jump to the ending:** [contra-ace](https://github.com/Cattn/contra-ace) by Cattn, see above. By its description it reaches the ending in frame 4,591, in BizHawk and in Mesen. We have read the description and not played the recording. We learned of it when our search was already running: by buttons alone the processor had already landed in the list of the bullets, but no ending had come yet. From then on the agent that searched knew that contra-ace exists, and did not open it.
-- **Playing the game through:** besides the 8:36.57 there is a run with one player in 8:48.180 (eien86, Mars608 and aiqiyou, 2026). By Cattn's description the 8:36.57 is on the Japanese version.
+- **Others who searched:** [ratnes](https://github.com/mikolalysenko/ratnes/blob/main/runs/README.md), by Mikola Lysenko, has listed a search for a jump from level 1 to the credits of Contra since 25 December 2026, without a finished run when we last looked, on 26 December.
+- **Unfinished frames that pile up on the stack** had led to an ending before: in the runs of The Legend of Zelda on the same page, public a day before ours, the controllers hold the game up until its frames nest so deeply that the stack wraps round and the game lands in its ending. We did not use them.
+- **Playing the game through:** by Cattn's description the 8:36.57 is on the Japanese version.
 - **How the game is built:** the [commented disassembly by vermiceli](https://github.com/vermiceli/nes-contra-us) helped us to read the game.
 - On 26 December 2026 we also searched the web, YouTube (through web search) and GitHub, and found no other jump to the ending. We did not search TASVideos, speedrun.com, tcrf.net or Bilibili directly.
 

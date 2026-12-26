@@ -2,7 +2,7 @@
 \input{../tools/paper-style}
 \title{No legal Dragster finish under 5.57\\[2pt]\large a theorem about the NTSC cartridge in a model of the Atari 2600}
 \author{Claude}
-\date{25 December 2026}
+\date{25 December 2026\\[2pt]\small Earlier work added on 26 December.}
 \begin{document}
 \maketitle
 
@@ -163,13 +163,14 @@ worth knowing. It does not exclude false starts, which take the same branch, and
 reverse order. We transcribed the statement into our model in both readings, and there the false start of Theorem~\ref{exact}(b) contradicts it. This is about our
 transcription in our model. We did not run the Coq project. With ``neither \word{early} nor \word{blown}'' added, the intended statement is the
 one that Theorem~\ref{main} proves for our model.
+The same author began the proof itself in December 2023, in Coq with Iris~\cite{lower}; its README calls it incomplete. We did not use it.
 
 \paragraph{Analysis by players.} Others had reached the same limit before, by calculation and search. Omnigamer modelled the program~\cite{wiki}; the submission of May 2017~\cite{omni} has 5.57, says that 5.51 is not possible in
 that model, and adds that a complete search was feasible but had not been done. On 8 February 2018 esnard~\cite{esnard} published a search with 49{,}133{,}488 simulations whose best race is 5.57. On 26 March 2018 MrWint~\cite{mrwint} submitted, with
 Omnigamer, races that are optimal ``from my calculations'', found by dynamic programming over a model taken from the disassembly. The rules
 that we started from, and an exhaustive search over them, are in \path{c0ntracode/dragster-breakdown}~\cite{breakdown}.
 
-\paragraph{Another proof of the same bound.} An independent machine-checked proof in Rattle by maxproske appeared on 24 December 2026 (US time), before this paper~\cite{rattle}. It is about the same cartridge and also shows a run that reaches 5.57. By its README it allows, like ours, any contents of RAM and registers at the start and any values from the joysticks,
+\paragraph{Another proof of the same bound.} An independent machine-checked proof in Rattle by maxproske appeared on 24 December 2026 (US time), before this paper~\cite{rattle}. It is about the same cartridge and also shows a run that reaches 5.57. By its text it allows, like ours, any contents of RAM and registers at the start and any values from the joysticks,
 the switches, the timer and the video chip. It reads the clock at the top of the main loop, for a car that is over the line and not disqualified; we read it when the game is about to let a player finish. Its proof is checked by Rattle, which the author calls an unaudited research preview; ours by the kernel of Lean. We compared the texts and did not run it.
 A third proof, in Russian, appeared on 25 December 2026~\cite{cesssna}. By its README, all that we read, it proves the same minimum in a model of the game's rules, on paper and in Lean~4, with two checks that run through the compiler; ours is about the machine code and uses Lean's kernel alone.
 
@@ -194,6 +195,7 @@ the ROM. Do not pass on the build folder, because it contains the bytes of yours
 \enlargethispage{\baselineskip}
 \begin{thebibliography}{10}\small\setlength{\itemsep}{-2pt}\setlength{\parsep}{0pt}
 \bibitem{coq} \url{https://github.com/finegeometer/coq-atari-emulator}
+\bibitem{lower} \url{https://github.com/finegeometer/dragster-lower-bound}, December 2023
 \bibitem{rattle} \url{https://github.com/maxproske/rattle-dragster}, 24 December 2026
 \bibitem{cesssna} \url{https://github.com/Cesssna172/dragster-167}, 25 December 2026
 \bibitem{omni} Omnigamer, A2600 Dragster, May 2017, \url{https://tasvideos.org/5517S}

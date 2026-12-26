@@ -33,7 +33,7 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 **The two Castlevania recordings**, [castlevania/recordings/ending.bk2](castlevania/recordings/ending.bk2) and its control, are changed versions of ["warps" in 4:34.431](https://toolassisted.run/runs/M100196/) by eien86, sharkface and Challenger (file `castlevania-warps-16493.bk2`). The [archive of toolassisted.run](https://github.com/ToolAssisted-run/archive/blob/main/LICENSE.md) has it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) (read on 26 December 2026). Our recordings are under the same license, not under Apache-2.0.
 **What we changed:** frames 1 to 9,000 are theirs, button for button. Frames 9,001 to 9,377 have our buttons, on two controllers; the rest of their run is left out, and empty frames follow. The author line in the files says so. By its authors' notes, stages 1 to 4 of their run are unchanged from [the run by Challenger and eien86](https://tasvideos.org/4840M), published under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). None of the authors has endorsed the change.
 
-**Known before us.** The crash, and the use of the list of figures as code, are by sharkface and eien86.
+**Known before us.** The crash stands in the [NESdev wiki](https://www.nesdev.org/wiki/Game_bugs) too; its use, with the list of figures as code, is by sharkface and eien86.
 
 **Used for a test.** We changed a copy of `tools/clocked` of [ratnes](https://github.com/mikolalysenko/ratnes) by Mikola Lysenko for one of the checks; it is not in this repository.
 
@@ -41,7 +41,7 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 ## Castlevania III
 
-**Known before us.** The way out of the stairs into rooms that do not exist. We do not know who found it; [the page](castlevania-3/README.md#what-was-known-before) names the earliest descriptions that we found, by David Wonn and Flying Omelette, ThomasMLittle, and KarmaJolt. For the comparison we counted the frames of the movie by zggzdydp and scrimpeh and read the authors' notes on it. No buttons, files or texts of any of them are in this repository.
+**Known before us.** Running the buttons of both controllers as a program in this game: scrimpeh, [post](https://tasvideos.org/Forum/Posts/532426) and [recording](https://www.youtube.com/watch?v=B3HiJJ_jZSQ) of 20 October 2024. And the way out of the stairs into rooms that do not exist. We do not know who found that; [the page](castlevania-3/README.md#what-was-known-before) names the earliest descriptions that we found, by David Wonn and Flying Omelette, ThomasMLittle, and KarmaJolt. For the comparison we counted the frames of the movie by zggzdydp and scrimpeh and read the authors' notes on it. We found scrimpeh's post after our recordings were finished. No buttons, files or texts of any of them are in this repository.
 
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons, all our own. The page names a few addresses and instructions. The picture [castlevania-3/ending.png](castlevania-3/ending.png) was made with the running game; no license here covers the game's graphics in it. Castlevania is a trademark of its owner. The name is used only to say what the result is about.
 
@@ -103,7 +103,7 @@ Game Boy and Tetris are trademarks of their owners. The names are used only to s
 
 ## Donkey Kong, the first screen
 
-**Used, not copied.** The idea of staying on the first screen is Kosmic's, and the way to hold the barrels back is described in [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t); see [the README](donkey-kong-score/README.md#what-is-not-ours). No text or program of theirs is here.
+**Known before us.** The idea of staying on the first screen, and the way to hold the barrels back, were named by Jeffw in 2013; Kosmic tried it in 2025, and the way is also described in [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t); see [the README](donkey-kong-score/README.md#what-is-not-ours). No text or program of theirs is here.
 
 **The drawing of the board**, Nintendo TKG4-13 (sheets CPU and VIDEO), was read [at the Internet Archive](https://archive.org/details/arcademanual_Donkey_Kong_Schematics_TKG4) for the model in `donkey-kong-score/loop/real.cpp`. No part of it is here.
 

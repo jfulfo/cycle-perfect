@@ -34,7 +34,7 @@ of level 8 inside its own window, so that the path stays the same, it came in on
 
 ## The scores
 
-Status: **TESTED**. All games here run on the original 1980 program, MAME set `pacman`. MAME also lists a changed program of 1981, `pacmod`, "Pac-Man (Midway, harder)", and an original Midway board may have that one; we have not tried it there. We found no earlier report of this bug (search of 24 December 2026).
+Status: **TESTED**. All games here run on the original 1980 program, MAME set `pacman`. MAME also lists a changed program of 1981, `pacmod`, "Pac-Man (Midway, harder)", and an original Midway board may have that one; we have not tried it there. We found no earlier report of this bug (searches of 24 and 26 December 2026).
 
 | category | score | coins before the game | coins during play | switches | |
 |---|---|---|---|---|---|
@@ -53,7 +53,7 @@ Status: **TESTED**. All games here run on the original 1980 program, MAME set `p
 
 - **A computer made them.** Search programs found the presses. Nobody played them.
 - **The timing is that of MAME 0.289.** The error needs an interrupt between two particular instructions. A real board makes the processor wait where MAME does not, so these recordings would not work there as they are.
-  We found no published measurement on a real board. In [our model of the board](../pac-man-board/README.md), which has the waits of Midway's circuit diagram, the game with 3,379,260 points goes wrong on level 1. Another game on one coin, made for that timing, gets the wrong addition on level 9 there and scores 3,337,680. That is a model.
+  The only published measurement on Puck Man boards that we found ([zzzaccaria.com](http://www.zzzaccaria.com/arcade/ArduinoMegaICT.htm)) reports that reads of the RAM meet the WAIT signal and that writes and ROM reads do not, but it gives its widths without a unit, so it does not settle the exact timing. In [our model of the board](../pac-man-board/README.md), which has the waits of Midway's circuit diagram, the game with 3,379,260 points goes wrong on level 1. Another game on one coin, made for that timing, gets the wrong addition on level 9 there and scores 3,337,680. That is a model.
   **No original board was tried.**
 - **None of the scores is shown to be the highest possible.**
 - The game counts only six digits. The score starts again at 0 three times, so the last screen of the game with 3,379,260 points shows **379,260**.
@@ -312,7 +312,7 @@ We do not claim that 3,379,260 is the most on one coin. More errors in one game,
 
 ## Earlier work
 
-**We found no earlier report of this bug.** We searched on 24 December 2026; that is no proof that nobody knows it. We also found no tool-assisted game above 3,333,360 on the original program.
+**We found no earlier report of this bug.** We searched on 24 and 26 December 2026; that is no proof that nobody knows it. We also found no tool-assisted game above 3,333,360 on the original program.
 
 - *Read:* the bug page for the arcade game on tcrf.net (opened by a person; four entries, none about the score); the annotated Ms. Pac-Man disassembly in BleuLlama/GameDocs, which describes both ways into
   the routine and marks other bugs, but not this one; the Pac-Man disassembly on cubeman.org; Don Hodges' articles on Pac-Man (archive copies); an article on debigare.com; part of a thread from 2008 on

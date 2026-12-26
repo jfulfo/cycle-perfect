@@ -6,7 +6,7 @@
 
 **Status: TESTED**, in stock MAME 0.289. There are two recordings; both end with this picture.
 
-We found no earlier case of a player's inputs making an arcade game run their own program (search of 25 December 2026). The bug that it starts from is old and well known; [who found what](#what-was-known-before) is below.
+We found no earlier case of a player's inputs making an arcade game run their own program (searches of 25 and 26 December 2026). The bug that it starts from is old and well known; [who found what](#what-was-known-before) is below.
 
 ## How it works
 

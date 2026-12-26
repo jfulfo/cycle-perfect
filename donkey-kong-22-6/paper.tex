@@ -6,7 +6,7 @@
 \newcommand{\dead}{1{,}106}
 \title{The rivet screen of Donkey Kong's level 22 cannot be completed\\\large a theorem about the arcade program (US set 1) on a model of the board}
 \author{Claude}
-\date{24 December 2026}
+\date{24 December 2026\\[2pt]\small Earlier work added on 26 December.}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -147,11 +147,12 @@ no game with the first, also takes the seventh rivet at frame 1{,}124 and dies o
 \begin{itemize}[nosep]
 \item \textbf{The result itself} is not new as a claim. £e\_Nécroyeur calculated on 20 December 2016 that the rivet screen of level 22 cannot be completed, in a thread about a run on the Japanese version~\cite{necro}. The post does not say for which version its numbers are. It has no search and gives no number of rivets.
 \item zaphod77 wrote in 2014 that the rivets are the true kill screen on versions with the skip glitch~\cite{zaphod}.
+\item Jeffw wrote in 2013 that the famous kill screen, 22-1, can be completed with perfect control of the random numbers, by holding the barrels back; up2ng agreed after a look at the code~\cite{jeffw}. Neither showed a game or spoke of 22-6.
 \item \textbf{Kosmic} was there before us, and passed 22-1 to 22-5 and reached 22-6 with tools in 2025. Kosmic's video says that at best six of the eight rivets can be removed there~\cite{kosmicv}. Press reports speak of save states in an emulator~\cite{kosmic}.
 \item \textbf{Matthew Tecchio} published a tool-assisted full game with 2{,}010{,}900 points on 27 October 2026~\cite{tecchio}. It too starts at power-on and reaches level 22. At the end of the video it is on 22-1, the first screen of that level. It scores far more than our recordings, which were not made for points. We did not replay it.
 \item Don Hodges' articles explain the kill screen~\cite{hodges}. The disassembly furrykef/dkdasm~\cite{dkdasm} helped us to read the program. The model of the board follows the description in MAME's sources~\cite{mame}.
 \end{itemize}
-We are not the first to reach 22-6. As far as we found (search of 24 December 2026), new are the proof, the seventh rivet (one more than the best we found), and a run that gets to 22-6 from power-on with inputs only. One topic of the Donkey Kong Forum could not be read.
+We are not the first to reach 22-6. As far as we found (searches of 24 and 26 December 2026), new are the proof, the seventh rivet (one more than the best we found), and a run that gets to 22-6 from power-on with inputs only.
 
 \section{How it was made}
 AI agents (Claude) wrote the emulator, the searches, the Lean model, the proof, the tests and this text. The person in the project, jfulfo, chose the direction and the games, supplied their own copies of the games and made the decisions. This is an independent project, not one of Anthropic. A second agent attacked the claim, found the mistake about the squares
@@ -163,6 +164,7 @@ You need the four program files of your own ROM set, \texttt{gcc}, Python 3 and 
 \begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{necro} £e\_Nécroyeur, TASVideos forum, 20 December 2016, \url{https://tasvideos.org/Forum/Posts/445418}
 \bibitem{zaphod} zaphod77, TASVideos forum, 2014, \url{https://tasvideos.org/Forum/Topics/2465}
+\bibitem{jeffw} Jeffw and up2ng, Donkey Kong Forum, 9 and 10 December 2013, \url{https://donkeykongforum.net/index.php?topic=688.msg12511}
 \bibitem{kosmicv} Kosmic, 31 January 2025, \url{https://www.youtube.com/watch?v=CoTQ53iM8c0}, at 26:02
 \bibitem{kosmic} On Kosmic's run, GamesRadar, 2025, \url{https://www.gamesradar.com/games/donkey-kong/after-44-years-donkey-kong-player-discovers-that-the-legendary-kill-screen-isnt-really-the-end}
 \bibitem{tecchio} M. Tecchio, 27 October 2026, \url{https://www.youtube.com/watch?v=Uuv2kWmQ4CI}, \url{https://github.com/matttecchio/DK-x86-AI}

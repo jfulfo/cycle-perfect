@@ -17,7 +17,7 @@ The first version of this page, on 24 December 2026, had 3,337,960 with one wron
 - **Tool-assisted.** A program chose the joystick moves, frame by frame. Nobody played this game by hand, and we think that no person could play this one. For [another game, 3,337,380 points](pac-man-joystick/README.md), a person could learn the level with the bug. It is no human record and no leaderboard record.
 - **In an emulator only.** It was played in MAME 0.289. The bug depends on exact timing, and an arcade machine makes the processor wait where MAME does not, so these moves would not work on it as they are. No arcade machine was tried. In our model of the real board [another game gets the bug too](pac-man-board/README.md).
 - **The original program only.** Other Pac-Man machines have other programs and other maximum scores. By the record score we mean 3,333,360, the perfect score of the original program, which people reached long before us.
-- **Not the highest possible score**, as far as we know. We found no earlier report of this bug (search of 24 December 2026), which does not prove that nobody knows it.
+- **Not the highest possible score**, as far as we know. We found no earlier report of this bug (searches of 24 and 26 December 2026), which does not prove that nobody knows it.
 
 ### See it yourself in 12 minutes
 
@@ -46,14 +46,6 @@ Ours is the way on from there: in stage 5 the game loses its place, runs the but
 
 [All about it](castlevania/README.md) | [the recordings](castlevania/recordings)
 
-### Castlevania III (NES): from the clock tower straight to the ending, last button after 7:11.76, tool-assisted
-
-![Four pictures: Trevor on a staircase in the clock tower; Trevor with his whip beside a candle, in a room of wrong pieces that does not exist in the game; Trevor on a cliff, looking at Dracula's castle; the words THANK YOU VERY MUCH FOR PLAYING](castlevania-3/ending.png)
-
-**From a new game, the last button is pressed 7 minutes and 11.76 seconds after power-on, 6 minutes and 53.9 seconds sooner than in the fastest tool-assisted run we know of, [14:05.691 by zggzdydp and scrimpeh](https://www.youtube.com/watch?v=tW0LiSZqpzs), and the whole ending follows.** Status: TESTED, in BizHawk 2.11.1 only; a second recording, 7:18.38, works in BizHawk and in Mesen 2.1.1, there in 1 of 7 start phases. In the second stage the player leaves the clock tower through a staircase, into rooms that do not exist. This way out was known long before us, and the 14:05.691 uses it too; it beats Dracula in rooms of that kind. Ours is the jump to the ending: a broken candle makes the game run its own memory as a program, buttons included, and it lands in its own ending. Everything after the clock tower is skipped, Dracula too, and a few letters in the ending are damaged.
-
-[All about it](castlevania-3/README.md) | [the recordings](castlevania-3/recordings)
-
 ### Super C (NES): the credits after 80 seconds, and a program of our own, typed with two controllers, tool-assisted
 
 ![Four pictures: level 1 with two players and a wall cannon; the same place, frozen, with broken figures; a black screen with THIS TEXT IS NOT IN SUPER C, TYPED WITH TWO CONTROLLERS, NOW THE ENDING; the credits with the word STAFF](super-c/text.png)
@@ -71,6 +63,15 @@ The fastest tool-assisted runs that we know of play the game through, in 11:18.7
 The fastest tool-assisted run that we know of plays the game through, in 8:36.57 with two players (Mars608 and aiqiyou); this is another kind of run. It uses the code for 30 lives.
 
 [All about it](contra/README.md) | [the recordings](contra/recordings)
+
+### Castlevania III (NES): from the clock tower straight to the ending, last button after 7:11.76, tool-assisted
+
+![Four pictures: Trevor on a staircase in the clock tower; Trevor with his whip beside a candle, in a room of wrong pieces that does not exist in the game; Trevor on a cliff, looking at Dracula's castle; the words THANK YOU VERY MUCH FOR PLAYING](castlevania-3/ending.png)
+
+**This is not the fastest way through the game:** in October 2024 scrimpeh [completed a new game in 1:12.83](https://www.youtube.com/watch?v=B3HiJJ_jZSQ), about six minutes sooner than ours, also by running the buttons as a program, through the hidden stage select and Dracula.
+**Ours goes straight to the ending, without the stage select and without the fight against Dracula; from a new game, the last button is pressed 7 minutes and 11.76 seconds after power-on.** Status: TESTED, in BizHawk 2.11.1 only; a second recording, 7:18.38, works in BizHawk and in Mesen 2.1.1, there in 1 of 7 start phases. The player leaves the clock tower through a staircase, into rooms that do not exist; this way out was known long before us. A broken candle there makes the game run its own memory as a program, buttons included, and it lands in its own ending. A few letters in the ending are damaged.
+
+[All about it](castlevania-3/README.md) | [the recordings](castlevania-3/recordings)
 
 ### Tempest (arcade): the controls make the machine run a program of our own, tool-assisted
 
@@ -125,14 +126,14 @@ A tool-assisted game from power-on removes seven of the eight rivets there (TEST
 ### Donkey Kong (arcade): 3,002,800 points on the first screen, tool-assisted
 
 **A tool-assisted game of the unchanged program, US set 1, scores 3,002,800 points without leaving the first screen, from power-on, on one coin.** Status: TESTED, in stock MAME 0.289 only. After 71 seconds Donkey Kong throws no more barrels, and Jumpman jumps over two standing fires for almost three hours. We stopped the recording; nothing in the game did. There is no known upper limit to the score this way.
-The idea is Kosmic's, and the way to hold the barrels back was public before. The best tool-assisted score that we knew of is Matthew Tecchio's 2,010,900, in a complete game through all levels. A program picked every input: this is no human record.
+The idea is Jeffw's, who named it in 2013, with the way to hold the barrels back; Kosmic tried it in 2025. The best tool-assisted score that we knew of is Matthew Tecchio's 2,010,900, in a complete game through all levels. A program picked every input: this is no human record.
 
 [All about it](donkey-kong-score/README.md) | [the recording](donkey-kong-score/movies)
 
 ### Donkey Kong (arcade): the first screen can be played for ever, in our model of the board, tool-assisted
 
 **A round of 2 hours and 42 minutes adds 1,000,000 points and brings the whole machine back to the same state, byte for byte.** Status: TESTED, five rounds in a row. The model follows Nintendo's circuit drawing and draws the first screen in three frames, as a real board does; the round has not been played in MAME or on a real board. There is also a proof in Lean, which covers only a simpler model.
-The idea of points without end on this screen is Kosmic's.
+The idea of points without end on this screen is Jeffw's (2013).
 
 [All about it, with a picture of the board](donkey-kong-score/README.md#played-for-ever-in-our-model-of-the-board) | [the program that checks it](donkey-kong-score/loop/real.cpp) | [the recordings](donkey-kong-score/loop/movies)
 
