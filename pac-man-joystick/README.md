@@ -90,7 +90,7 @@ sh play.sh whole NEWFOLDER            # both whole games, no window: 4 minutes
 
 ## Limits
 
-- **In an emulator only.** The bug depends on exact timing, and a real board probably makes the processor wait where MAME does not. It has not been seen on a real machine. [What our model of the board says about it](../pac-man-board/README.md).
+- **In an emulator only.** The bug depends on exact timing, and a real board makes the processor wait where MAME does not. It has not been seen on a real machine. [What our model of the board says about it](../pac-man-board/README.md).
 - **The levels around level 9 are machine play** in our recording. Only the route on level 9 follows rules that a person can keep: turns held early, no turning back in a corridor except in the pause after an eaten ghost, and one wait at a wall, before push 81.
 - No human record and no leaderboard entry, and not the highest possible score.
 - No person has checked this result so far.

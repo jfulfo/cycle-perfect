@@ -17,6 +17,7 @@ All of this happened on 24 December 2026 and in the night after it.
 - **Is it new?** We found no earlier report of this bug. Read on 24 December 2026: the bug page of the arcade game on tcrf.net (by a person, since it refuses programs; four entries, none about the score), the
   annotated Ms. Pac-Man disassembly in BleuLlama/GameDocs, the disassembly on cubeman.org, Don Hodges' articles (archive copies), an article on debigare.com, the first pages of a thread of 2008 on classicarcadegaming.com,
   and parts of an archived Wikipedia talk page. An article on perfectpacman.com, read later that day, lists unverified claims of 1982 and 1983 far above 3,333,360 and no score error. Not opened: the Fandom wiki. A second search that evening covered YouTube (21 searches), the web (31) and GitHub (9), with the same result. A search that finds nothing does not prove that nobody knows it.
+- **The paper fell behind.** Until 26 December it said that no route for a person was known, and that the games on one coin had not been tried with the waits of a real board. Both were out of date by then: the folders `pac-man-joystick` and `pac-man-board` have the answers. The waits were also still called "probable" in several places, after we had read them from the diagram.
 
 ## Pac-Man, a fast perfect game
 

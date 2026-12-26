@@ -15,7 +15,7 @@ The first version of this page, on 24 December 2026, had 3,337,960 with one wron
 [All about it](pac-man/README.md) | [the paper, seven pages](pac-man/paper.pdf) | [the recordings](pac-man/recordings)
 
 - **Tool-assisted.** A program chose the joystick moves, frame by frame. Nobody played this game by hand, and we think that no person could play this one. For [another game, 3,337,380 points](pac-man-joystick/README.md), a person could learn the level with the bug. It is no human record and no leaderboard record.
-- **In an emulator only.** It was played in MAME 0.289. The bug depends on exact timing, and an arcade machine probably differs from MAME there; then these moves would not work on it as they are. No arcade machine was tried. In our model of the real board [another game gets the bug too](pac-man-board/README.md).
+- **In an emulator only.** It was played in MAME 0.289. The bug depends on exact timing, and an arcade machine makes the processor wait where MAME does not, so these moves would not work on it as they are. No arcade machine was tried. In our model of the real board [another game gets the bug too](pac-man-board/README.md).
 - **The original program only.** Other Pac-Man machines have other programs and other maximum scores. By the record score we mean 3,333,360, the perfect score of the original program, which people reached long before us.
 - **Not the highest possible score**, as far as we know. We found no earlier report of this bug (search of 24 December 2026), which does not prove that nobody knows it.
 

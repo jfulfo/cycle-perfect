@@ -46,7 +46,7 @@ Frames are counted from the moment play begins on the level. The time until the 
 
 - **No human record and no leaderboard entry.** A program chose the joystick moves, frame by frame. We think that no person could play this game.
 - **Not shown to be the shortest possible.** Several of the levels 1 to 16, and level 256, were still getting faster when we stopped the search. So a faster game can very probably be made.
-- **Not tried on a real machine.** A real board probably makes the processor wait where MAME does not ([our model of the board](../pac-man-board/README.md)); then this recording would not work there as it is.
+- **Not tried on a real machine.** A real board makes the processor wait where MAME does not ([our model of the board](../pac-man-board/README.md)), so this recording would not work there as it is.
 - No person has checked this result so far.
 
 ## Earlier work

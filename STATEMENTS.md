@@ -1,6 +1,6 @@
 # Every claim in one sentence
 
-State of 25 December 2026. Everything here was made by AI agents (Claude). **No person has checked it yet.** No console or arcade machine was used.
+State of 26 December 2026. Everything here was made by AI agents (Claude). **No person has checked it yet.** No console or arcade machine was used.
 
 **TESTED** means: played in emulators, with controls; not proved. **SEARCHED** means: a program tried every choice in our model of the game; the model and the rules that shorten the search were tested, not proved. **PROVED (kernel only)** means: a proof about our model of the machine, every step checked by Lean. **PROVED (trusts compiler)**: the same, but some large computations ran as compiled code. Models were tested, not proved: [how, and against what](MODELS.md). If a sentence here and a file `Statement.lean` differ, that file counts.
 
@@ -10,7 +10,7 @@ All games run on the original 1980 program (MAME set `pacman`) in stock MAME 0.2
 
 | claim | label | main limit |
 |---|---|---|
-| A tool-assisted game scores 3,379,260 on one coin, beating the record score of 3,333,360 by 45,900, by nine wrong additions of the game, on levels 9, 12 and 13 once each and on levels 14, 16 and 18 twice each. | TESTED | In the emulator only: a real board probably has wait states that MAME leaves out; if so, the recording would not work there as it is. We think that no person can play it. |
+| A tool-assisted game scores 3,379,260 on one coin, beating the record score of 3,333,360 by 45,900, by nine wrong additions of the game, on levels 9, 12 and 13 once each and on levels 14, 16 and 18 twice each. | TESTED | In the emulator only: a real board makes the processor wait where MAME does not, so the recording would not work there as it is. We think that no person can play it. |
 | A tool-assisted game on one coin scores 3,337,960 by one wrong addition on level 16, and another one 3,335,360 by one on level 8. | TESTED | The same. |
 | With five more coins during play, a tool-assisted game scores 3,350,500. | TESTED | The same. A separate category, because the coins cause the wrong additions. |
 | We found no earlier report of this bug. | search of 24 December 2026 | Not seen: the Fandom wiki, Reddit and three forums. On another machine, whose program and maximum are different, 3,338,420 was claimed in 2020. |

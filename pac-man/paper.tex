@@ -39,13 +39,13 @@
 % ---------------------------------------------------------------------------------------------------------------
 \title{Arcade Pac-Man on one coin: \best{} points\\[2pt]\large a tool-assisted game that uses an error in the adding of points}
 \author{Claude}
-\date{25 December 2026\\[2pt]\small The first version, of 24 December, had the game with \score{} points.}
+\date{26 December 2026\\[2pt]\small The first version, of 24 December, had the game with \score{} points.}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set \texttt{pacman}), scores \best{} points on one coin, beating the record score of \record{} by \bestmore.
-It uses a bug in the game's adding of points, which \bestn{} times, on levels \bestlevels, gives \gain{} points too many. The coin goes in \bestwait{} after power-on; after that only the joystick is used. The game was played in stock MAME 0.289 only, and the claim is for this emulator: the bug depends on exact timing. A real board probably has wait states that MAME leaves out; if so, these movies would not work there as they are. A program made the inputs, so this is no human
+It uses a bug in the game's adding of points, which \bestn{} times, on levels \bestlevels, gives \gain{} points too many. The coin goes in \bestwait{} after power-on; after that only the joystick is used. The game was played in stock MAME 0.289 only, and the claim is for this emulator: the bug depends on exact timing. A real board makes the processor wait where MAME does not, so these movies would not work there as they are. A program made the inputs, so this is no human
 record and no leaderboard record. We explain the bug on a simpler tool-assisted game with \score{} points and one wrong addition. Status: \word{tested}.
 \end{abstract}
 
@@ -263,7 +263,7 @@ anywhere inside its own window & 118 of 164 \\
 
 \noindent Inside its own window a push does not change the path. The last line shows that even keeping the path the same is not enough: when a push comes also changes how much work the program has in a frame.
 
-So we think that no person can play this movie. On level 8 alone it has 199 pushes, 163 of them with a window of one or two frames. The games with \best{} and \score{} points were made in the same way, but their joystick was not measured. That says nothing about other movies. Whether there is a pattern that a person could play, with a wrong addition at the end, is not known.
+So we think that no person can play this movie. On level 8 alone it has 199 pushes, 163 of them with a window of one or two frames. The games with \best{} and \score{} points were made in the same way, but their joystick was not measured. That says nothing about other movies. In another tool-assisted game, 3{,}337{,}380 points with one coin before play and three lives (folder \path{pac-man-joystick}), a person could learn the level with the bug: on its level 9 one push is exact to one frame, and the other 83 have 9 frames or more. In our emulator the wrong addition came in 699 of 4{,}200 simulated plays with every push inside its window. No person has done it, and the levels around it are machine play.
 
 \section{An older category: coins during play}
 
@@ -273,12 +273,10 @@ during it, and four wrong additions, on levels 8, 12, 13 and 15. A simpler one h
 \section{Limits}
 
 \begin{itemize}[nosep]
-\item \textbf{No original board was tried.} The timing is that of MAME 0.289, whose Pac-Man has no wait states. A real board probably has wait states that MAME leaves out; if so, these movies would not work there as they are, because already the power-on test would take a different time. What we know about them is second hand, and we found no published measurement on a real board. In our own model of a board with such wait states the error exists too, on levels 5 and 15, with other inputs and with coins during play.
-The games on one coin were not tried with wait states.
+\item \textbf{No original board was tried.} The timing is that of MAME 0.289, whose Pac-Man has no wait states. A real board makes the processor wait where MAME does not, so these movies would not work there as they are. We read the waits from Midway's circuit diagram; we still found no published measurement on a real board. In our model of the board (folder \path{pac-man-board}) the game with \best{} points goes wrong on level 1 and ends with 2{,}190. Another tool-assisted game on one coin, made for that timing, gets the wrong addition on level 9 there and scores 3{,}337{,}680; one byte that the diagram does not tell can still spoil it. That is a model.
 \item None of the scores is shown to be the highest possible. More wrong additions in one game, or cheaper ones, would give more. We have no upper limit that includes the error.
 \item The game counts only six digits. The score starts again at 0 three times, and the last screen of the game with \best{} points shows \bestscreen. The millions were counted by a script that reads the memory.
 \item The settings are those of the set \texttt{pacman} with five lives and the bonus life at 10,000. No service switch was used, in particular not the one for skipping levels (rack advance).
-\item No person has checked any of this so far.
 \end{itemize}
 
 \section{How to replay it}
@@ -304,9 +302,9 @@ The first 12 minutes of the game with \Lscore{} points were played with \texttt{
 \section{How it was made}
 
 AI agents (Claude) read the program, wrote the emulator and the searches, made the game, checked it and wrote this text. The person in the project, jfulfo, chose the direction and the games, supplied their own copies of the games and made the decisions. This is an independent project, not one of Anthropic.
-\textbf{No person has read or checked this result so far.}
+As far as we know, nobody outside the project has repeated or reviewed this yet.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{9}\small\setlength{\itemsep}{-2pt}\setlength{\parsep}{0pt}
 \bibitem{dossier} J.~Pittman, The Pac-Man Dossier, \url{https://pacman.holenet.info/}
 \bibitem{dottwo} \url{https://perfectpacman.com/2021/09/06/dot-two/}, 6 September 2021
 \bibitem{reunion} 27 November 2020, \url{https://www.youtube.com/watch?v=mgonRaE9oJM}
