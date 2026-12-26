@@ -20,6 +20,14 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **The game.** No ROM, disassembly, memory dump, saved state or picture of the game is included. The recordings are lists of coin, button and joystick inputs. The walls in the two drawings are our own plain lines. The practice kit saves MAME's states on the PC of the reader only.
 
+## Pac-Man, in our model of the real board
+
+**Read, not copied.** The model in `pac-man-board` is our own program. It says what Midway's circuit diagram says, "Pacman B Version Logic Board Circuitry" and M051-00932-B030, which we read at the Internet Archive ([one](https://archive.org/details/pac-man_parts_and_operating_manual_dec_1980_ptm), [two](https://archive.org/details/arcademanual_ms_pacman_p4)). No part of the drawings is here. The memory map follows the hardware description in MAME's sources, and the lengths of the instructions Zilog's manual of the Z80.
+
+**Compared, not included.** [perfectz80](https://github.com/floooh/v6502r), a simulation of the Z80's transistors, in the copy of floooh/v6502r; [zexdoc and zexall](https://github.com/agn453/ZEXALL), tests of the Z80; and the [Pac-Man core of MiSTer](https://github.com/MiSTer-devel/Arcade-Pacman_MiSTer). None of their code is here. The films are linked with the names of their makers in [DETAILS.md](pac-man-board/DETAILS.md#what-films-of-machines-show); no picture of them is here. None of these people has anything to do with this project.
+
+**The game.** No ROM, disassembly, memory dump or picture is included. The recordings are lists of coin, button and joystick inputs. The model names a few addresses in the memory of the game, among them those of the score and the level.
+
 ## Tempest
 
 **Read, not copied.** Atari's program text at [historicalsource/tempest](https://github.com/historicalsource/tempest), the [disassembly by tcottrill](https://github.com/tcottrill/Tempest-Full-Disassembly-and-C-Port), Rob Hogan's [TempestVsTempest](https://github.com/mwenge/TempestVsTempest) and the hardware description in MAME's sources helped us to understand the game and to write our emulator, which is not in this repository. The page names who found what about the bug.

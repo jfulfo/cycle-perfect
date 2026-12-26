@@ -33,6 +33,16 @@ Before this result was published, on 25 December 2026.
 - **"No person could" was too wide.** Our pages said that whether there is a pattern for a person is not known. The first routes found for it needed a coin during play, then two exact pushes, and one lost 200 points. The published one needs one exact push and no coin during play.
 - **An early count was void.** The first "finds" of the search had no ghost on the energizer, so nothing could go wrong there. The search now checks this, and every find is played with a control.
 
+## Pac-Man, in our model of the real board
+
+Before this result was published, on 25 December 2026.
+
+- **From hearsay to the diagram.** Until then we knew the rule for the waits only at second hand, and one thing in it was open: with which of two clocks the pattern begins. Midway's diagram settles it. Our best MAME game goes wrong on level 1 with these waits, so a new one had to be made.
+- **The first bug in the model was a loss.** The first wrong addition on one coin came on level 7 and cost 200 points. The gain on level 9 came later the same day.
+- **The first whole game was not safe.** It reached 3,337,860 points with five lives, but it let ghosts go through the tunnel while a level was played, and with some values of the byte that is read there it left its path. The published game does not.
+- **The MiSTer core did not match.** Before we changed anything, we looked for a judge: Zilog's manual and the simulation of the chip's transistors both agree with our lengths of the three operations.
+- **"The coin may come in three pictures" was too short.** This is true only if the joystick stays where it is, or begins with the play of each level. If the whole recording is moved by one picture, the game goes wrong on level 1. The text says it now.
+
 ## Tempest
 
 Before this result was published, on 25 December 2026.

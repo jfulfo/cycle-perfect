@@ -85,6 +85,16 @@ The game with 3,337,380 points, its control and the practice kit, for MAME 0.289
 | pac-man-joystick/practice/to-level-9-coin-815.inputs.gz | 2353 | 59ba1c2d92e4c6d7aa2509ba7ce8d6bfadd507991df7b108d818c08f4e550ab3 | plain inputs from power-on to level 9, with the coin in input 815 |
 | pac-man-joystick/practice/to-level-9-coin-816.inputs.gz | 2353 | 45ce61bf8656b609fa5fde6236cdf271bc55c651b74a0047bf16223b188c4cac | plain inputs from power-on to level 9, with the coin in input 816 |
 
+## Pac-Man, in our model of the real board
+
+Inputs as plain files, two bytes for each picture from the end of the reset, packed with gzip ([the format](pac-man-board/DETAILS.md#for-a-replayer)). They are for our model in `pac-man-board`, not for MAME. The checksums of the programs are in `pac-man-board/SHA256SUMS`.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| pac-man-board/recordings/recording-a-3337680.inputs.gz | 24106 | e04db1963ee0d81fc3a3710f7f9824e4d3a42e1f0bdfd8b428d936a00d0f1559 | recording A, 3,337,680 points in the model if the tunnel byte is never 1B |
+| pac-man-board/recordings/control-3327880.inputs.gz | 24101 | c5d2ddf0d1eff0ba6d719b6d41f469b826ae11e7181e0f7c613e87b7c0c07867 | the control of A: coin five pictures later, 3,327,880 points |
+| pac-man-board/recordings/recording-b-3337680.inputs.gz | 24108 | 2f27b1fee617f5a867663f6c03123f302451226f0788e15bd60b16776d6f4095 | recording B, 3,337,680 points in the model if the tunnel byte is always 1B |
+
 ## Tempest
 
 The controls for MAME 0.289, set `tempest1`: plain text, packed with gzip, one line of two characters for each frame ([the format](tempest/README.md#see-it-yourself)).

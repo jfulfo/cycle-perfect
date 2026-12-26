@@ -2,7 +2,7 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
 
-The scores, the full games and the program in Tempest ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
+The scores, the full games and the program in Tempest ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
 
 ## Arcade Pac-Man: 3,379,260 points on one coin
 
@@ -15,7 +15,7 @@ The first version of this page, on 24 December 2026, had 3,337,960 with one wron
 [All about it](pac-man/README.md) | [the paper, seven pages](pac-man/paper.pdf) | [the recordings](pac-man/recordings)
 
 - **Tool-assisted.** A program chose the joystick moves, frame by frame. Nobody played this game by hand, and we think that no person could play this one. For [another game, 3,337,380 points](pac-man-joystick/README.md), a person could learn the level with the bug. It is no human record and no leaderboard record.
-- **In an emulator only.** It was played in MAME 0.289. The bug depends on exact timing, and an arcade machine probably differs from MAME there; then these moves would not work on it as they are. No arcade machine was tried.
+- **In an emulator only.** It was played in MAME 0.289. The bug depends on exact timing, and an arcade machine probably differs from MAME there; then these moves would not work on it as they are. No arcade machine was tried. In our model of the real board [another game gets the bug too](pac-man-board/README.md).
 - **The original program only.** Other Pac-Man machines have other programs and other maximum scores. By the record score we mean 3,333,360, the perfect score of the original program, which people reached long before us.
 - **Not the highest possible score**, as far as we know. We found no earlier report of this bug (search of 24 December 2026), which does not prove that nobody knows it.
 
@@ -58,6 +58,13 @@ It is an ordinary perfect game on one coin, without the bug above. It is not sho
 **A tool-assisted game with 3 lives, one coin and the joystick scores 3,337,380 points, beating the record score of 3,333,360 by 4,020.** Status: TESTED, in stock MAME 0.289. It gets the wrong addition on level 9, on a route of 84 pushes of which only one is exact to a single frame. No person has done it yet; we estimate 1 in 30 to 1 in 60 for each game. The folder has the route, the recording and a kit to practise the exact push.
 
 [The route, the practice kit and the limits](pac-man-joystick/README.md)
+
+### Arcade Pac-Man: would the score bug work on a real 1980 board? In our model of it, yes
+
+**In our model of the board, built from its circuit diagram, a tool-assisted game on one coin scores 3,337,680 points, 4,320 above the perfect score of 3,333,360.** Status: TESTED, in our model only. It is not a game for stock MAME, and nobody has tried it on a real board. A real board makes the processor wait where MAME does not, so this game was made for the timing of the diagram.
+One thing the diagram cannot tell may still spoil it: what the board reads at an address where there is no memory. The page says what the owner of a board could do to find out.
+
+[All about it](pac-man-board/README.md) | [the comparisons, the films and notes for a replayer](pac-man-board/DETAILS.md)
 
 ### Dragster on the Atari 2600: 5.57 seconds is the limit
 

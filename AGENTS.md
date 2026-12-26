@@ -18,7 +18,7 @@ This repository holds results about old video games: recordings of button presse
 
 - **Give the status word as it stands:** TESTED, SEARCHED, PROVED (kernel only) or PROVED (trusts compiler). They mean different things; [STATEMENTS.md](STATEMENTS.md) explains them. Do not call a TESTED or SEARCHED result proved.
 - **Say "tool-assisted".** A program chose the inputs. No score or time here is a human record.
-- **Say where it runs.** Most games were played in MAME or BizHawk. The proofs, and Donkey Kong "for ever", are about our models. Nothing here was run on a console or an arcade machine.
+- **Say where it runs.** Most games were played in MAME or BizHawk. The proofs, Donkey Kong "for ever" and the Pac-Man game for a real board (`pac-man-board`) are about our models. Nothing here was run on a console or an arcade machine.
 - **Say that no person has checked it yet**, unless [STATEMENTS.md](STATEMENTS.md) says otherwise by now.
 - **Name the people whose ideas and work it stands on.** Each folder lists them.
 - Take numbers from the files, not from memory. If you ran something yourself, say what you ran and what it printed.
@@ -37,6 +37,7 @@ Good first steps, each a few minutes at most. `NEWFOLDER` is a folder that does 
 | Pac-Man, the perfect game, about 2 minutes; MAME 0.289, set `pacman` | `cd pac-man-fastest && MAME=/path/to/mame ROMS=/folder/with/roms sh play.sh report NEWFOLDER` | last dot in frame 686363, score 3333360, time 3:08:31.4 |
 | Pac-Man, a wrong addition of 10,000 points too many, 10 seconds, same set | `cd pac-man && MAME=/path/to/mame ROMS=/folder/with/roms sh recordings/play.sh report short NEWFOLDER` | a line "not explained by the rules", near frame 43262: 109,950 becomes 120,000 |
 | Pac-Man, the level that a person could play, with its control, about 12 seconds, same set | `cd pac-man-joystick && MAME=/path/to/mame ROMS=/folder/with/roms sh play.sh short NEWFOLDER` | `OK` twice: 140010 with the wrong addition, 130210 in the control |
+| Pac-Man in our model of the real board, about 10 seconds; needs a C compiler and the files of the set `pacman`, no MAME | `cd pac-man-board && sh check.sh /folder/with/roms` | `OK` three times: 129,990 becomes 140,040 in A and B, and no wrong addition in the control |
 | Tempest, the program started with the controls, about a minute; MAME 0.289, set `tempest1` | `cd tempest && MAME=/path/to/mame ROMS=/folder/with/roms sh play.sh check NEWFOLDER` | `OK` after the line "own program: running"; the text is in `NEWFOLDER/tempest-1/end.png` |
 | Game Boy Tetris, the simple case, 2 to 4 minutes; needs [elan](https://github.com/leanprover/elan) | `cd gameboy-tetris && sh check.sh simple` | the last line `OK: ReportSimple is as published` |
 

@@ -1,0 +1,21 @@
+// The model of the gates (board.h, cpu.h) and the fast model (../pm.h) side by side: after every instruction the clock and the registers, after every picture the memory.
+//   compare ROMDIR INPUTS PICTURES [FROM [DELAYS [SEED [FIRST]]]]
+//   FROM = picture at which the gate model takes over the state of the fast one (0: both start at power-on)   DELAYS of the gates: 0 typical, 1 slowest, 2 random, 3 fast; SEED for 2
+//   FIRST = clock after the start of the vertical blank at which the first instruction begins (3)
+#include "cpu.h"
+extern "C" { void f_init(const char*,int); void f_in(int,int); int f_wrap(); int f_step(); long f_time(); unsigned char*f_mem(); unsigned char*f_rom(); void f_regs(unsigned short*); void f_setcyc(int); int f_cyc(); int f_mask(); int f_vec(); int f_pend(); void f_run(); void f_z(unsigned char*); void f_regs2(unsigned short*); }
+int main(int c,char**v){ if(c<4){ fprintf(stderr,"compare ROMDIR INPUTS PICTURES [FROM [DELAYS [SEED [FIRST]]]]\n"); return 2; } FILE*f=fopen(v[2],"rb"); if(!f) return 2; std::vector<u8> mv(20000000); size_t n=fread(mv.data(),1,mv.size(),f)/2; fclose(f);
+  long N=atol(v[3]); int mode=c>5?atoi(v[5]):0,seed=c>6?atoi(v[6]):1; int L=c>7?atoi(v[7]):3,dsw=0xC9; f_init(v[1],dsw);
+  static Board b; b.init(); b.dsw=dsw; b.delays(mode,seed); b.n[POR]=0; b.wd=seed&15; b.settle(); if(!b.n[RESN]) {} static Cpu z(b,f_rom());
+  for(int i=0;i<2;i++){ long k=b.nVbl; while(b.nVbl==k) b.step(); } b.n[POR]=1; while(!b.n[RESN]) b.step(); i64 rs=b.now,edge=b.tVbl; int i=0; // reset released
+  for(i=1;i<L;i++){ b.rise(); if(i==1) z.mRes=b.now-rs; } z.t=L-1; memcpy(b.ram,f_mem(),0x1000); b.phi=0; f_setcyc(L-3); long F0=c>4?atol(v[4]):0;
+  long fr=0,ins=0; long prev=0; auto inp=[&](long k){ int a=k<(long)n?mv[2*k]:0,e=k<(long)n?mv[2*k+1]:0; f_in(a,e); b.in0=~a; b.in1=~e; }; inp(0); long off=0;
+  if(F0){ for(fr=0;fr<F0;fr++){ inp(fr); f_run(); } inp(fr); N+=F0; unsigned short o[8]; unsigned char y[7]; f_regs(o); z.pc=o[0];z.sp=o[1];z.r[7]=o[2]>>8;z.f=o[2];z.setpr(0,o[3]);z.setpr(1,o[4]);z.setpr(2,o[5]);z.ix=o[6];z.iy=o[7]; f_regs2(o); z.r2[7]=o[0]>>8;z.f2=o[0]; for(int k=0;k<3;k++){ z.r2[2*k]=o[k+1]>>8; z.r2[2*k+1]=o[k+1]; }
+    f_z(y); z.I=y[0];z.R=y[1];z.iff1=y[2];z.iff2=y[3];z.im=y[4];z.halt=y[5];z.eiL=y[6]; b.vec=f_vec(); memcpy(b.ram,f_mem(),0x1000); b.n[IRQON]=f_mask(); if(!f_pend()){ puts("no interrupt pending at the start"); return 1; }
+    long k=b.nVbl; b.n[IRQN]=1; while(b.nVbl==k) b.step(); for(int i=0;i<f_cyc()+2;i++) b.rise(); z.intS=!b.n[IRQN]; b.wrN=z.nwr=0; off=f_time()+2-z.t; }
+  while(fr<N){ if(f_wrap()){ fr++; inp(fr); // RAM without the stack bytes (undocumented flag bits)
+      for(int a=0;a<0x1000;a++) if((a<0x800||a>=0xC00)&&b.ram[a]!=f_mem()[a]&&!(a>=0xF80&&a<0xFF0)&&!(z.nwr==b.wrN+1&&a==(z.ca&0xfff))){ printf("memory differs in picture %ld at %04X: gate %02X fast %02X\n",fr,a+0x4000,b.ram[a],f_mem()[a]); return 1; } }
+    if(z.nwr-b.wrN>1||z.nwr<b.wrN){ printf("write strobes %ld, CPU writes %ld in picture %ld\n",b.wrN,z.nwr,fr); return 1; } long tf=f_time(); int fi=f_step(); bool gi=z.step(); ins++; u16 o[8]; f_regs(o); long tn=f_time();
+    u16 g[8]={z.pc,z.sp,(u16)(z.r[7]<<8|z.f),z.pr(0),z.pr(1),z.pr(2),z.ix,z.iy}; bool ok= fi==gi && z.t+off-2==tn; for(int k=0;k<8;k++) if(k==2? (o[k]^g[k])&0xffd7 : o[k]!=g[k]) ok=false;
+    if(!ok){ printf("DIFFERENT after %ld instructions, picture %ld, instruction began at %ld: end fast %ld gate %ld, irq %d %d\n",ins,fr,tf,tn,z.t+off-2,fi,gi); for(int k=0;k<8;k++) printf(" %04X/%04X",o[k],g[k]); puts(""); return 1; } prev=tn; }
+  printf("EQUAL: pictures %ld to %ld, %ld instructions, %ld interrupts, memory reads %ld waits %ld, writes %ld strobes %ld, unmapped reads %ld; margins ns: WAIT %.0f INT %.0f RESET %.0f DATA %.0f, shortest strobe %.0f\n",F0,fr,ins,z.irqs,z.reads,z.waits,z.nwr,b.wrN,b.unmapped,z.mWait/1e3,z.mInt/1e3,z.mRes/1e3,z.mData/1e3,b.minStrobe/1e3); return 0; }

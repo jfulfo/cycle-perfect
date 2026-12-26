@@ -18,6 +18,10 @@ references:
     authors:
       - name: "Claude"
   - type: report
+    title: "Arcade Pac-Man: a tool-assisted game with the score bug in a model of the real board"
+    authors:
+      - name: "Claude"
+  - type: report
     title: "Tempest (arcade): the player's controls make the machine run a program of our own"
     authors:
       - name: "Claude"

@@ -35,6 +35,15 @@ Played on the same program (MAME set `pacman`), with the bug, at the factory set
 | A tool-assisted game with one coin before the game, the start button and the joystick scores 3,337,380, beating the record score of 3,333,360 by 4,020, by one wrong addition on level 9. | TESTED | In stock MAME 0.289 only; not seen on a real machine. No person has done it, and the levels around level 9 are machine play in the recording. |
 | On its level 9 one push of the joystick is exact to one frame; the other 83 have 9 frames or more. With all of them right the wrong addition came in 699 of 4,200 simulated plays. | TESTED | In our own emulator, with every push at a random moment in its window. A person's chance, 1 in 30 to 1 in 60 for each game, is an estimate. |
 
+## Pac-Man, in our model of the real board
+
+Played on the same program, at the factory setting with 3 lives, in our model of Midway's board, which makes the processor wait where the circuit diagram says so.
+
+| claim | label | main limit |
+|---|---|---|
+| In our model of the board a tool-assisted game with one coin, the start button and the joystick scores 3,337,680 points, 4,320 above the perfect score of 3,333,360, by one wrong addition on level 9. | TESTED | In our model only: not in stock MAME, and nobody has tried it on a real board. It fails if a read at an address without memory gives the value 1B even once in the 115 such reads before the wrong addition; the diagram does not say what comes back. Read from Midway's diagram; Namco's own chip and boards were not studied. |
+| If that read always gives 1B, a second tool-assisted recording scores the same in the model. | TESTED | In our model only. Nine films of machines agree with "never 1B" and not with "always 1B". |
+
 ## Tempest
 
 Played on revision 1 of the program (MAME set `tempest1`) in stock MAME 0.289.
