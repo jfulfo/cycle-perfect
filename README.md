@@ -2,7 +2,7 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude). As far as we know, nobody outside the project has repeated or reviewed the results yet ([how results are checked](STATEMENTS.md#how-results-are-checked)).
 
-The scores, the full games, the jumps to the endings of Castlevania and Castlevania III and our own programs in Tempest and Super C ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
+The scores, the full games, the jumps to the endings of Castlevania, Castlevania III and Contra and our own programs in Tempest and Super C ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
 
 ## Arcade Pac-Man: 3,379,260 points on one coin
 
@@ -62,6 +62,15 @@ Ours is the way on from there: in stage 5 the game loses its place, runs the but
 The fastest tool-assisted runs that we know of play the game through, in 11:18.716 with two players (zyr2288 and aiqiyou) and 11:50.397 with one (Xipo, feos and Koh1fds); this is another kind of run. It uses the code for 10 lives and presses opposite directions at once.
 
 [All about it](super-c/README.md) | [our program](super-c/own-program.txt) | [the recordings](super-c/recordings)
+
+### Contra (NES): from the first level straight to the ending, last button after 58 seconds, tool-assisted
+
+![Four pictures. Level 1: a player stands in the water below a cliff and shoots straight up; both players in the water, soldiers above them; a helicopter over an exploding island; the words CONGRATULATIONS! YOU'VE DESTROYED THE VILE RED FALCON AND SAVED THE UNIVERSE. CONSIDER YOURSELF A HERO.](contra/ending.png)
+
+**In the first level, long before its boss, the players shoot so that the places of the bullets are a small program, the game loses its place and runs it, and the whole ending follows.** Status: TESTED, in BizHawk 2.11.1 and Mesen 2.1.1; it needs very exact timing, and in Mesen it works in 1 of 7 start phases. **The jump to the ending in this game is not ours first:** Cattn published [contra-ace](https://github.com/Cattn/contra-ace) earlier on the same day, from the first boss to the ending, 1:16 after power-on, by another glitch. Ours was found without knowing how that one works, needs no boss and comes about 18 seconds earlier.
+The fastest tool-assisted run that we know of plays the game through, in 8:36.57 with two players (Mars608 and aiqiyou); this is another kind of run. It uses the code for 30 lives.
+
+[All about it](contra/README.md) | [the recordings](contra/recordings)
 
 ### Tempest (arcade): the controls make the machine run a program of our own, tool-assisted
 

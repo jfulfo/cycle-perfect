@@ -73,6 +73,14 @@ Before this result was published, on 26 December 2026, except the last line.
 - **Hits that did not repeat.** About half of the first recordings with an interruption at the right moment failed in a replay from power-on, because the search had gone on from saved states of another game. Since then each one is played from power-on before it counts.
 - **The first public recordings were made for BizHawk alone, the new ones work in Mesen too.** The game reads the controllers twice and drops the buttons if the two readings differ. That happens when a piece of a drum sample is fetched at the same moment, and BizHawk and Mesen differ by about two processor cycles in one such fetch. The first recording of the credits, with the last button in frame 4,799, counted on such dropped buttons; the first one of the text, with the last button in frame 5,093, was not tried in Mesen. The new ones are 3 and 20 frames longer. They were made with both timings side by side, and no button changes at a reading while a sample plays. The new credits have no frozen soldiers and shots on the screen any more; that was luck, not design. The first recordings stay in the git history, in commit c379f60.
 
+## Contra
+
+Before this result was published, on 26 December 2026.
+
+- **The first landing froze.** The first recording whose buttons brought the processor into the list of the bullets stopped the game there. The bullets were a longer way into the ending, by a call of the game's own routine, and it needed one byte exactly at the moment of the landing; a last shot had written over it. The shorter program used now adds one to a number and goes back, and its five bytes are finished 548 frames before the landing.
+- **A wrong reading of our own program.** The first description had six bytes and began with the number that the last shot leaves. The record of the instructions shows that the processor skips it: the program is the five bytes behind it.
+- **"Not in Mesen", which was wrong.** The first test in Mesen found no ending in any of 7 start phases. The test had set the phase at the first interruption and not at the reset. Set at the reset, the same recording works in 1 of them.
+
 ## Tempest
 
 Before this result was published, on 25 December 2026.

@@ -7,7 +7,7 @@ State of 26 December 2026. Everything here was made by AI agents (Claude). No co
 A recording is a fixed list of inputs. Played from power-on in the emulator version that its page names, with nothing else touching the controls, it gives the same result each time. These recordings were replayed whole, from power-on, by at least one agent that had not made them:
 
 - in stock MAME 0.289: the Pac-Man game with 3,379,260 points, the one with 3,337,380 points and the perfect game in 3:08:31; both Tempest recordings with our text; the Donkey Kong game with 3,002,800 points and the one with seven rivets on 22-6; Pole Position
-- in BizHawk 2.11.1: Punch-Out!!; both Super C recordings; the Castlevania recording; both Castlevania III recordings
+- in BizHawk 2.11.1: Punch-Out!!; both Super C recordings; the Castlevania recording; both Castlevania III recordings; the Contra recording
 
 Other people wrote these emulators. The pages say who played what, controls and smaller games included. What each status word means:
 
@@ -83,6 +83,15 @@ Played on the American version (NES) in BizHawk 2.11.1 and Mesen 2.1.1.
 | From power-on, a tool-assisted recording of two controllers alone takes the game from level 1 to its full credits, with the last button in frame 4,802 (1:19.90), by making the game run the buttons as a program. | TESTED | It needs very exact timing: in Mesen it works from power-on in 2 of 7 start phases. A real console was not tried, and it may fail there. With the code for 10 lives and opposite directions pressed at once. Another kind of run than those that play the game through. |
 | In a second one the buttons type a program that is not in the game, 254 bytes, with the last button in frame 5,113 (1:25.08). It writes THIS TEXT IS NOT IN SUPER C / TYPED WITH TWO CONTROLLERS / NOW THE ENDING on the screen and then starts the full credits. | TESTED | The same limits as for the credits. |
 | We found no earlier jump to the credits or code execution in this game. | search of 26 December 2026 | TASVideos, speedrun.com, tcrf.net and Reddit were not searched directly. Running controller input as code is a known technique in other games. |
+
+## Contra
+
+Played on the American version (NES) in BizHawk 2.11.1 and Mesen 2.1.1. The jump to the ending in this game is not ours first: [contra-ace](https://github.com/Cattn/contra-ace) by Cattn does it from the first boss, 1:16 after power-on, by another glitch, and was published earlier on the same day.
+
+| claim | label | main limit |
+|---|---|---|
+| From power-on, a tool-assisted recording of two controllers alone takes the game from the first level, long before its boss, to its whole ending, with the last button in frame 3,486 (58.00 s), by making the game run the positions of its bullets as a program. | TESTED | It needs very exact timing: in Mesen it works from power-on in 1 of 7 start phases. A real console was not tried. With two players and the code for 30 lives. A few figures of level 1 stay in the pictures of the ending. Another kind of run than those that play the game through. |
+| We know of one earlier jump to the ending in this game, contra-ace by Cattn, and found no other. | search of 26 December 2026 | We have read its description and not played it. TASVideos, speedrun.com, tcrf.net and Bilibili were not searched directly. |
 
 ## Tempest
 

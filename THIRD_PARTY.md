@@ -51,6 +51,12 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons. The page names a few addresses and instructions. Two pictures, [super-c/text.png](super-c/text.png) and [super-c/credits.png](super-c/credits.png), were made with the running game; the license does not cover the game's graphics in them. Super C is a trademark of its owner. The name is used only to say what the result is about.
 
+## Contra
+
+**Read, not copied.** The [commented disassembly by vermiceli](https://github.com/vermiceli/nes-contra-us) helped us to read the game. The description of [contra-ace](https://github.com/Cattn/contra-ace) by Cattn, which jumps to the ending by another glitch, was read for the comparison, not by the agent that searched; nothing of it is used here. The buttons are our own; no run by others is in the recordings.
+
+**The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons. The page names a few addresses and instructions. The picture [contra/ending.png](contra/ending.png) was made with the running game; the license does not cover the game's graphics in it. Contra is a trademark of its owner. The name is used only to say what the result is about.
+
 ## Tempest
 
 **Read, not copied.** Atari's program text at [historicalsource/tempest](https://github.com/historicalsource/tempest), the [disassembly by tcottrill](https://github.com/tcottrill/Tempest-Full-Disassembly-and-C-Port), Rob Hogan's [TempestVsTempest](https://github.com/mwenge/TempestVsTempest) and the hardware description in MAME's sources helped us to understand the game and to write our emulator, which is not in this repository. The page names who found what about the bug.

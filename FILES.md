@@ -131,6 +131,17 @@ Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at t
 | super-c/text.png | 12163 | f544800b65fcf149a4d700dbc1869ac3b780a83a43203589eab9fcd959531288 | four pictures by BizHawk from text.bk2, frames 4,790, 5,070, 5,420 and 5,920; not needed for a replay |
 | super-c/credits.png | 12948 | d4f69aae37003152a8f7c2dcfa5528c1f4b0490b8683ff2fdb9a2e1629c16606 | four pictures by BizHawk from credits.bk2, frames 4,790, 4,794, 5,100 and 7,700; not needed for a replay |
 
+## Contra
+
+Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at the end; `mesen.sh` plays them in Mesen 2.1.1.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| contra/recordings/ending.bk2 | 5314 | 9e0d0b579d564f853441fb9c1ed24f2a657032bae97bcfdfc9d822d169ffe107 | from the first level to the ending; the last button is in frame 3,486; 10,987 frames |
+| contra/recordings/control-shot.bk2 | 5343 | 3baee2588aad74aa252ba06bbb4f5097433181dff53bddc645f6c6d2b6fda8c6 | a control: without B on controller 1 in frame 3,486, the last shot; no ending |
+| contra/recordings/control-byte.bk2 | 5356 | d4eb2f28968dee9cb1ffb3e8f4da046340ef62151dec450d6997980e1456e528 | a control: without B on controller 1 in frame 2,799, so that one of the five bytes is wrong; no ending |
+| contra/ending.png | 9217 | c45cf0084b8954bb54def70c037031ad3612b06f79f4cc9f0de85199af99fbbe | four pictures by BizHawk from ending.bk2, frames 2,626, 3,486, 3,800 and 5,000; not needed for a replay |
+
 ## Tempest
 
 The controls for MAME 0.289, set `tempest1`: plain text, packed with gzip, one line of two characters for each frame ([the format](tempest/README.md#see-it-yourself)).
