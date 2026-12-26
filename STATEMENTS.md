@@ -62,7 +62,7 @@ Played on the American version (NES), first revision, in BizHawk 2.11.1 and Mese
 | claim | label | main limit |
 |---|---|---|
 | From power-on, a tool-assisted recording of two controllers alone takes the game from stage 5 straight to its whole ending, with the last button in frame 9,377 (2:36.03), by making the game run the buttons as a program. That is 1:58.4 faster than the fastest tool-assisted run we know of, 4:34.431 by eien86, sharkface and Challenger, timed in the same way. | TESTED | It needs very exact timing: in Mesen it works from power-on in 1 of 7 start phases. A real console was not tried, and it may fail there. Frames 1 to 9,000 are from their run, and the crash was known before; ours are the last 377 frames and the way from the crash to the ending. It skips everything after stage 5, Dracula too. |
-| We found no earlier jump to the ending in a cartridge version of the game, and no faster tool-assisted run. | search of 26 December 2026 | TASVideos, speedrun.com, tcrf.net and Reddit were not searched directly. Code execution in the game is not new: SBDWolf started the credits that way in the Disk System version in 2024. |
+| We found no earlier jump to the ending in a cartridge version of the game, and no faster tool-assisted run. | search of 26 December 2026 | TASVideos, speedrun.com, tcrf.net and Reddit were not searched directly. Code execution in the game is not new: SBDWolf started the credits that way in the Disk System version in 2024, with a program in the save data whose last jump was made of held buttons. |
 
 ## Super C
 
