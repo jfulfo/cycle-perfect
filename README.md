@@ -63,6 +63,7 @@ It is an ordinary perfect game on one coin, without the bug above. It is not sho
 
 **On the NTSC cartridge no legal race is faster than 5.57 seconds, and 5.57 can be reached.** Status: PROVED (kernel only), for our model of the console. Legal means: neither a false start nor a blown engine. The limit was known before from calculations and searches by others.
 Another machine-checked proof of it, [maxproske/rattle-dragster](https://github.com/maxproske/rattle-dragster), appeared on 24 December 2026 (US time), before this page.
+A third, [Cesssna172/dragster-167](https://github.com/Cesssna172/dragster-167) (in Russian, 25 December 2026), proves the same limit by a short argument on paper and again in Lean 4, for a model of the game's rules; ours is about the machine code of the cartridge and is checked by Lean's kernel alone.
 
 [All about it](dragster/README.md) | [the paper, five pages](dragster/paper.pdf) | [the exact statement](dragster/Statement.lean)
 

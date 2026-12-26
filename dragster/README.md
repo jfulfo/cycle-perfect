@@ -100,3 +100,5 @@ by calculation and search:
 | the race that reaches 5.57 | on the model | on the model; a race with 5.57 was also played in MAME 0.289 |
 
 We see no point at which one of the two bounds assumes less than the other, but we compared texts, not proofs, and did not run it.
+
+**A third proof.** [Cesssna172/dragster-167](https://github.com/Cesssna172/dragster-167), in Russian, appeared on 25 December 2026. By its README it proves that 167 steps, shown as 5.57, are the minimum, in a model of the game's rules that was derived from the program. It does so twice: by inequalities on paper, without going through the states, and in Lean 4 by another method, with two checks that run through the compiler. One race was also compared with the machine code. An argument that a person can follow on paper is something that our proof does not have. Ours differs in two ways: its statement is about the cartridge's machine code itself, in a model of the console, and Lean's kernel alone checks it. We read the README, not the article or the proofs, and did not run it.
