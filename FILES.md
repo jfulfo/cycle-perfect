@@ -95,6 +95,20 @@ Inputs as plain files, two bytes for each picture from the end of the reset, pac
 | pac-man-board/recordings/control-3327880.inputs.gz | 24101 | c5d2ddf0d1eff0ba6d719b6d41f469b826ae11e7181e0f7c613e87b7c0c07867 | the control of A: coin five pictures later, 3,327,880 points |
 | pac-man-board/recordings/recording-b-3337680.inputs.gz | 24108 | 2f27b1fee617f5a867663f6c03123f302451226f0788e15bd60b16776d6f4095 | recording B, 3,337,680 points in the model if the tunnel byte is always 1B |
 
+## Super C
+
+Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at the end.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| super-c/recordings/credits.bk2 | 6464 | 9d6fba1783c6b72ef62b7e76736f8d6d3f9e4f139d99e80e4672e3564b4476d1 | the credits; the last button is in frame 4,799; 10,400 frames |
+| super-c/recordings/credits-control.bk2 | 6514 | 79d9a1f5463ee2e385d02a71b15de20e03955e371bbc362539910786fb307d53 | its control: without Right on controller 2 in frame 4,795; no credits |
+| super-c/recordings/text.bk2 | 7484 | 8b58b4fc72a1942e82d0b0c066f2b85266b431bf8d807c1b04a066108e65ccac | our program, then the credits; the last button is in frame 5,093; 11,200 frames |
+| super-c/recordings/text-control.bk2 | 7545 | ccaa85f23fccc5ebb04a988495b48a2f176f6ed8ae3c2b7347dc997f3ca2c3f6 | its control: other buttons on controller 1 in frame 5,087; the last line is NOT THE ENDING |
+| super-c/own-program.txt | 5203 | 8d848ffcdf5bf89c99c99b66f26a613d5e56b60d2b57a9e2de9a7824ea6e665c | the loader and our program with comments; not needed for a replay |
+| super-c/text.png | 11392 | 7299bdea32b83046e0260386e9407f24fa6ca40711d426dbe345e10fe3e1a4a1 | four pictures by BizHawk from text.bk2, frames 4,790, 5,050, 5,400 and 5,900; not needed for a replay |
+| super-c/credits.png | 13859 | 78a130d8e782e0c6d4d24b5e31c2fa70d8caa0fcfcd8100467d8a9a1a8ac05fe | four pictures by BizHawk from credits.bk2, frames 4,790, 4,793, 5,100 and 7,700; not needed for a replay |
+
 ## Tempest
 
 The controls for MAME 0.289, set `tempest1`: plain text, packed with gzip, one line of two characters for each frame ([the format](tempest/README.md#see-it-yourself)).

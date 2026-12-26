@@ -1,0 +1,116 @@
+What the two controllers type in the recording text.bk2, in the order in which it runs. Addresses and bytes in hexadecimal, 6502 instructions.
+All bytes here are ours. The addresses that they use belong to Super C (USA) and to the console.
+
+What they use of the game:
+  $F3, $F4   the buttons held on controller 1 and 2
+  $FCFC      reads the two controllers                 $E5D0   clears the work memory
+  $FE0E      starts the sound                          $E9E5   a player has beaten the game
+  $FCD9      the usual settings of the picture         $FB40   the end of the start-up code; from there the game waits for each new frame
+
+1. THE CIRCLE, closed in frame 4805. The buttons are the first two bytes; the jump behind them was put there by buttons, too.
+00F3  .. ..               the buttons held on controller 1 and 2, one instruction in each frame
+00F5  .. .. .. ..         the buttons newly pressed, and once more the buttons held
+00F9  4C F3 00  JMP $00F3       in frame 4965 changed to 4C A0 00, JMP $00A0: start the loader
+
+2. THE LOADER, 38 bytes, typed in frames 4808 to 4957, one byte in four frames. It takes two bytes from each frame.
+00A0  78        SEI             no interruptions from the cartridge
+00A1  A9 00     LDA #$00
+00A3  8D 00 20  STA $2000       none from the picture chip
+00A6  8D 15 40  STA $4015       sound off
+00A9  2C 02 20  BIT $2002       wait for the next frame
+00AC  10 FB     BPL $00A9
+00AE  20 FC FC  JSR $FCFC       let the game read the controllers
+00B1  A4 C6     LDY $C6         the place, counted from $0600; it begins at 0 (typed in frames 4960 and 4961)
+00B3  A5 F3     LDA $F3         controller 1 is one byte ...
+00B5  99 00 06  STA $0600,Y
+00B8  A5 F4     LDA $F4         ... controller 2 the next one
+00BA  99 01 06  STA $0601,Y
+00BD  E6 C6     INC $C6
+00BF  E6 C6     INC $C6
+00C1  D0 E6     BNE $00A9       until $06FF is full
+00C3  4C 02 06  JMP $0602       start our program
+
+3. OUR PROGRAM, 254 bytes, typed in frames 4967 to 5093, two bytes in each frame.
+0602  A2 FF     LDX #$FF        start with an empty stack
+0604  9A        TXS
+0605  E8        INX             X = 0
+0606  8E 01 20  STX $2001       picture off
+0609  8E 00 E0  STX $E000       the cartridge's timer off
+060C  8E 00 80  STX $8000       choose the pieces of graphics with the font: six numbers from $069E
+060F  BD 9E 06  LDA $069E,X
+0612  8D 01 80  STA $8001
+0615  E8        INX
+0616  E0 06     CPX #$06
+0618  D0 F2     BNE $060C
+061A  A9 20     LDA #$20        empty the picture memory
+061C  8D 06 20  STA $2006
+061F  A9 00     LDA #$00
+0621  8D 06 20  STA $2006
+0624  A2 04     LDX #$04
+0626  A8        TAY
+0627  8D 07 20  STA $2007
+062A  C8        INY
+062B  D0 FA     BNE $0627
+062D  CA        DEX
+062E  D0 F7     BNE $0627
+0630  A9 3F     LDA #$3F        two colours: black and white
+0632  8D 06 20  STA $2006
+0635  8E 06 20  STX $2006
+0638  A9 0F     LDA #$0F
+063A  8D 07 20  STA $2007
+063D  A9 30     LDA #$30
+063F  8D 07 20  STA $2007
+0642  BD B3 06  LDA $06B3,X     next line of the text: its place on the screen ...
+0645  F0 19     BEQ $0660       (a 0: no more lines)
+0647  8D 06 20  STA $2006
+064A  E8        INX
+064B  BD B3 06  LDA $06B3,X
+064E  8D 06 20  STA $2006
+0651  E8        INX
+0652  BD B3 06  LDA $06B3,X     ... and its letters, up to an FF
+0655  30 06     BMI $065D
+0657  8D 07 20  STA $2007
+065A  4C 51 06  JMP $0651
+065D  E8        INX
+065E  D0 E2     BNE $0642
+0660  2C 02 20  BIT $2002       wait for the next frame, then picture on, without figures
+0663  10 FB     BPL $0660
+0665  8D 05 20  STA $2005
+0668  8D 05 20  STA $2005
+066B  8D 00 20  STA $2000
+066E  AA        TAX
+066F  A9 0A     LDA #$0A
+0671  8D 01 20  STA $2001
+0674  A0 02     LDY #$02        let the text stand for about nine seconds
+0676  2C 02 20  BIT $2002
+0679  10 FB     BPL $0676
+067B  E8        INX
+067C  D0 F8     BNE $0676
+067E  88        DEY
+067F  D0 F5     BNE $0676
+0681  8C 01 20  STY $2001       picture off, and tidy up what the circle left behind
+0684  84 1C     STY $1C
+0686  84 F9     STY $F9
+0688  84 FA     STY $FA
+068A  84 FB     STY $FB
+068C  84 FC     STY $FC
+068E  84 FD     STY $FD
+0690  A2 0E     LDX #$0E        copy the last 15 bytes of the program to $0140, because the game's cleaning empties $0600
+0692  BD A4 06  LDA $06A4,X
+0695  9D 40 01  STA $0140,X
+0698  CA        DEX
+0699  10 F7     BPL $0692
+069B  4C 40 01  JMP $0140
+069E  40 6A 44 45 46 07         the six pieces of graphics
+
+06A4  20 D0 E5  JSR $E5D0       runs at $0140: only routines of the game from here on
+06A7  20 0E FE  JSR $FE0E
+06AA  20 E5 E9  JSR $E9E5
+06AD  20 D9 FC  JSR $FCD9
+06B0  4C 40 FB  JMP $FB40
+
+   The text: place, letters (0B is A, 0C is B and so on, 00 is a space), FF. The shapes of the letters are the game's own, the words are ours.
+06B3  21 42  1E 12 13 1D 00 1E 0F 22 1E 00 13 1D 00 18 19 1E 00 13 18 00 1D 1F 1A 0F 1C 00 0D  FF       THIS TEXT IS NOT IN SUPER C
+06D1  21 C3  1E 23 1A 0F 0E 00 21 13 1E 12 00 1E 21 19 00 0D 19 18 1E 1C 19 16 16 0F 1C 1D  FF          TYPED WITH TWO CONTROLLERS
+06EE  22 49  18 19 21 00 1E 12 0F 00 0F 18 0E 13 18 11  FF                                              NOW THE ENDING
+06FF  00                        no more lines

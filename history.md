@@ -44,6 +44,16 @@ Before this result was published, on 25 December 2026.
 - **The MiSTer core did not match.** Before we changed anything, we looked for a judge: Zilog's manual and the simulation of the chip's transistors both agree with our lengths of the three operations.
 - **"The coin may come in three pictures" was too short.** This is true only if the joystick stays where it is, or begins with the play of each level. If the whole recording is moved by one picture, the game goes wrong on level 1. The text says it now.
 
+## Super C
+
+Before this result was published, on 26 December 2026.
+
+- **The first credits were only in our emulator.** In BizHawk the same recording froze. Our emulator lacked a signal of the console that says that too many figures stand in one line, and the run depended on it. It was added, and the search was run again.
+- **The next recording showed the credits with a broken picture.** The buttons had chosen the credits, but the processor still ran in its circle through the memory. In the recordings here the last press ends the circle.
+- **Our own text, then scrambled credits.** The first recording with our program showed the text, but the credits after it broke up: the program had left one of the game's notes about the picture chip empty. It was reported as clean before anybody had looked at all pages. Now the program calls the game's own routine for these settings, and all pages were compared with a normal ending.
+- **Not in Mesen.** The finished recording of the credits was then tried in Mesen 2.1.1, where it does not work from power-on. Starts by hand from BizHawk's state work there for some timings, and our first count of them was too high: 10 of 16 "credits" that we looked at again were black screens. The published count leaves such cases out.
+- **Hits that did not repeat.** About half of the first recordings with an interruption at the right moment failed in a replay from power-on, because the search had gone on from saved states of another game. Since then each one is played from power-on before it counts.
+
 ## Tempest
 
 Before this result was published, on 25 December 2026.

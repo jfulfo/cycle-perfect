@@ -7,7 +7,7 @@ State of 26 December 2026. Everything here was made by AI agents (Claude). No co
 A recording is a fixed list of inputs. Played from power-on in the emulator version that its page names, with nothing else touching the controls, it gives the same result each time. These recordings were replayed whole, from power-on, by at least one agent that had not made them:
 
 - in stock MAME 0.289: the Pac-Man game with 3,379,260 points, the one with 3,337,380 points and the perfect game in 3:08:31; both Tempest recordings with our text; the Donkey Kong game with 3,002,800 points and the one with seven rivets on 22-6; Pole Position
-- in BizHawk 2.11.1: Punch-Out!!
+- in BizHawk 2.11.1: Punch-Out!!; both Super C recordings
 
 Other people wrote these emulators. The pages say who played what, controls and smaller games included. What each status word means:
 
@@ -54,6 +54,16 @@ Played on the same program, at the factory setting with 3 lives, in our model of
 |---|---|---|
 | In our model of the board a tool-assisted game with one coin, the start button and the joystick scores 3,337,680 points, 4,320 above the perfect score of 3,333,360, by one wrong addition on level 9. | TESTED | In our model only: not in stock MAME, and nobody has tried it on a real board. It fails if a read at an address without memory gives the value 1B even once in the 115 such reads before the wrong addition; the diagram does not say what comes back. Read from Midway's diagram; Namco's own chip and boards were not studied. |
 | If that read always gives 1B, a second tool-assisted recording scores the same in the model. | TESTED | In our model only. Nine films of machines agree with "never 1B" and not with "always 1B". |
+
+## Super C
+
+Played on the American version (NES) in BizHawk 2.11.1.
+
+| claim | label | main limit |
+|---|---|---|
+| From power-on, a tool-assisted recording of two controllers alone takes the game from level 1 to its full credits, with the last button in frame 4,799 (1:19.85), by making the game run the buttons as a program. | TESTED | In BizHawk. The recording depends on exact timing: in Mesen 2.1.1 it does not work from power-on. A real console was not tried, and it may fail there. With the code for 10 lives and opposite directions pressed at once. Soldiers and shots of the level stay frozen on the screen during the credits. Another kind of run than those that play the game through. |
+| In a second one the buttons type a program that is not in the game, 254 bytes, with the last button in frame 5,093 (1:24.74). It writes THIS TEXT IS NOT IN SUPER C / TYPED WITH TWO CONTROLLERS / NOW THE ENDING on the screen and then starts the full credits. | TESTED | Also in BizHawk and with the same limits, but not tried in Mesen; these credits have a clean picture. |
+| We found no earlier jump to the credits or code execution in this game. | search of 26 December 2026 | TASVideos, speedrun.com, tcrf.net and Reddit were not searched directly. Running controller input as code is a known technique in other games. |
 
 ## Tempest
 
