@@ -5,8 +5,8 @@
 here=$(cd "$(dirname "$0")" && pwd); mode=$1; new=$2; n=${3:-credits}
 case $mode in check|watch) ;; *) sed -n 2,4p "$0"; exit 1 ;; esac
 case $n in
-  credits|credits-control) shots="4790 4793 5100 7700" ;;
-  text|text-control) shots="4790 5050 5400 5900 9000" ;;
+  credits|credits-control) shots="4790 4794 5100 7700" ;;
+  text|text-control) shots="4790 5070 5420 5920 9000" ;;
   *) echo "credits, text, credits-control or text-control"; exit 1 ;;
 esac
 [ -n "$BIZHAWK" ] && [ -n "$ROM" ] || { echo "set BIZHAWK and ROM"; exit 1; }

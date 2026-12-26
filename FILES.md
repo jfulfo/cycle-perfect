@@ -111,13 +111,13 @@ Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at t
 
 | file | bytes | SHA-256 | what |
 |---|---:|---|---|
-| super-c/recordings/credits.bk2 | 6464 | 9d6fba1783c6b72ef62b7e76736f8d6d3f9e4f139d99e80e4672e3564b4476d1 | the credits; the last button is in frame 4,799; 10,400 frames |
-| super-c/recordings/credits-control.bk2 | 6514 | 79d9a1f5463ee2e385d02a71b15de20e03955e371bbc362539910786fb307d53 | its control: without Right on controller 2 in frame 4,795; no credits |
-| super-c/recordings/text.bk2 | 7484 | 8b58b4fc72a1942e82d0b0c066f2b85266b431bf8d807c1b04a066108e65ccac | our program, then the credits; the last button is in frame 5,093; 11,200 frames |
-| super-c/recordings/text-control.bk2 | 7545 | ccaa85f23fccc5ebb04a988495b48a2f176f6ed8ae3c2b7347dc997f3ca2c3f6 | its control: other buttons on controller 1 in frame 5,087; the last line is NOT THE ENDING |
-| super-c/own-program.txt | 5203 | 8d848ffcdf5bf89c99c99b66f26a613d5e56b60d2b57a9e2de9a7824ea6e665c | the loader and our program with comments; not needed for a replay |
-| super-c/text.png | 11392 | 7299bdea32b83046e0260386e9407f24fa6ca40711d426dbe345e10fe3e1a4a1 | four pictures by BizHawk from text.bk2, frames 4,790, 5,050, 5,400 and 5,900; not needed for a replay |
-| super-c/credits.png | 13859 | 78a130d8e782e0c6d4d24b5e31c2fa70d8caa0fcfcd8100467d8a9a1a8ac05fe | four pictures by BizHawk from credits.bk2, frames 4,790, 4,793, 5,100 and 7,700; not needed for a replay |
+| super-c/recordings/credits.bk2 | 4589 | b40e86490aa0f719120ac89d81c7a78a640fe1be786ab4bad93d86c31a9a7679 | the credits; the last button is in frame 4,802; 10,400 frames |
+| super-c/recordings/credits-control.bk2 | 4642 | af84d8a3f6c0e970acffe8aa5a123ccddc63dff8a0459d0381809972feaa907c | its control: without Select on controller 2 in frame 4,799; no credits |
+| super-c/recordings/text.bk2 | 5636 | 6493aa834d65742c22cd6a4cfb13d8f159796947ac30a11056fe27522e91677e | our program, then the credits; the last button is in frame 5,113; 10,400 frames |
+| super-c/recordings/text-control.bk2 | 5700 | 1ebcce015dfe01b5b4a9874aa9690e6c656a8941404f8f60f765e257ed8ba87d | its control: Left as well on controller 2 in frame 5,089; SUPER E in place of SUPER C |
+| super-c/own-program.txt | 5203 | 94301e0655eb586931654a4bdddab946f932bd8eaaaa0416734c6d029e9bda13 | the loader and our program with comments; not needed for a replay |
+| super-c/text.png | 12163 | f544800b65fcf149a4d700dbc1869ac3b780a83a43203589eab9fcd959531288 | four pictures by BizHawk from text.bk2, frames 4,790, 5,070, 5,420 and 5,920; not needed for a replay |
+| super-c/credits.png | 12948 | d4f69aae37003152a8f7c2dcfa5528c1f4b0490b8683ff2fdb9a2e1629c16606 | four pictures by BizHawk from credits.bk2, frames 4,790, 4,794, 5,100 and 7,700; not needed for a replay |
 
 ## Tempest
 

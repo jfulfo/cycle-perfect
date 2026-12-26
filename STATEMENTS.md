@@ -66,12 +66,12 @@ Played on the American version (NES), first revision, in BizHawk 2.11.1 and Mese
 
 ## Super C
 
-Played on the American version (NES) in BizHawk 2.11.1.
+Played on the American version (NES) in BizHawk 2.11.1 and Mesen 2.1.1.
 
 | claim | label | main limit |
 |---|---|---|
-| From power-on, a tool-assisted recording of two controllers alone takes the game from level 1 to its full credits, with the last button in frame 4,799 (1:19.85), by making the game run the buttons as a program. | TESTED | In BizHawk. The recording depends on exact timing: in Mesen 2.1.1 it does not work from power-on. A real console was not tried, and it may fail there. With the code for 10 lives and opposite directions pressed at once. Soldiers and shots of the level stay frozen on the screen during the credits. Another kind of run than those that play the game through. |
-| In a second one the buttons type a program that is not in the game, 254 bytes, with the last button in frame 5,093 (1:24.74). It writes THIS TEXT IS NOT IN SUPER C / TYPED WITH TWO CONTROLLERS / NOW THE ENDING on the screen and then starts the full credits. | TESTED | Also in BizHawk and with the same limits, but not tried in Mesen; these credits have a clean picture. |
+| From power-on, a tool-assisted recording of two controllers alone takes the game from level 1 to its full credits, with the last button in frame 4,802 (1:19.90), by making the game run the buttons as a program. | TESTED | It needs very exact timing: in Mesen it works from power-on in 2 of 7 start phases. A real console was not tried, and it may fail there. With the code for 10 lives and opposite directions pressed at once. Another kind of run than those that play the game through. |
+| In a second one the buttons type a program that is not in the game, 254 bytes, with the last button in frame 5,113 (1:25.08). It writes THIS TEXT IS NOT IN SUPER C / TYPED WITH TWO CONTROLLERS / NOW THE ENDING on the screen and then starts the full credits. | TESTED | The same limits as for the credits. |
 | We found no earlier jump to the credits or code execution in this game. | search of 26 December 2026 | TASVideos, speedrun.com, tcrf.net and Reddit were not searched directly. Running controller input as code is a known technique in other games. |
 
 ## Tempest

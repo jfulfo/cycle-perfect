@@ -6,9 +6,9 @@ local text = name:sub(1, 4) == "text"
 local ours = { [10] = "THIS TEXT IS NOT IN SUPER C", [14] = "TYPED WITH TWO CONTROLLERS", [18] = "NOW THE ENDING" }
 -- the text of the credits: a check sum of the picture memory at five moments, the same five in both recordings
 local pages = { "F5266B9E5EAD2B1F", "1656934709C8791C", "69312F5F6C164E89", "934B5876468655F4", "C1C9CC9D133E9DB3" }
-local when = text and { 6060, 6760, 7460, 7960, 11000 } or { 5200, 5900, 6600, 7100, 10300 }
+local when = text and { 6080, 6780, 7480, 7980, 10380 } or { 5203, 5903, 6603, 7103, 10303 }
 local want = {}; for i, f in ipairs(when) do want[f] = pages[i] end
-local begin, last = text and 5653 or 4796, text and 11010 or 10310
+local begin, last = text and 5673 or 4799, text and 10390 or 10313
 local rb = mainmemory.readbyte
 local log = io.open(out .. "/result.txt", "w")
 local function say(s) log:write(s .. "\n"); log:flush() end
@@ -27,13 +27,13 @@ while true do
   local f = emu.framecount()
   if mode == "watch" and f == from then client.speedmode(100) end
   if mode == "check" then
-    if not text and f >= 4792 and f <= 4799 then
+    if not text and f >= 4792 and f <= 4802 then
       local b = string.format("%02X %02X %02X %02X", rb(0xF1), rb(0xF2), rb(0xF3), rb(0xF4))
       if b ~= bytes then say("frame " .. f .. ": the buttons in the memory are " .. b); bytes = b end
     end
     if text and step == 0 and rb(0xF9) == 0x4C and rb(0xFA) == 0xF3 and rb(0xFB) == 0 then step = 1; say("frame " .. f .. ": the circle is closed, only the buttons run") end
     if text and step == 1 and rb(0xFA) == 0xA0 then step = 2; say("frame " .. f .. ": the loader starts") end
-    if text and (f == 5110 or f == 5640) then
+    if text and (f == 5130 or f == 5660) then
       for _, r in ipairs({ 10, 14, 18 }) do
         local s = line(r); if s == ours[r] then right = right + 1 end
         say("frame " .. f .. ": the screen says " .. s)

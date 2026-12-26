@@ -50,7 +50,7 @@ Ours is the way on from there: in stage 5 the game loses its place, runs the but
 
 ![Four pictures: level 1 with two players and a wall cannon; the same place, frozen, with broken figures; a black screen with THIS TEXT IS NOT IN SUPER C, TYPED WITH TWO CONTROLLERS, NOW THE ENDING; the credits with the word STAFF](super-c/text.png)
 
-**From power-on, two controllers alone take Super C from level 1 to its full credits; the last button is pressed after 1 minute and 19.85 seconds. In a second recording the buttons type a program that is not in the game; it writes these three lines and then starts the credits.** Status: TESTED, in BizHawk 2.11.1; in Mesen 2.1.1 the recording of the credits does not work from power-on. A player dies at the worst possible moment, the game loses its place, and it runs the buttons of the controllers as a program.
+**From power-on, two controllers alone take Super C from level 1 to its full credits; the last button is pressed after 1 minute and 19.90 seconds. In a second recording the buttons type a program that is not in the game; it writes these three lines and then starts the credits.** Status: TESTED, both in BizHawk 2.11.1 and Mesen 2.1.1; they need very exact timing, and in Mesen they work in 2 of 7 start phases. A player dies at the worst possible moment, the game loses its place, and it runs the buttons of the controllers as a program.
 The fastest tool-assisted runs that we know of play the game through, in 11:18.716 with two players (zyr2288 and aiqiyou) and 11:50.397 with one (Xipo, feos and Koh1fds); this is another kind of run. It uses the code for 10 lives and presses opposite directions at once.
 
 [All about it](super-c/README.md) | [our program](super-c/own-program.txt) | [the recordings](super-c/recordings)

@@ -7,12 +7,12 @@ What they use of the game:
   $FE0E      starts the sound                          $E9E5   a player has beaten the game
   $FCD9      the usual settings of the picture         $FB40   the end of the start-up code; from there the game waits for each new frame
 
-1. THE CIRCLE, closed in frame 4805. The buttons are the first two bytes; the jump behind them was put there by buttons, too.
+1. THE CIRCLE, closed in frame 4825. The buttons are the first two bytes; the jump behind them was put there by buttons, too.
 00F3  .. ..               the buttons held on controller 1 and 2, one instruction in each frame
 00F5  .. .. .. ..         the buttons newly pressed, and once more the buttons held
-00F9  4C F3 00  JMP $00F3       in frame 4965 changed to 4C A0 00, JMP $00A0: start the loader
+00F9  4C F3 00  JMP $00F3       in frame 4985 changed to 4C A0 00, JMP $00A0: start the loader
 
-2. THE LOADER, 38 bytes, typed in frames 4808 to 4957, one byte in four frames. It takes two bytes from each frame.
+2. THE LOADER, 38 bytes, typed in frames 4828 to 4977, one byte in four frames. It takes two bytes from each frame.
 00A0  78        SEI             no interruptions from the cartridge
 00A1  A9 00     LDA #$00
 00A3  8D 00 20  STA $2000       none from the picture chip
@@ -20,7 +20,7 @@ What they use of the game:
 00A9  2C 02 20  BIT $2002       wait for the next frame
 00AC  10 FB     BPL $00A9
 00AE  20 FC FC  JSR $FCFC       let the game read the controllers
-00B1  A4 C6     LDY $C6         the place, counted from $0600; it begins at 0 (typed in frames 4960 and 4961)
+00B1  A4 C6     LDY $C6         the place, counted from $0600; it begins at 0 (typed in frames 4980 and 4981)
 00B3  A5 F3     LDA $F3         controller 1 is one byte ...
 00B5  99 00 06  STA $0600,Y
 00B8  A5 F4     LDA $F4         ... controller 2 the next one
@@ -30,7 +30,7 @@ What they use of the game:
 00C1  D0 E6     BNE $00A9       until $06FF is full
 00C3  4C 02 06  JMP $0602       start our program
 
-3. OUR PROGRAM, 254 bytes, typed in frames 4967 to 5093, two bytes in each frame.
+3. OUR PROGRAM, 254 bytes, typed in frames 4987 to 5113, two bytes in each frame.
 0602  A2 FF     LDX #$FF        start with an empty stack
 0604  9A        TXS
 0605  E8        INX             X = 0

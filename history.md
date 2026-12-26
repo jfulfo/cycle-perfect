@@ -54,13 +54,14 @@ Before this result was published, on 26 December 2026.
 
 ## Super C
 
-Before this result was published, on 26 December 2026.
+Before this result was published, on 26 December 2026, except the last line.
 
 - **The first credits were only in our emulator.** In BizHawk the same recording froze. Our emulator lacked a signal of the console that says that too many figures stand in one line, and the run depended on it. It was added, and the search was run again.
 - **The next recording showed the credits with a broken picture.** The buttons had chosen the credits, but the processor still ran in its circle through the memory. In the recordings here the last press ends the circle.
 - **Our own text, then scrambled credits.** The first recording with our program showed the text, but the credits after it broke up: the program had left one of the game's notes about the picture chip empty. It was reported as clean before anybody had looked at all pages. Now the program calls the game's own routine for these settings, and all pages were compared with a normal ending.
-- **Not in Mesen.** The finished recording of the credits was then tried in Mesen 2.1.1, where it does not work from power-on. Starts by hand from BizHawk's state work there for some timings, and our first count of them was too high: 10 of 16 "credits" that we looked at again were black screens. The published count leaves such cases out.
+- **Not in Mesen.** The first finished recording of the credits was then tried in Mesen 2.1.1, where it does not work from power-on. Starts by hand from BizHawk's state work there for some timings, and our first count of them was too high: 10 of 16 "credits" that we looked at again were black screens.
 - **Hits that did not repeat.** About half of the first recordings with an interruption at the right moment failed in a replay from power-on, because the search had gone on from saved states of another game. Since then each one is played from power-on before it counts.
+- **The first public recordings were made for BizHawk alone, the new ones work in Mesen too.** The game reads the controllers twice and drops the buttons if the two readings differ. That happens when a piece of a drum sample is fetched at the same moment, and BizHawk and Mesen differ by about two processor cycles in one such fetch. The first recording of the credits, with the last button in frame 4,799, counted on such dropped buttons; the first one of the text, with the last button in frame 5,093, was not tried in Mesen. The new ones are 3 and 20 frames longer. They were made with both timings side by side, and no button changes at a reading while a sample plays. The new credits have no frozen soldiers and shots on the screen any more; that was luck, not design. The first recordings stay in the git history, in commit c379f60.
 
 ## Tempest
 
