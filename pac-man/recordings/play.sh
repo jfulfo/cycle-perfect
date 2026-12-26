@@ -19,7 +19,7 @@
 #   perfect  a perfect game, 3,333,360 points
 #   second         another whole game, 3,335,360 points, coin 12 s after power-on; one wrong addition, on level 8
 #   secondcontrol  the same game with the coin 18 frames later, 3,325,560 points, no wrong addition
-# watch runs through the time before the coin as fast as the PC can.
+# watch runs through the time before the coin as fast as the PC can. The games on one coin take no keyboard or joystick then, so that no key can disturb them: close the window with its X.
 #   MAME=/path/to/mame ROMS=/folder/with/pacman.zip sh play.sh watch  full|one|gain|loss NEWFOLDER   in a window, at normal speed
 #   MAME=...           ROMS=...                     sh play.sh fast   full|one|gain|loss NEWFOLDER   no window, no script; leaves a picture of the end in snap/
 #   MAME=...           ROMS=...                     sh play.sh report full|one|gain|loss NEWFOLDER   no window; scores.lua lists every change of the score
@@ -86,7 +86,7 @@ set -- pacman -noreadconfig -rompath "$ROMS" -input_directory inp -cfg_directory
   -state_directory sta -homepath . -skip_gameinfo
 if [ -n "$plain" ]; then
   export INPUTS="inp/$rec.inputs" VARIANT= FROM=$from
-  if [ $mode = watch ]; then export FASTUNTIL=$((from - 300)); exec "$MAME" "$@" -window $script; fi
+  if [ $mode = watch ]; then export FASTUNTIL=$((from - 300)); exec "$MAME" "$@" -window -keyboardprovider none -mouseprovider none -joystickprovider none -lightgunprovider none $script; fi
   "$MAME" "$@" $quiet $script; mode=done
 fi
 case $mode in
