@@ -7,6 +7,8 @@ The first version of this page, on 24 December 2026, had 3,337,960 with one wron
 
 ![The nine wrong additions, on levels 9, 12 and 13 once each and on levels 14, 16 and 18 twice each: each time Pac-Man eats an energizer and a ghost, and the score goes up by 10,050 instead of 250](score-jump.gif)
 
+**A level that a person could play:** [another tool-assisted game, 3,337,380 points](../pac-man-joystick/README.md), gets the wrong addition on a route with only one push that is exact to one frame. There is a practice kit for it.
+
 Another tool-assisted game on one coin scores 3,335,360. It also has only one wrong addition, but that comes after 12 minutes, so it is the one to watch. [The paper](paper.pdf) explains the error step by step.
 
 ## See it yourself in 12 minutes
@@ -27,8 +29,8 @@ With the same joystick moves we tried 43 times for the coin: the one in the movi
 
 **When the same fault comes at another score, it costs points:** unless the score is just below a multiple of 10,000, the ghost's 200 points are lost and nothing is gained.
 
-**We think that no person can play these movies.** For the game with 3,335,360 points we measured it. Up to the wrong addition it needs 2,186 pushes of the joystick, and 1,748 of them have to come in one exact frame. With only the pushes of level 8 shifted at random by up to one frame, no try gave the wrong addition: 0 of 822. Even with every push
-of level 8 inside its own window, so that the path stays the same, it came in only 118 of 164 tries. For the other games on one coin the joystick was not measured; they were made in the same way. Whether there is a pattern that a person could play is not known. All these tests were made in our own emulator, without wait states, not in MAME.
+**We think that no person can play the movies in this folder.** For the game with 3,335,360 points we measured it. Up to the wrong addition it needs 2,186 pushes of the joystick, and 1,748 of them have to come in one exact frame. With only the pushes of level 8 shifted at random by up to one frame, no try gave the wrong addition: 0 of 822. Even with every push
+of level 8 inside its own window, so that the path stays the same, it came in only 118 of 164 tries. For the other games on one coin the joystick was not measured; they were made in the same way. A route that a person could play was found later, for level 9; [it has its own folder](../pac-man-joystick/README.md). All these tests were made in our own emulator, without wait states, not in MAME.
 
 ## The scores
 

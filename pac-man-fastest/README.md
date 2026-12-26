@@ -44,7 +44,7 @@ Frames are counted from the moment play begins on the level. The time until the 
 
 ## What this is not
 
-- **No human record and no leaderboard entry.** A program chose the joystick moves, frame by frame. We think that no person could play them.
+- **No human record and no leaderboard entry.** A program chose the joystick moves, frame by frame. We think that no person could play this game.
 - **Not shown to be the shortest possible.** Several of the levels 1 to 16, and level 256, were still getting faster when we stopped the search. So a faster game can very probably be made.
 - **Not tried on a real machine.**
 - No person has checked this result so far.

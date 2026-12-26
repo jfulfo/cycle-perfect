@@ -16,6 +16,10 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **The game.** No ROM, disassembly, memory dump or picture is included. The recording is a list of coin, button and joystick inputs.
 
+## Pac-Man, a level that a person could play
+
+**The game.** No ROM, disassembly, memory dump, saved state or picture of the game is included. The recordings are lists of coin, button and joystick inputs. The walls in the two drawings are our own plain lines. The practice kit saves MAME's states on the PC of the reader only.
+
 ## Dragster
 
 **The rules of Dragster**, from [c0ntracode/dragster-breakdown](https://github.com/c0ntracode/dragster-breakdown), MIT licence. `dragster/Dragster/Rules.lean` is a transcription into Lean of that project's

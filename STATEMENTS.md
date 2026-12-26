@@ -26,6 +26,15 @@ Played on the same program (MAME set `pacman`), without the bug.
 | A tool-assisted perfect game, 3,333,360 points on one coin, takes 3:08:31.4 from the start button to the last dot, the fastest perfect game we know of. | TESTED | In stock MAME 0.289 only; no real machine. Made by a search program: no human record. The fastest one by a person that we know of is David Race's 3:28:49 of 2013. Not shown to be the shortest possible; a faster game can very probably be made. |
 | We found no earlier complete tool-assisted perfect game with a time. | search of 25 December 2026 | Parts of one existed before: levels 1 to 21 (2023) and single boards of level 21. |
 
+## Pac-Man, a level that a person could play
+
+Played on the same program (MAME set `pacman`), with the bug, at the factory setting with 3 lives.
+
+| claim | label | main limit |
+|---|---|---|
+| A tool-assisted game with one coin before the game, the start button and the joystick scores 3,337,380, beating the record score of 3,333,360 by 4,020, by one wrong addition on level 9. | TESTED | In stock MAME 0.289 only; not seen on a real machine. No person has done it, and the levels around level 9 are machine play in the recording. |
+| On its level 9 one push of the joystick is exact to one frame; the other 83 have 9 frames or more. With all of them right the wrong addition came in 699 of 4,200 simulated plays. | TESTED | In our own emulator, with every push at a random moment in its window. A person's chance, 1 in 30 to 1 in 60 for each game, is an estimate. |
+
 ## Dragster
 
 | claim | label | main limit |

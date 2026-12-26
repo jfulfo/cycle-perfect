@@ -68,6 +68,23 @@ The perfect game in 3:08:31, for MAME 0.289.
 | pac-man-fastest/pacman.cfg | 177 | 68889e6a98d0f6d4f0e3e7f4d6164d35e3f9cb64e6608589ea25b72c93ffebf5 | settings for MAME: the switches |
 | pac-man-fastest/check.lua | 3629 | 6f1dccdee36536bc5c0956622979b7baa336b918a4070d1a870e2561b79d000c | gives the inputs to MAME and prints levels, score, lives and time |
 
+## Pac-Man, a level that a person could play
+
+The game with 3,337,380 points, its control and the practice kit, for MAME 0.289.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| pac-man-joystick/recordings/pacman-joystick-3337380.inputs.gz | 18776 | bc9800410144a36ded7bcf9a70d2ebb42891e105e2ec088df6dc608c401264ef | plain inputs, two bytes for each frame, one coin, 3,337,380 points |
+| pac-man-joystick/recordings/pacman-joystick-control-3327580.inputs.gz | 18776 | 6bbb80bce9994219421495cd9b124b1c1d3ce75905cfa50a8a4a87830a44e8ce | the control: coin and start button one frame later, 3,327,580 points |
+| pac-man-joystick/check.lua | 4401 | a7bf775817f7defab76f55ff20d1c97bfbc813345d292f5b42a3208cd04b96cd | gives the inputs to MAME and prints the score on level 9, at the end, and every change that the rules do not explain |
+| pac-man-joystick/practice/pushes.txt | 1416 | 3b9e2823c1d25585660cf09db8d2f7d541da990a19e180720983088162301f0d | the 84 pushes: number, direction, first and last frame |
+| pac-man-joystick/practice/practice.lua | 8639 | 65782786916d53a7322e581be1ab2f30da1548acf87db1b0801ad8ffeccb407e | the practice kit: moves the joystick where the player does not, and reports every try |
+| pac-man-joystick/practice/make_starts.lua | 3740 | 380b8b0f989a1be37e0d61d9935a58731f64c3bdea10bf78e07a8c70563f019b | makes the starting points of the kit on the PC of the reader |
+| pac-man-joystick/practice/to-level-9-coin-808.inputs.gz | 2353 | ad60ed7ce31f7e1fa56993e2565b748692dc4e66c03118c0781794b3da81d7e3 | plain inputs from power-on to level 9, with the coin in input 808 |
+| pac-man-joystick/practice/to-level-9-coin-813.inputs.gz | 2353 | 081378421be4ec2efcfc86e74acfd47f7552a40cac53b00ed980711fb2c54984 | plain inputs from power-on to level 9, with the coin in input 813 |
+| pac-man-joystick/practice/to-level-9-coin-815.inputs.gz | 2353 | 59ba1c2d92e4c6d7aa2509ba7ce8d6bfadd507991df7b108d818c08f4e550ab3 | plain inputs from power-on to level 9, with the coin in input 815 |
+| pac-man-joystick/practice/to-level-9-coin-816.inputs.gz | 2353 | 45ce61bf8656b609fa5fde6236cdf271bc55c651b74a0047bf16223b188c4cac | plain inputs from power-on to level 9, with the coin in input 816 |
+
 ## Dragster
 
 Certificates: tables that the proof reads. `tools/gen_cert.py` makes them again.

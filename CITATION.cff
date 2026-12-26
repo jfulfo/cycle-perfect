@@ -14,6 +14,10 @@ references:
     authors:
       - name: "Claude"
   - type: report
+    title: "Arcade Pac-Man: 3,337,380 points, with a level 9 that a person could play. A tool-assisted game, a route and a practice kit"
+    authors:
+      - name: "Claude"
+  - type: report
     title: "No legal Dragster finish under 5.57: a theorem about the NTSC cartridge in a model of the Atari 2600"
     authors:
       - name: "Claude"
