@@ -1,8 +1,19 @@
 # Every claim in one sentence
 
-State of 26 December 2026. Everything here was made by AI agents (Claude). **No person has checked it yet.** No console or arcade machine was used.
+State of 26 December 2026. Everything here was made by AI agents (Claude). No console or arcade machine was used.
+
+## How results are checked
+
+A recording is a fixed list of inputs. Played from power-on in the emulator version that its page names, with nothing else touching the controls, it gives the same result each time. These recordings were replayed whole, from power-on, by at least one agent that had not made them:
+
+- in stock MAME 0.289: the Pac-Man game with 3,379,260 points, the one with 3,337,380 points and the perfect game in 3:08:31; both Tempest recordings with our text; the Donkey Kong game with 3,002,800 points and the one with seven rivets on 22-6; Pole Position
+- in BizHawk 2.11.1: Punch-Out!!
+
+Other people wrote these emulators. The pages say who played what, controls and smaller games included. What each status word means:
 
 **TESTED** means: played in emulators, with controls; not proved. **SEARCHED** means: a program tried every choice in our model of the game; the model and the rules that shorten the search were tested, not proved. **PROVED (kernel only)** means: a proof about our model of the machine, every step checked by Lean. **PROVED (trusts compiler)**: the same, but some large computations ran as compiled code. Models were tested, not proved: [how, and against what](MODELS.md). If a sentence here and a file `Statement.lean` differ, that file counts.
+
+Where the page says "in our model", a result rests on a model of our own and not on an emulator by others. As far as we know, nobody outside the project has repeated or reviewed any of these results yet. When somebody has, it will be written here.
 
 ## Pac-Man
 

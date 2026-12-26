@@ -36,6 +36,7 @@ The [paper](paper.pdf) explains the rest in seven pages.
 - Sound is not modelled. The proof includes that the program never reads a sound register in these runs.
 - "Game over", "paused" and "rows completed" are three bytes of the game's RAM. What they mean was observed, not proved.
 - The movie **alone** does not work in SameBoy as shipped, whose boot program hands over at another moment (game over at frame 759). With the two resets for that start it does.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Check it
 

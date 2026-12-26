@@ -145,6 +145,7 @@ script and in empty folders: the same rivets and the same end. So did the copy i
   emulator or a real board may give other enemies, and then a fixed list of inputs fails. Nothing was tried on a real board.
 - Seven rivets do not complete the screen.
 - "New" below means that our searches on 24 December 2026 found nothing earlier. One topic of the Donkey Kong Forum could not be read.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Earlier work
 

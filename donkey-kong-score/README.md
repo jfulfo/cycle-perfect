@@ -13,7 +13,7 @@ The first version of this page, earlier on 25 December 2026, had 2,030,800 point
 - **A program picked every input, frame by frame**, so the score cannot be compared with one made by hand. The best of those that we know of is 1,272,800, by Robbie Lakeman in 2021.
 - **It is a recording for MAME.** The timing of a real board may differ a little, and then a fixed list of inputs soon stops working.
 - **It does not repeat exactly.** Each stretch was found by a search. The time counters that we know of start again instead of running out, nine times in this game, and we see no reason why it should have to stop; a proof for MAME we do not have.
-- No person has checked this result so far.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## How it works
 

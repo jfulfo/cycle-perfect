@@ -44,6 +44,7 @@ coasts through the last barn, as it does in the published run. No single movie h
 - It says that every run that has taken all frames of `igt912` or `short913` is finished. That there is such a run was shown by carrying it out, not by a theorem. The theorems `machine_runs` and
   `boot_runs` do say that the program never gets stuck on the way.
 - With Reset in frame 0, which some emulators accept, everything shifts by one frame. BizHawk 2.11.1 does not read the keys of frame 0 for this game.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Check it
 

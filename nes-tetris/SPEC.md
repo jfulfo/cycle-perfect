@@ -111,7 +111,7 @@ console that it stands for does too. The game never uses the 171 bytes $755 to $
 **With the mark in place** nothing is proved. Tested with the rule 0 movie and three kinds of remaining RAM (00, FF, one random fill), 300,000 pictures each: play begins at the same picture,
 board and pieces are never different, no game over; but the kept high scores differ to the end, so the complete state is not the same.
 
-## Outside check
+## Comparison with emulators by others
 
 **Rule 0, Mesen 2.1.1.** `tests/Trace.lean` runs the definition itself (not the fast runner) and writes for each NMI: CPU cycle, interrupted address,
 stack pointer, and a hash of all RAM. A script writes the same from Mesen 2.1.1, playing the same movie without help from power-on.

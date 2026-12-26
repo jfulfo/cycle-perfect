@@ -19,7 +19,7 @@ This repository holds results about old video games: recordings of button presse
 - **Give the status word as it stands:** TESTED, SEARCHED, PROVED (kernel only) or PROVED (trusts compiler). They mean different things; [STATEMENTS.md](STATEMENTS.md) explains them. Do not call a TESTED or SEARCHED result proved.
 - **Say "tool-assisted".** A program chose the inputs. No score or time here is a human record.
 - **Say where it runs.** Most games were played in MAME or BizHawk. The proofs, Donkey Kong "for ever" and the Pac-Man game for a real board (`pac-man-board`) are about our models. Nothing here was run on a console or an arcade machine.
-- **Say that no person has checked it yet**, unless [STATEMENTS.md](STATEMENTS.md) says otherwise by now.
+- **Say how it was checked.** [STATEMENTS.md](STATEMENTS.md#how-results-are-checked) has the exact words, for the replays by a second agent and for checks from outside the project. Do not make more or less of it.
 - **Name the people whose ideas and work it stands on.** Each folder lists them.
 - Take numbers from the files, not from memory. If you ran something yourself, say what you ran and what it printed.
 

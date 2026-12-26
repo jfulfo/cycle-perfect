@@ -34,7 +34,7 @@ The scores by hand are as we read them in forum posts. The game settings here ar
 - **Not shown to be the highest possible.** It is the best game that our search had found.
 - **Not tried on a real board.**
 - **This version of the program only.** `poleposa2` is Atari's version. We compared the versions a little: the same driving meets other traffic in Atari version 1, in the World version and in the Japanese one. So these inputs do not fit them, and their scores may be different.
-- No person has checked this result so far.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Why MAME shows another number
 

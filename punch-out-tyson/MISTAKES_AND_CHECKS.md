@@ -1,6 +1,6 @@
 # The Tyson search: mistakes in earlier versions, and what was checked
 
-Belongs to [the page about the Tyson fight](README.md). Everything here was done by AI agents. No person has checked it.
+Belongs to [the page about the Tyson fight](README.md). Everything here was done by AI agents.
 
 ## Mistakes in earlier versions
 Earlier versions of this search gave the same answer, and they were wrong in three places:

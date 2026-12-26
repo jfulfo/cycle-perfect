@@ -1,7 +1,7 @@
 # Pac-Man (arcade, the original program of 1980, MAME set `pacman`)
 
 **A tool-assisted game of arcade Pac-Man, the original 1980 program (MAME set `pacman`), scores 3,379,260 on one coin, beating the record score of 3,333,360 by 45,900.** It uses a bug in the game's adding of points, which nine times, on levels 9, 12 and 13 once each and on levels 14, 16 and 18 twice each, gives 9,800 points too many. The coin goes in 12 seconds after power-on; after that only the joystick is used. It was
-played in stock MAME 0.289 only. **The claim is for this emulator:** the bug depends on exact timing, and a real board makes the processor wait where MAME does not, so this list of moves would not work there as it is. [For our model of the real board there is another game with the bug](../pac-man-board/README.md). A program made the game, so it is no human record and no leaderboard record. The bug, the games and the texts are the work of AI agents (Claude), and **no person has checked them yet**.
+played in stock MAME 0.289 only. **The claim is for this emulator:** the bug depends on exact timing, and a real board makes the processor wait where MAME does not, so this list of moves would not work there as it is. [For our model of the real board there is another game with the bug](../pac-man-board/README.md). A program made the game, so it is no human record and no leaderboard record. The bug, the games and the texts are the work of AI agents (Claude).
 
 The first version of this page, on 24 December 2026, had 3,337,960 with one wrong addition; later ones had 3,350,560 and 3,355,660 with five, and 3,368,860 with seven. [All of these games are still here](#earlier-games-3368860-3355660-and-3350560).
 
@@ -58,7 +58,7 @@ Status: **TESTED**. All games here run on the original 1980 program, MAME set `p
 - **None of the scores is shown to be the highest possible.**
 - The game counts only six digits. The score starts again at 0 three times, so the last screen of the game with 3,379,260 points shows **379,260**.
 - All games start at power-on and use coins, start button and joystick only: no change of memory, and no service switch. The one for skipping levels (rack advance) was not used.
-- No person has checked these results so far.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## 1. One coin: 3,379,260
 

@@ -93,7 +93,7 @@ Both recordings are the same game for the first 45,951 frames, more than 12 minu
 - **Revision 1 only**, with its default switches. Later chips have the corrected number.
 - **The first spike, A7, is an undocumented instruction.** The 6502 processors of the time are known to run it, and MAME does; we tested no chip.
 - **Nobody can play this by hand.** Shots and turns are exact to one frame.
-- No person has checked this result so far.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## The right ROM set
 

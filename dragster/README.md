@@ -24,6 +24,7 @@ game shows as 5.57.
 - Electrical tricks ("frying"), damaged or modified cartridges and other revisions are outside the statement.
 - That one RAM cell means EARLY or BLOWN, and that three others are the clock on the screen, comes from reading the program.
 - It says what the program allows. It says nothing about how any past time came about.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Check it
 

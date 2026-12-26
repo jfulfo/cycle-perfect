@@ -42,11 +42,13 @@ So the limit holds for the game **if** the model leaves nothing out. In 23,006 f
 
 The search presses nothing in the first pictures after the bell. That is no gap: we tested all 2,592 button settings, and in the first 38 pictures none changes anything. Nothing there is left to chance.
 
-A second program, written by another AI agent, repeated the parts of the search. It found no missing hit and no missing situation, apart from 192 states after a knockdown of Mac. In a further test of 12 million states, played with exact values, the game never got to those ([details](MISTAKES_AND_CHECKS.md#counts-after-a-fall)). It used our rules and our kind of check numbers. A mistake in either could be in both. No person has checked this.
+A second program, written by another AI agent, repeated the parts of the search. It found no missing hit and no missing situation, apart from 192 states after a knockdown of Mac. In a further test of 12 million states, played with exact values, the game never got to those ([details](MISTAKES_AND_CHECKS.md#counts-after-a-fall)). It used our rules and our kind of check numbers. A mistake in either could be in both.
 
 Earlier versions of the search had two bugs and a gap; they are described [here](MISTAKES_AND_CHECKS.md), with all checks and their numbers.
 
 **What would refute it:** a fight on this cartridge that ends at clock frame 2,382 or earlier.
+
+[How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Repeat it
 You need Linux, g++, Python 3 with NumPy, and your own copy of the game at `../roms/punchout.nes`. The search takes about an hour and a half on our PC with 4 threads, 4.5 GB of memory and 2 GB of disk.

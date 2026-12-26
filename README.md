@@ -1,6 +1,6 @@
 # Tool-assisted games and findings about real video games
 
-This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
+This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude). As far as we know, nobody outside the project has repeated or reviewed the results yet ([how results are checked](STATEMENTS.md#how-results-are-checked)).
 
 The scores, the full games and the program in Tempest ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
 

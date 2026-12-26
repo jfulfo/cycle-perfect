@@ -45,6 +45,7 @@ the theorem.
 - "In play", "curtain" and "rows completed" are three bytes of the game's RAM. What they mean was observed, not proved.
 - Picture and sound are not part of the claim. The noise channel may sound different from lap to lap.
 - The movie was made by a program. Nobody can play it by hand.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## The rule of Mesen
 

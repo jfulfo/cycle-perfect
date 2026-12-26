@@ -83,7 +83,7 @@ Each check prints `OK` or `FAILED`. Tested on Debian under Windows (WSL); not tr
 
 - **In a model only.** No real board was tried, no measurement on one was made, and no film that we know shows the bug.
 - No human record, no leaderboard entry, and not shown to be the highest possible score.
-- No person has checked it so far.
+- [How results are checked](../STATEMENTS.md#how-results-are-checked)
 
 ## Files
 
