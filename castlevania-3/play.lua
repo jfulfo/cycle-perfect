@@ -1,10 +1,11 @@
 -- Watches a recording of Castlevania III play in BizHawk. It reads the console's memory and never presses or writes anything.
 -- $0018 what the game is doing (04 a stage, 0C and 0D the ending), $0019 the step of it, $0032 $0033 $0034 the room, $0035 the lives,
--- $0027 the buttons newly pressed on controller 2, $0028 and $0029 all that are held on controller 1 and 2
--- everything that belongs to one recording stands in these few lines; the frames of the ending are counted from the last button
-local last, starts, thanks, stop = 29363, 0, 8829, 9100
--- the text of the ending: a check sum of the picture memory at five moments
-local want = { [1000] = "EBE32B06E2E88E09", [2500] = "946D27F10C728169", [4500] = "DF8DFB1A8A869250", [6000] = "5623B0892CF7E74D", [8900] = "A6F3737AF0A6AD17" }
+-- $0026 and $0027 the buttons newly pressed on controller 1 and 2, $0028 and $0029 all that are held on controller 1 and 2
+-- everything that belongs to one recording stands in these few lines: the last button, then, counted from it, the frames in which the ending
+-- begins, its last page begins and this script stops, and the text of the ending: a check sum of the picture memory at five moments
+local fast = { 25948, 0, 8957, 9230, { [1000] = "2ECA1020FB2FE3CE", [2500] = "D03BD660A13185F5", [4500] = "B994E79833F95792", [6000] = "860357BFAA3FED6C", [8900] = "A6F3737AF0A6AD17" } }
+local both = { 26346, 0, 8957, 9230, { [1000] = "2ECA1020FB2FE3CE", [2500] = "D03BD660A13185F5", [4500] = "B994E79833F95792", [6000] = "860357BFAA3FED6C", [8900] = "A6F3737AF0A6AD17" } }
+local last, starts, thanks, stop, want = table.unpack(os.getenv("CV_RUN"):find("both") and both or fast)
 
 local out, mode, from = os.getenv("CV_OUT"), os.getenv("CV_MODE"), tonumber(os.getenv("CV_FROM"))
 local shots = {}; for n in os.getenv("CV_SHOTS"):gmatch("%d+") do shots[tonumber(n)] = true end
@@ -23,7 +24,7 @@ while true do
   if mode == "check" then
     if room() ~= now then now, since = room(), f end
     if what == 4 and f < last and now ~= seen and f - since >= 5 then seen = now; say("frame " .. since .. ": " .. seen) end
-    if f == last then say(string.format("frame %d: the buttons in the memory are %02X %02X %02X", f, rb(0x27), rb(0x28), rb(0x29))) end
+    if f == last then say(string.format("frame %d: the buttons in the memory are %02X %02X %02X %02X", f, rb(0x26), rb(0x27), rb(0x28), rb(0x29))) end
     if f >= last and not begin and what == 0x0C then begin = f - last; say("frame " .. f .. ": the ending begins") end
     if begin and not final and what == 0x0D and step == 0x0B then final = f - last; say("frame " .. f .. ": the last page") end
     if want[f - last] then

@@ -1,12 +1,11 @@
--- Plays a recording of Castlevania III in Mesen 2.1.1: it presses the buttons of both controllers, reads the console's memory and never writes to it.
+-- Plays ending-both.bk2 of Castlevania III in Mesen 2.1.1: it presses the buttons of both controllers, reads the console's memory and never writes to it.
 -- At power-on it sets where the picture chip, the processor's clock and the sample player begin, because these differ from one power-on to the next.
 -- $0018 what the game is doing (04 a stage, 0C and 0D the ending), $0019 the step of it, $0032 $0033 $0034 the room,
 -- $0027 the buttons newly pressed on controller 2, $0028 and $0029 all that are held on controller 1 and 2
 -- everything that belongs to one recording stands in these few lines; the frames of the ending are counted from the last button
--- (the last page comes one frame later than in BizHawk)
-local starts, thanks, stop = 0, 8830, 9100
+local starts, thanks, stop = 0, 8957, 9230
 -- the text of the ending: a sum of the picture memory at five moments, the same sums as in BizHawk
-local want = { [1000] = 3077785072, [2500] = 1965533437, [4500] = 1793783308, [6000] = 3823627495, [8900] = 1519544086 }
+local want = { [1000] = 1653016048, [2500] = 4278559535, [4500] = 1492304520, [6000] = 683975307, [8900] = 1519544086 }
 
 local out, dot, cycle = os.getenv("CV_OUT"), os.getenv("CV_PHASE"):match("(%d+)/(%d+)")
 local log = io.open(out .. "/result.txt", "w")

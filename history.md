@@ -54,12 +54,13 @@ Before this result was published, on 26 December 2026.
 
 ## Castlevania III
 
-Before this result was published, on 26 December 2026, except the last line.
+Before this result was published, on 26 December 2026, except the last two lines.
 
 - **The first way was too slow.** The first recording from a new game to the ending needed 14:34.3, longer than the known run. It needed a dagger that Grant throws, and a long wait for enemies to drop it; the candle needs neither.
 - **297 endings that were none.** In our emulator the number of the ending stood in the memory, but the crash had also switched off the interruption that draws the pictures, so nothing more would come; the one that we played in BizHawk showed a frozen picture. None of them was counted.
-- **A recording that we took back before publishing.** One in 9:26.28 played the whole ending in BizHawk. But it depended on what BizHawk answers for the empty lines of the controller port, and a console probably answers something else. In the recording that is here now the last buttons are chosen so that the ending comes, in our emulator, with either answer.
-- **The first public recording was 29.8 seconds slower, and it worked in BizHawk only.** Its last button was in frame 31,155 (8:38.40). It broke another candle, in another room, and in the last frame it needed all four directions at once on controller 2, which an ordinary controller does not give. In Mesen 2.1.1 it left the path early in all 7 start phases, because the random number runs differently there. The new one needs no such buttons, and it works in both, in Mesen in 1 of the 7 phases.
+- **A recording that we took back before publishing.** One in 9:26.28 played the whole ending in BizHawk. But it depended on what BizHawk answers for the empty lines of the controller port, and a console probably answers something else. Of the two recordings that are here now, the one for both emulators reaches the ending, in our emulator, with either answer. The faster one rests on the answers of BizHawk again, and its page says so.
+- **The first public recording was 29.8 seconds slower, and it worked in BizHawk only.** Its last button was in frame 31,155 (8:38.40). It broke another candle, in another room, and in the last frame it needed all four directions at once on controller 2, which an ordinary controller does not give. In Mesen 2.1.1 it left the path early in all 7 start phases, because the random number runs differently there. The next one, 8:08.58, needed no such buttons and worked in both, in Mesen in 1 of the 7 phases.
+- **Beating Grant was not necessary.** The 8:08.58 went through that fight and took Grant along. Trevor alone can leave the stairs before it, and both recordings that are here now go that way.
 
 ## Super C
 
