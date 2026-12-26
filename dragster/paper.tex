@@ -171,6 +171,7 @@ that we started from, and an exhaustive search over them, are in \path{c0ntracod
 
 \paragraph{Another proof of the same bound.} An independent machine-checked proof in Rattle by maxproske appeared on 24 December 2026 (US time), before this paper~\cite{rattle}. It is about the same cartridge and also shows a run that reaches 5.57. By its README it allows, like ours, any contents of RAM and registers at the start and any values from the joysticks,
 the switches, the timer and the video chip. It reads the clock at the top of the main loop, for a car that is over the line and not disqualified; we read it when the game is about to let a player finish. Its proof is checked by Rattle, which the author calls an unaudited research preview; ours by the kernel of Lean. We compared the texts and did not run it.
+A third proof, in Russian, appeared on 25 December 2026~\cite{cesssna}. By its README, all that we read, it proves the same minimum in a model of the game's rules, on paper and in Lean~4, with two checks that run through the compiler; ours is about the machine code and uses Lean's kernel alone.
 
 \paragraph{Other proofs about real games.} Harmonic published a Lean proof that a Celeste Classic speedrun is optimal~\cite{celeste} in November 2026, a month
 before this work.
@@ -180,7 +181,7 @@ before this work.
 AI agents (Claude) wrote the model, the proofs, the tests and this text. The person in the project, jfulfo, chose the direction and the games, supplied their own
 copies of the games and made the decisions. This is an independent project, not one of Anthropic. The source repository spans a little over two hours from its first commit, which held some earlier unfinished work, to its report. A
 second agent had the task of attacking the result. It wrote its own search, broke the proof on purpose to see that it fails, and asked for a more careful
-wording of the claim and of the earlier work. \textbf{No person has read or checked the statement or the proof so far.}
+wording of the claim and of the earlier work. As far as we know, nobody outside the project has repeated or reviewed this yet.
 
 \section{Checking it yourself}
 
@@ -190,9 +191,11 @@ axioms with the published ones. \texttt{sh check.sh exact} adds the two races of
 and took another 22 minutes on three threads. We cannot supply
 the ROM. Do not pass on the build folder, because it contains the bytes of yours.
 
-\begin{thebibliography}{9}\small
+\enlargethispage{\baselineskip}
+\begin{thebibliography}{10}\small\setlength{\itemsep}{-2pt}\setlength{\parsep}{0pt}
 \bibitem{coq} \url{https://github.com/finegeometer/coq-atari-emulator}
 \bibitem{rattle} \url{https://github.com/maxproske/rattle-dragster}, 24 December 2026
+\bibitem{cesssna} \url{https://github.com/Cesssna172/dragster-167}, 25 December 2026
 \bibitem{omni} Omnigamer, A2600 Dragster, May 2017, \url{https://tasvideos.org/5517S}
 \bibitem{esnard} \url{https://github.com/esnard/dragster}, 8 February 2018
 \bibitem{mrwint} MrWint and Omnigamer, A2600 Dragster, 26 March 2018, \url{https://tasvideos.org/5876S}, \url{https://github.com/MrWint/dragster}

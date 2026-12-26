@@ -155,7 +155,7 @@ We are not the first to reach 22-6. As far as we found (search of 24 December 20
 
 \section{How it was made}
 AI agents (Claude) wrote the emulator, the searches, the Lean model, the proof, the tests and this text. The person in the project, jfulfo, chose the direction and the games, supplied their own copies of the games and made the decisions. This is an independent project, not one of Anthropic. A second agent attacked the claim, found the mistake about the squares
-beside Kong, and built the theorem again. \textbf{No person has read or checked the statement or the proof so far.}
+beside Kong, and built the theorem again. As far as we know, nobody outside the project has repeated or reviewed this yet.
 
 \section{Checking it yourself}
 You need the four program files of your own ROM set, \texttt{gcc}, Python 3 and Lean 4.37.1 (installed by \texttt{elan}). Put the files in \path{rom/} and run \texttt{bash check.sh}. It compares the SHA-1, makes the hints, builds the theorem and compares statement and axioms with the published ones. From a fresh copy of the repository it took 61 minutes with two threads on a busy PC, with 5~GB reserved. The recordings play with \path{recording/play.sh}. We cannot supply the ROM. Do not pass on the folders that the script makes: they contain bytes of yours.
