@@ -2,7 +2,7 @@
 -- $0018 what the game is doing (04 a stage, 0C and 0D the ending), $0019 the step of it, $0032 $0033 $0034 the room, $0035 the lives,
 -- $0027 the buttons newly pressed on controller 2, $0028 and $0029 all that are held on controller 1 and 2
 -- everything that belongs to one recording stands in these few lines; the frames of the ending are counted from the last button
-local last, starts, thanks, stop = 31155, 0, 8829, 9100
+local last, starts, thanks, stop = 29363, 0, 8829, 9100
 -- the text of the ending: a check sum of the picture memory at five moments
 local want = { [1000] = "EBE32B06E2E88E09", [2500] = "946D27F10C728169", [4500] = "DF8DFB1A8A869250", [6000] = "5623B0892CF7E74D", [8900] = "A6F3737AF0A6AD17" }
 

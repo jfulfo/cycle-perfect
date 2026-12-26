@@ -66,11 +66,11 @@ Played on the American version (NES), first revision, in BizHawk 2.11.1 and Mese
 
 ## Castlevania III
 
-Played on the American version (NES), in BizHawk 2.11.1.
+Played on the American version (NES), in BizHawk 2.11.1 and Mesen 2.1.1.
 
 | claim | label | main limit |
 |---|---|---|
-| From power-on and a new game, a tool-assisted recording of two controllers alone takes the game from the clock tower, the second stage, straight to its whole ending, with the last button in frame 31,155 (8:38.40), by making the game run its own memory as a program. That is 5:27.3 faster than the fastest tool-assisted run we know of, 14:05.691 by zggzdydp and scrimpeh, counted in the same way, from power-on to the last button. | TESTED | In BizHawk only: in Mesen 2.1.1 it leaves the path early in all 7 start phases, and no real console was tried. It skips everything after the clock tower, Dracula too, and a few letters in the ending are damaged. The way out of the stairs was known before, and the 14:05.691 goes through such rooms too. |
+| From power-on and a new game, a tool-assisted recording of two controllers alone takes the game from the clock tower, the second stage, straight to its whole ending, with the last button in frame 29,363 (8:08.58), by making the game run its own memory as a program. That is 5:57.1 faster than the fastest tool-assisted run we know of, 14:05.691 by zggzdydp and scrimpeh, counted in the same way, from power-on to the last button. | TESTED | It needs very exact timing: in Mesen it works from power-on in 1 of 7 start phases. No real console was tried, and it may fail there. It skips everything after the clock tower, Dracula too, and a few letters in the ending are damaged. The way out of the stairs was known before, and the 14:05.691 goes through such rooms too. |
 | We found no earlier jump to the ending or code execution in this game, and no faster tool-assisted run from a new game. | search of 26 December 2026 | Of TASVideos we have read only the authors' notes on the 14:05.691, which mention no such jump; speedrun.com, tcrf.net, Reddit, GameFAQs and Bilibili could not be read. |
 
 ## Super C

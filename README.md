@@ -46,11 +46,11 @@ Ours is the way on from there: in stage 5 the game loses its place, runs the but
 
 [All about it](castlevania/README.md) | [the recordings](castlevania/recordings)
 
-### Castlevania III (NES): from the clock tower straight to the ending, last button after 8:38.40, tool-assisted
+### Castlevania III (NES): from the clock tower straight to the ending, last button after 8:08.58, tool-assisted
 
 ![Four pictures: block 2-04 in the clock tower with Trevor; a room of wrong pieces that does not exist in the game; Trevor and Grant on a cliff, with the story text; the words THANK YOU VERY MUCH FOR PLAYING](castlevania-3/ending.png)
 
-**From a new game, the last button is pressed 8 minutes and 38.40 seconds after power-on, 5 minutes and 27.3 seconds sooner than in the fastest tool-assisted run we know of, [14:05.691 by zggzdydp and scrimpeh](https://www.youtube.com/watch?v=tW0LiSZqpzs), and the whole ending follows.** Status: TESTED, in BizHawk 2.11.1 only. In the second stage the player leaves the clock tower through a staircase, into rooms that do not exist. This way out was known long before us, and the 14:05.691 uses it too; it beats Dracula in rooms of that kind. Ours is the jump to the ending: a broken candle makes the game run its own memory as a program, buttons included, and it lands in its own ending. Everything after the clock tower is skipped, Dracula too, and a few letters in the ending are damaged.
+**From a new game, the last button is pressed 8 minutes and 8.58 seconds after power-on, 5 minutes and 57.1 seconds sooner than in the fastest tool-assisted run we know of, [14:05.691 by zggzdydp and scrimpeh](https://www.youtube.com/watch?v=tW0LiSZqpzs), and the whole ending follows.** Status: TESTED, in BizHawk 2.11.1 and Mesen 2.1.1; it needs very exact timing, and in Mesen it works in 1 of 7 start phases. In the second stage the player leaves the clock tower through a staircase, into rooms that do not exist. This way out was known long before us, and the 14:05.691 uses it too; it beats Dracula in rooms of that kind. Ours is the jump to the ending: a broken candle makes the game run its own memory as a program, buttons included, and it lands in its own ending. Everything after the clock tower is skipped, Dracula too, and a few letters in the ending are damaged.
 
 [All about it](castlevania-3/README.md) | [the recordings](castlevania-3/recordings)
 

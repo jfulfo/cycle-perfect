@@ -13,6 +13,6 @@ mkdir -p "$new" && cp "$here/play.lua" "$here/recordings/$file.bk2" "$new/" || e
 { printf 'NES\032\020\020\120\010\000\000\000\000\000\000\000\001'; tail -c +17 "$ROM"; } > "$new/castlevania3.nes"
 cd "$new" && echo "0bb28dd9c2f8dfabb3349d1f65407b941ee78435  castlevania3.nes" | sha1sum -c --quiet || { echo "this is not Castlevania III (USA)"; exit 1; }
 p=$(pwd -W 2>/dev/null || pwd)
-CV_OUT="$p" CV_MODE=$mode CV_FROM="$from" CV_SHOTS="${SHOTS:-24500 26300 31905 39605}"; export CV_OUT CV_MODE CV_FROM CV_SHOTS
+CV_OUT="$p" CV_MODE=$mode CV_FROM="$from" CV_SHOTS="${SHOTS:-24500 26300 30113 37813}"; export CV_OUT CV_MODE CV_FROM CV_SHOTS
 "$BIZHAWK" "--movie=$p/$file.bk2" "--lua=$p/play.lua" "$p/castlevania3.nes" > bizhawk.txt 2>&1
 if [ $mode = check ]; then tr -d '\r' < result.txt; tr -d '\r' < result.txt | grep -qx OK; fi
