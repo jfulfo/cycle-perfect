@@ -37,6 +37,7 @@ Good first steps, each a few minutes at most. `NEWFOLDER` is a folder that does 
 | Pac-Man, the perfect game, about 2 minutes; MAME 0.289, set `pacman` | `cd pac-man-fastest && MAME=/path/to/mame ROMS=/folder/with/roms sh play.sh report NEWFOLDER` | last dot in frame 686363, score 3333360, time 3:08:31.4 |
 | Pac-Man, a wrong addition of 10,000 points too many, 10 seconds, same set | `cd pac-man && MAME=/path/to/mame ROMS=/folder/with/roms sh recordings/play.sh report short NEWFOLDER` | a line "not explained by the rules", near frame 43262: 109,950 becomes 120,000 |
 | Pac-Man, the level that a person could play, with its control, about 12 seconds, same set | `cd pac-man-joystick && MAME=/path/to/mame ROMS=/folder/with/roms sh play.sh short NEWFOLDER` | `OK` twice: 140010 with the wrong addition, 130210 in the control |
+| Tempest, the program started with the controls, about a minute; MAME 0.289, set `tempest1` | `cd tempest && MAME=/path/to/mame ROMS=/folder/with/roms sh play.sh check NEWFOLDER` | `OK` after the line "own program: running"; the text is in `NEWFOLDER/tempest-1/end.png` |
 | Game Boy Tetris, the simple case, 2 to 4 minutes; needs [elan](https://github.com/leanprover/elan) | `cd gameboy-tetris && sh check.sh simple` | the last line `OK: ReportSimple is as published` |
 
 The other proofs take from 3 minutes to over an hour. The table under "How to check a proof" in [README.md](README.md) gives the command, time and memory of each. Look at the memory before you start one, and do not start several at once.

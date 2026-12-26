@@ -2,7 +2,7 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude), and **no person has checked it yet**.
 
-The scores and the full games were played in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
+The scores, the full games and the program in Tempest ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
 
 ## Arcade Pac-Man: 3,379,260 points on one coin
 
@@ -36,6 +36,15 @@ MAME opens a window, and a recorded game plays by itself. After 11 minutes and 5
 This is the beginning of another of our games, which ends with 3,335,360 points. In the game with 3,379,260 points the same happens on levels 9, 12 and 13 once each and on levels 14, 16 and 18 twice each, for the first time 13 minutes and 25 seconds after power-on.
 
 ## Other results
+
+### Tempest (arcade): the controls make the machine run a program of our own, tool-assisted
+
+![Two lines of thin red and blue letters on a black screen: THIS TEXT IS NOT / IN THE GAME](tempest/text.png)
+
+**From power-on, the knob and the buttons alone make arcade Tempest, revision 1, run a program that is not in the game; it writes this text.** Status: TESTED, in stock MAME 0.289 only. Nine enemy spikes, carved to exact heights, are the first program, and it lets the player write the rest.
+It starts from the "Tempest Program Bug" of 1981, which players and Atari knew. We found no earlier case of a player's inputs making an arcade game run their own program. No person could play it by hand.
+
+[All about it](tempest/README.md) | [the four programs](tempest/programs.txt) | [the recordings](tempest/recordings)
 
 ### Arcade Pac-Man: a perfect game in 3:08:31, tool-assisted
 

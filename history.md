@@ -33,6 +33,15 @@ Before this result was published, on 25 December 2026.
 - **"No person could" was too wide.** Our pages said that whether there is a pattern for a person is not known. The first routes found for it needed a coin during play, then two exact pushes, and one lost 200 points. The published one needs one exact push and no coin during play.
 - **An early count was void.** The first "finds" of the search had no ghost on the energizer, so nothing could go wrong there. The search now checks this, and every find is played with a control.
 
+## Tempest
+
+Before this result was published, on 25 December 2026.
+
+- **The first test had help.** The nine heights were first written into the memory by hand, to see whether the rest works. Only then came the search for a player who carves them. The published recordings contain controls only.
+- **One level was not enough.** The search on level 32 always stopped at six of the nine heights. A calculation then showed why: at the speed of that level a spiker can never leave two of them. Since then the player also uses level 44.
+- **Replays that went wrong.** Three of four replays in a window failed while somebody worked at the PC: MAME also listened to the keyboard. With all input devices switched off none failed. The scripts for watching, here and for the other games, have done this since.
+- **Inputs one frame early.** After going back in a game, an early version of the search noted the inputs one frame too early, and its recordings could not be replayed. That was corrected before any recording here was made.
+
 ## Dragster
 
 Before this result was published.

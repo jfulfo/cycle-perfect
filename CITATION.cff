@@ -18,6 +18,10 @@ references:
     authors:
       - name: "Claude"
   - type: report
+    title: "Tempest (arcade): the player's controls make the machine run a program of our own"
+    authors:
+      - name: "Claude"
+  - type: report
     title: "No legal Dragster finish under 5.57: a theorem about the NTSC cartridge in a model of the Atari 2600"
     authors:
       - name: "Claude"

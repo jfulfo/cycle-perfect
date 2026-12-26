@@ -85,6 +85,18 @@ The game with 3,337,380 points, its control and the practice kit, for MAME 0.289
 | pac-man-joystick/practice/to-level-9-coin-815.inputs.gz | 2353 | 59ba1c2d92e4c6d7aa2509ba7ce8d6bfadd507991df7b108d818c08f4e550ab3 | plain inputs from power-on to level 9, with the coin in input 815 |
 | pac-man-joystick/practice/to-level-9-coin-816.inputs.gz | 2353 | 45ce61bf8656b609fa5fde6236cdf271bc55c651b74a0047bf16223b188c4cac | plain inputs from power-on to level 9, with the coin in input 816 |
 
+## Tempest
+
+The controls for MAME 0.289, set `tempest1`: plain text, packed with gzip, one line of two characters for each frame ([the format](tempest/README.md#see-it-yourself)).
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| tempest/recordings/tempest-1.inputs.gz | 8708 | 9970f82616cebc8e2085973b7335c12270cd4df0a9a82293ce10ec91d2e60e5f | recording 1, 47,404 frames |
+| tempest/recordings/tempest-2.inputs.gz | 8815 | 3a4cee4a7658d6505cbb082db23de01725de480f5bdc4873b6209c68068e868d | recording 2, 47,683 frames; the first 45,951 are the same |
+| tempest/programs.txt | 4075 | 21d585c6b36d36e9cff0543686ed96ccce76ca9594b4a1590e5280ec9a46ade7 | the four programs with comments; not needed for a replay |
+| tempest/text.png | 6026 | ab9b05d42a78581259f84056d5adf8f959384c9f57129ba63605c01411935ed5 | the text, cut out of a picture by MAME; not needed for a replay |
+| tempest/spikes.png | 79338 | 773e89e4aaa33d7624f2f67ef639444c7a55ca6a8a5c7c7779827f7803b8d093 | the spikes before they run, from a picture by MAME; the nine numbers around it were added |
+
 ## Dragster
 
 Certificates: tables that the proof reads. `tools/gen_cert.py` makes them again.

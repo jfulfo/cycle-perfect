@@ -20,6 +20,12 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **The game.** No ROM, disassembly, memory dump, saved state or picture of the game is included. The recordings are lists of coin, button and joystick inputs. The walls in the two drawings are our own plain lines. The practice kit saves MAME's states on the PC of the reader only.
 
+## Tempest
+
+**Read, not copied.** Atari's program text at [historicalsource/tempest](https://github.com/historicalsource/tempest), the [disassembly by tcottrill](https://github.com/tcottrill/Tempest-Full-Disassembly-and-C-Port), Rob Hogan's [TempestVsTempest](https://github.com/mwenge/TempestVsTempest) and the hardware description in MAME's sources helped us to understand the game and to write our emulator, which is not in this repository. The page names who found what about the bug.
+
+**The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of inputs, and `tempest/programs.txt` has only our own programs. They use addresses in the game, among them those of 11 letters and the space. Two pictures, [tempest/text.png](tempest/text.png) and [tempest/spikes.png](tempest/spikes.png), were made with the running game; the license does not cover the game's graphics and letter shapes in them. Tempest is a trademark of its owner; the name is used only to say what the result is about.
+
 ## Dragster
 
 **The rules of Dragster**, from [c0ntracode/dragster-breakdown](https://github.com/c0ntracode/dragster-breakdown), MIT licence. `dragster/Dragster/Rules.lean` is a transcription into Lean of that project's

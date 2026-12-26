@@ -1,0 +1,81 @@
+The four programs, in the order in which they run. Addresses and bytes in hexadecimal, 6502 instructions.
+All bytes here are ours. The addresses that they use belong to Tempest, revision 1 (MAME set tempest1), and to its machine.
+
+What they use:
+  $40        last two digits of the score            $50, $51   the knob (raw position; the sum that the game keeps)
+  $4C        buttons held                            $4E        buttons newly pressed
+  $07        counts interrupts                       $53        must go back to 0 at least twice a second, or the machine restarts itself
+  $2000      start of the display memory
+
+1. THE NINE SPIKES, 9 bytes. The heights of the spikes in lanes 8 to 16, as the game stores them.
+   The game jumps here in place of drawing its picture, and returns. A is the value, X the place.
+03B3  A7 40     LAX $40         X = last two digits of the score (LAX is an undocumented instruction: it loads A and X)
+03B5  A5 4C     LDA $4C         A = buttons
+03B7  65 51     ADC $51         add the knob
+03B9  95 6E     STA $6E,X       store A at $6E + those digits
+03BB  60        RTS             back to the game
+
+2. THE FIRST LOADER, 19 bytes, written by program 1. One byte for each press of a button.
+0082  84 53     STY $53         keep the machine from restarting
+0084  B0 0C     BCS $0092
+008E  50 02     BVC $0092       start
+0092  06 4E     ASL $4E         a new press of the button?
+0094  90 FC     BCC $0092       no: wait
+0096  B0 06     BCS $009E
+009E  A5 50     LDA $50         yes: take the knob ...
+00A0  95 B9     STA $B9,X       ... and store it, from $0055 upwards
+00A2  E8        INX
+00A3  B0 DD     BCS $0082       (the last bytes that it stores change its own code, so that it jumps into program 3)
+
+3. THE SECOND LOADER, 41 bytes at $0058 in recording 1, brought by program 2. One byte for each frame of the picture.
+0058  A5 07     LDA $07         wait for the next interrupt
+005A  C5 07     CMP $07
+005C  F0 FC     BEQ $005A
+005E  A5 4C     LDA $4C         fire, superzapper, start 1, start 2: four bits
+0060  0A        ASL
+0061  45 52     EOR $52         the knob: the other four bits
+0063  29 F0     AND #$F0
+0065  45 52     EOR $52
+0067  C5 55     CMP $55         read the same twice?
+0069  85 55     STA $55
+006B  D0 EB     BNE $0058
+006D  C5 54     CMP $54         and not the byte before?
+006F  F0 E7     BEQ $0058
+0071  85 54     STA $54
+0073  45 76     EOR $76         mix with the low half of the address, so that two equal bytes in a row look different
+0075  8D 95 05  STA $0595       store; the address in this instruction counts up
+0078  46 53     LSR $53
+007A  E6 76     INC $76
+007C  D0 DA     BNE $0058
+007E  4C 95 05  JMP $0595       all there: start program 4
+
+4. OUR PROGRAM, 107 bytes, brought by program 3. It puts a list for the display into its memory and then waits for ever.
+0595  A9 00     LDA #$00
+0597  85 53     STA $53
+0599  A2 56     LDX #$56        86 bytes
+059B  BD A9 05  LDA $05A9,X
+059E  9D FF 1F  STA $1FFF,X     to $2000 and up
+05A1  CA        DEX
+05A2  D0 F7     BNE $059B
+05A4  A9 00     LDA #$00        from here on only this
+05A6  85 53     STA $53
+05A8  F0 FA     BEQ $05A4
+
+   The list, in words, low byte first. A8xx calls a letter: the shapes of the letters are the game's own, the words are ours.
+05AA  40 80  00 71  78 00 40 1F     go to the middle, scale, move to the first line
+05B2  C0 60  05 68  00 70           brightness, colour, scale
+05B8  8A A8 3B A8 42 A8 83 A8       THIS
+05C0  B4 A8                         space
+05C2  8A A8 23 A8 A2 A8 8A A8       TEXT
+05CA  B4 A8                         space
+05CC  42 A8 83 A8                   IS
+05D0  B4 A8                         space
+05D2  60 A8 65 A8 8A A8             NOT
+05D8  40 80  00 71  28 00 7C 1F     the same for the second line
+05E0  C0 60  01 68  00 70
+05E6  42 A8 60 A8                   IN
+05EA  B4 A8                         space
+05EC  8A A8 3B A8 23 A8             THE
+05F2  B4 A8                         space
+05F4  32 A8 00 A8 5A A8 23 A8       GAME
+05FC  40 80  20 20                  middle, end

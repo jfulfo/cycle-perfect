@@ -35,6 +35,15 @@ Played on the same program (MAME set `pacman`), with the bug, at the factory set
 | A tool-assisted game with one coin before the game, the start button and the joystick scores 3,337,380, beating the record score of 3,333,360 by 4,020, by one wrong addition on level 9. | TESTED | In stock MAME 0.289 only; not seen on a real machine. No person has done it, and the levels around level 9 are machine play in the recording. |
 | On its level 9 one push of the joystick is exact to one frame; the other 83 have 9 frames or more. With all of them right the wrong addition came in 699 of 4,200 simulated plays. | TESTED | In our own emulator, with every push at a random moment in its window. A person's chance, 1 in 30 to 1 in 60 for each game, is an estimate. |
 
+## Tempest
+
+Played on revision 1 of the program (MAME set `tempest1`) in stock MAME 0.289.
+
+| claim | label | main limit |
+|---|---|---|
+| From power-on, two tool-assisted recordings of the controls alone (one coin, knob, buttons) make the machine run a program that is not in the game, 107 bytes, which writes THIS TEXT IS NOT / IN THE GAME on the screen. | TESTED | In MAME only; no arcade machine was tried. Revision 1 only: later chips have the bug corrected that it starts from. The first of the nine spike numbers is an undocumented instruction of the processor. |
+| We found no earlier case of a player's inputs making an arcade game run their own program. | search of 25 December 2026 | TASVideos could not be searched by us. The bug itself, the score endings and their effects were known from the 1980s on. |
+
 ## Dragster
 
 | claim | label | main limit |
