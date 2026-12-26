@@ -1,0 +1,4 @@
+{ "Version": "2.1.1", "ConfigUpgrade": 100,
+  "Nes": { "Port1": { "Type": "NesController" }, "AutoConfigureInput": false, "RamPowerOnState": "AllZeros", "RandomizeCpuPpuAlignment": false },
+  "Preferences": { "AutomaticallyCheckForUpdates": false, "SingleInstance": false },
+  "Debug": { "ScriptWindow": { "AllowIoOsAccess": true, "ScriptTimeout": 3600 } } }

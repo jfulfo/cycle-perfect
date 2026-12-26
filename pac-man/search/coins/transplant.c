@@ -1,0 +1,9 @@
+// transplant EVENT ROUTE_OF_EVENT NEWROUTE OUT: plays NEWROUTE to the start of level 5, then the level-5 inputs of EVENT; prints what becomes of the ghost-on-energizer event
+// coins MOVIE: replays a movie to its last energizer eaten with a ghost, then tries coin timings and other legal inputs that leave play unchanged; prints the range of T
+#include "pm.h"
+static int T,ate,ie,c8,c19; static void frame(M*m){ int en=0; T=ate=0; ie=c8=c19=0; while(m->cyc<FRAME_END){ if(m->irq_pend&&m->z.iff1&&!m->z.ei){ m->irq_pend=0; m->cyc+=z80_im2(m); } u16 pc=m->z.pc.w; if(pc==0x23A7){ int k=m->z.af.b.h; en=(k==0x19&&m->z.bc.b.h==1); if(!ie) ie=m->cyc; if(k>=8&&k<=11&&!c8) c8=m->cyc; if(k==0x19) c19=m->cyc; } else if(pc==0x2A6E){ if(en){ T=m->cyc; en=0; } } else if(pc==0x1780) ate=1; m->cyc+=z80_step(m); } m->cyc-=FRAME_CYC; m->frame++; m->irq_pend=m->irq_mask; }
+static u8 b[90000][2]; static int h[200];
+static u8 r1[90000][2],r2[90000][2];
+int main(int c,char**v){ rom_load(); FILE*f=fopen(v[1],"rb"); int n=fread(b,2,90000,f); fclose(f); f=fopen(v[2],"rb"); int n1=fread(r1,2,90000,f); fclose(f); f=fopen(v[3],"rb"); int n2=fread(r2,2,90000,f); fclose(f);
+  for(int k=0;k<2;k++){ M m; pm_reset(&m,0xED); int nn=k?n2:n1; u8 (*r)[2]=k?r2:r1; for(int i=0;i<nn;i++){ pm_in(&m,r[i][0],r[i][1]); frame(&m); } printf("%s: level start score %d, tick %d, blink/timers 4C84..: ",k?"new":"old",pm_score(&m,0),MB(&m,0x4C86)&15); for(int a=0x4C84;a<0x4C8C;a++) printf("%02X ",MB(&m,a)); printf("\n");
+    int pt=0,ps=0; for(int i=n1;i<n;i++){ int s=pm_score(&m,0),l=MB(&m,0x4E14),en=MB(&m,0x4DA6); pm_in(&m,b[i][0]&~(COIN1|COIN2),b[i][1]); frame(&m); if(MB(&m,0x4DA5)&&s!=ps){ printf("  life lost near frame +%d\n",i-n1); ps=s; } if(!en&&MB(&m,0x4DA6)){ printf("  energizer at +%d: T %d (interrupt end %d, directions %d), score before %d, dots %d\n",i-n1,T,ie,c19-c8,s,MB(&m,0x4E0E)); } if(ate){ printf("  ghost eaten at +%d, score %d\n",i-n1,pm_score(&m,0)); break; } } } }

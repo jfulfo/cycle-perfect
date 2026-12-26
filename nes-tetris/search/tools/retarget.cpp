@@ -1,0 +1,13 @@
+// The same movie from another power-on position: rebuilds the builder's saved state at the last gate, so that only the ending has to be found again.
+// usage: retarget ROM SRCDIR NEWDIR ALIGN PARITY FLAG RULE     reads SRCDIR/gate.bin and in.bin, writes NEWDIR/{in.bin,ck.bin,gate.bin,start.txt}
+// SRCDIR/gate.bin may come from older builders: without the input hash and the power-on state, or with a Nes 8 bytes shorter (observation fields only). Both are set anew here.
+#define main builder_main
+#include "run.cpp"
+#undef main
+static bool load(const char*fn,Ck&K2){ std::vector<u8> b; FILE*f=fopen(fn,"rb"); if(!f) return false; int ch; while((ch=fgetc(f))!=EOF) b.push_back(ch); fclose(f); if(b.size()==sizeof(Ck)){ memcpy((void*)&K2,b.data(),sizeof K2); return true; } const size_t old=offsetof(Ck,h); if(b.size()==old){ memset((void*)&K2,0,sizeof K2); memcpy((void*)&K2,b.data(),old); return true; } if(b.size()!=old-32) return false;
+  memset((void*)&K2,0,sizeof K2); size_t o=0,q=sizeof(Nes)-8; memcpy((void*)&K2.n,&b[o],q); o+=q; memcpy(&K2.t,&b[o],sizeof(Track)); o+=sizeof(Track); memcpy((void*)&K2.a0,&b[o],q); o+=q; memcpy((void*)&K2.a,&b[o],q); o+=q; memcpy((void*)&K2.start,&b[o],q); o+=q; size_t rest=b.size()-o; if(rest!=old-offsetof(Ck,kbase)) return false; memcpy((void*)&K2.kbase,&b[o],rest); return true; }
+int main(int c,char**v){ if(!load_rom(v[1])) return 1; game_init(); std::string o=v[2],w=v[3]; int al=atoi(v[4]),par=atoi(v[5]),vb=atoi(v[6]); Nes::brq=atoi(v[7]); Nes::parx=par; static Ck G,H; if(!load((o+"/gate.bin").c_str(),G)){ puts("cannot read gate.bin"); return 1; } H=G; H.offA0-=vb; H.offA-=vb; H.inlen-=vb;
+  FILE*f=fopen((o+"/in.bin").c_str(),"rb"),*q=fopen((w+"/in.bin").c_str(),"wb"); static Nes n; n.power(0,al); n.vbl=vb; H.p0=n; H.h=0; GO.open((w+"/guess.bin").c_str()); if(vb) fgetc(f); bool a0=false,a=false;
+  for(long k=0;k<H.inlen;k++){ if(k==H.offA0){ H.a0=n; a0=same(gs_of(n.ram),gs_of(G.a0.ram)); } if(k==H.offA){ H.a=n; a=same(gs_of(n.ram),gs_of(G.a.ram)); } int b=fgetc(f); if(b==EOF) return 2; fputc(b,q); H.h=mix(H.h,b); PLAY(n,b); if(n.viol&~V_LATEOAM){ printf("bad event %X at frame %ld\n",n.viol,k); return 3; } n.viol=0; GO.put(k+1,n); }
+  fclose(q); bool g=same(gs_of(n.ram),gs_of(G.n.ram)); H.n=n; printf("dot %+d parity %d flag %d rule %d: game position at the first anchor %s, at the second %s, at the gate %s; %ld pieces done; state differs from the source in %d places\n",al,par,vb,Nes::brq,a0?"same":"DIFFERENT",a?"same":"DIFFERENT",g?"same":"DIFFERENT",G.t.pieces,diffstate(G.n,n,true));
+  if(!a0||!a||!g) return 4; for(const char*nm:{"/ck.bin","/gate.bin"}){ f=fopen((w+nm).c_str(),"wb"); fwrite(&H,sizeof H,1,f); fclose(f); } return 0; }

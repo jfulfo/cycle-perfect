@@ -34,3 +34,8 @@ root = "checks.SstMain"
 [[lean_exe]]
 name = "lockstep"
 root = "checks.LockstepMain"
+
+# Comparison with Stella; see search/README.md.
+[[lean_exe]]
+name = "xstella"
+root = "search.XStella"

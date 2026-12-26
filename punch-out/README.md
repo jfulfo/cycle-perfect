@@ -21,9 +21,9 @@ under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). **We changed it
 | pictures | part | by |
 |---|---|---|
 | 1 to 30,600 | from power-on into the second fight against Piston Honda | McHazard, not changed. The memory of the console is equal up to picture 30,600 |
-| 30,601 to the end of that fight | the rest of the fight | new, found by our search programs after the idea of p0008874 |
+| 30,601 to the end of that fight | the rest of the fight | new, found by [our search programs](search/README.md) after the idea of p0008874 |
 | after it | Soda Popinski, Bald Bull II, Don Flamenco II up to its first knockdown | McHazard's fights hit for hit. We changed buttons so that the game's random numbers, which had moved, give the same luck again |
-| from there to the end of that fight | the rest of the second fight against Don Flamenco | new, found by our search programs |
+| from there to the end of that fight | the rest of the second fight against Don Flamenco | new, found by [our search programs](search/README.md) |
 | after it | Mr. Sandman, Super Macho Man, Mike Tyson | McHazard's fights hit for hit, adapted in the same way |
 
 ## Where the time comes from
@@ -54,7 +54,8 @@ The list of buttons itself is 63,169 pictures long, against 63,575 in the publis
 ## Earlier work
 
 - Bears Gaming Den said in a [video of 8 November 2026](https://www.youtube.com/watch?v=3zjOkjKt1ss) that 12 of the 14 fights of McHazard's run, the one against Tyson included, cannot be improved on the clock; the fights against King Hippo and Mr. Sandman were still being searched. That is about clock time. We found no published code or data for it.
-- p0008874 uploaded an [unfinished movie](https://tasvideos.org/UserFiles/Info/637857034682592864) in 2022 with the other end of the second fight against Piston Honda. The page says that this saves real time but no clock time, and that the movie does not play to the end. We did not play it.
+- p0008874 uploaded an [unfinished movie](https://tasvideos.org/UserFiles/Info/637857034682592864) in 2022 with the other end of the second fight against Piston Honda. The page says that this saves real time but no clock time, and that the movie does not play to the end. We did not play it. Our end of that fight follows this idea.
+- By extracts in search results, a strategy page of TASVideos lists an end of that fight with one punch, at 1:00.99 at best, the time that it has here. We could not read the page itself.
 
 ## Playing it
 

@@ -1,0 +1,22 @@
+// between the game's RAM layout (G of model2.h) and S; the start state must have proper unit vectors, otherwise it is refused
+#pragma once
+#include <string.h>
+struct G { u8 d[0x100]; u8 e[0x20]; u8 t[0x400]; u8 tick,frz; };
+extern "C" { // exact.c
+  extern u8 *o_rom,*o_col; void o_init(void); long o_movie(const char*fn,int from,int level,int*frame,G*g); // next frame of play from `from` on in that level (0: any); returns the level, 0 at the end
+  int o_play(G*g,u32 seed,int frames,int*n); u32 o_size(void); double o_speed(const G*g,u32 seed,int frames,int copies,long*total); }
+#define ROM o_rom
+#define COL o_col
+static const signed char VL[4]={0,1,0,-1}, VH[4]={-1,0,1,0}; static const u8 PN[4]={0x56,0x62,0x6e,0x7a}, PT[4]={0x5e,0x6a,0x76,0x82};
+static int taddr(u8 l,u8 h){ return (0x40+((u8)(h-0x20)*32&0x3ff)+(u8)(l-0x20)); } static u8 tl(const G*g,u8 l,u8 h){ int a=taddr(l,h); return a<0x400?g->t[a]:COL[a-0x400]; } static void setv(u8*p,int k){ p[0]=(u8)VL[k]; p[1]=(u8)VH[k]; }
+static int dcode(u8 a,u8 b){ for(int k=0;k<4;k++) if((u8)VL[k]==a&&(u8)VH[k]==b) return k; return -1; }
+static u32 pw(const u8*q){ return (u32)(q[0]|q[1]<<8)<<16|(q[2]|q[3]<<8); } static void upw(u8*q,u32 v){ q[0]=v>>16; q[1]=v>>24; q[2]=v; q[3]=v>>8; }
+static bool toS(const G&g,S&s){ memset(&s,0,sizeof s); const u8*d=g.d,*e=g.e; bool ok=true; for(int n=0;n<4;n++){ Gh&q=s.g[n]; const u8*p=d+2*n; q.x=p[0]; q.y=p[1]; q.l=p[0x31]; q.h=p[0x32]; q.nl=p[0x0a]; q.nh=p[0x0b]; q.v=dcode(p[0x14],p[0x15]); q.w=dcode(p[0x1e],p[0x1f]); if(q.v<0||q.w<0) ok=false; q.dir=d[0x28+n]; q.nd=d[0x2c+n]; q.st=d[0xa0+n]; q.blue=d[0xa7+n]; q.eye=d[0xac+n]; q.rev=d[0xb1+n]; q.tun=d[0x99+n]; q.pn=pw(d+PN[n]); q.pt=pw(d+PT[n]); q.pb=pw(d+PN[n]+4); }
+  s.ft=0; s.px=d[8]; s.py=d[9]; s.pl=d[0x39]; s.ph=d[0x3a]; s.pv=dcode(d[0x1c],d[0x1d]); s.pw=dcode(d[0x26],d[0x27]); if(s.pv<0||s.pw<0) ok=false; s.pd=d[0x30]; s.p3c=d[0x3c]; s.bf=d[0xbf]; s.c9d=d[0x9d]; s.c9e=d[0x9e]; s.a4=d[0xa4]; s.a5=d[0xa5]; s.a6=d[0xa6]; s.ab=d[0xab]; s.b5=d[0xb5]; s.b6=d[0xb6]; s.b7=d[0xb7]; s.c0=d[0xc0]; s.c1=d[0xc1]; s.c2=d[0xc2]|d[0xc3]<<8; s.c4=d[0xc4]; s.c8=d[0xc8]; s.r=d[0xc9]|d[0xca]<<8; s.cb=d[0xcb]|d[0xcc]<<8; s.d0=d[0xd0]; s.d1=d[0xd1]; s.fruit=d[0xd2]; s.d3=d[0xd3]; s.d4=d[0xd4]; s.idle=d[0x97]|d[0x98]<<8; s.house=d[0x94]; s.gd=d[0x9f]; s.tick=g.tick; s.frz=g.frz;
+  s.dots=e[0x0e]; s.e0c=e[0x0c]; s.e0d=e[0x0d]; s.e0f=e[0x0f]; s.e10=e[0x10]; s.e11=e[0x11]; s.e12=e[0x12]; s.pat=pw(d+0x46); s.patb=pw(d+0x4a); s.el2=pw(d+0x4e); s.el1=pw(d+0x52); for(int a=0;a<0x400;a++) if(g.t[a]==0x10||g.t[a]==0x14) s.dot[a>>5]|=1u<<(a&31); return ok; }
+// back into a copy of the start state g0: every byte that the model can change
+static void toG(const S&s,const G&g0,G&g){ g=g0; u8*d=g.d,*e=g.e; for(int n=0;n<4;n++){ const Gh&q=s.g[n]; u8*p=d+2*n; p[0]=q.x; p[1]=q.y; p[0x31]=q.l; p[0x32]=q.h; p[0x0a]=q.nl; p[0x0b]=q.nh; setv(p+0x14,q.v); setv(p+0x1e,q.w); d[0x28+n]=q.dir; d[0x2c+n]=q.nd; d[0xa0+n]=q.st; d[0xa7+n]=q.blue; d[0xac+n]=q.eye; d[0xb1+n]=q.rev; d[0x99+n]=q.tun; upw(d+PN[n],q.pn); upw(d+PT[n],q.pt); upw(d+PN[n]+4,q.pb); }
+  d[8]=s.px; d[9]=s.py; d[0x39]=s.pl; d[0x3a]=s.ph; setv(d+0x1c,s.pv); setv(d+0x26,s.pw); d[0x30]=s.pd; d[0x3c]=s.p3c; d[0xbf]=s.bf; d[0x9d]=s.c9d; d[0x9e]=s.c9e; d[0xa4]=s.a4; d[0xa5]=s.a5; d[0xa6]=s.a6; d[0xab]=s.ab; d[0xb5]=s.b5; d[0xb6]=s.b6; d[0xb7]=s.b7; d[0xc0]=s.c0; d[0xc1]=s.c1; d[0xc2]=s.c2; d[0xc3]=s.c2>>8; d[0xc4]=s.c4; d[0xc8]=s.c8; d[0xc9]=s.r; d[0xca]=s.r>>8; d[0xcb]=s.cb; d[0xcc]=s.cb>>8; d[0xd0]=s.d0; d[0xd1]=s.d1; d[0xd2]=s.fruit; d[0xd3]=s.d3; d[0xd4]=s.d4; d[0x97]=s.idle; d[0x98]=s.idle>>8; d[0x94]=s.house; d[0x9f]=s.gd; g.tick=s.tick; g.frz=s.frz;
+  e[0x0e]=s.dots; e[0x0c]=s.e0c; e[0x0d]=s.e0d; e[0x0f]=s.e0f; e[0x10]=s.e10; e[0x11]=s.e11; e[0x12]=s.e12; upw(d+0x46,s.pat); upw(d+0x4a,s.patb); upw(d+0x4e,s.el2); upw(d+0x52,s.el1); for(int a=0;a<0x400;a++) if((g0.t[a]==0x10||g0.t[a]==0x14)&&!(s.dot[a>>5]>>(a&31)&1)) g.t[a]=0x40; }
+static void mktab(Tab&T,G&g){ memset(&T,0,sizeof T); for(int h=0;h<128;h++) for(int l=0;l<128;l++){ int b=0; for(int k=0;k<4;k++) if((tl(&g,l+VL[k],h+VH[k])&0xC0)==0xC0) b|=1<<k; int a=taddr(l,h); if(a<0x400){ if(COL[a]==0x1a) b|=0x10; if(COL[a]==0x1b) b|=0x20; if(g.t[a]==0x10) b|=0x40; if(g.t[a]==0x14) b|=0x80; } T.nb[h*128+l]=b; } memcpy(T.rom,ROM,0x2000);
+  const u8*d=g.d; for(int k=0;k<7;k++) T.times[k]=d[0x86+2*k]|d[0x87+2*k]<<8; T.idle=d[0x95]|d[0x96]<<8; T.blue=d[0xbd]|d[0xbe]<<8; for(int i=0;i<3;i++) T.rel[i]=d[0xb8+i]; T.elroy[0]=d[0xbb]; T.elroy[1]=d[0xbc]; T.play=g.e[4]==3; }

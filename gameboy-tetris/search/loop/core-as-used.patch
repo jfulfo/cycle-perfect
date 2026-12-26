@@ -1,0 +1,173 @@
+diff --git a/gb.c b/gb.c
+index 5714c09..188c0c4 100755
+--- a/gb.c
++++ b/gb.c
+@@ -3,11 +3,6 @@
+ #define UNLIKELY(x) __builtin_expect(!!(x),0)
+ #define LIKELY(x) __builtin_expect(!!(x),1)
+ 
+-// Interrupt timing. A CPU access in the M-cycle ending at time t sees every request made up to t. The CPU
+-// decides at that same moment whether the opcode it is about to fetch is replaced by a dispatch, so
+-// "interrupt taken instead of the fetch in M-cycle n" and "IF bit readable in M-cycle n" are the same n, for
+-// every source. In HALT the decision is made half an M-cycle earlier: a request made in the last 2 clocks
+-// (g->late) wakes the CPU one M-cycle later.
+ static void events(GB *g);
+ static inline void tick(GB *g){ g->t += 4; if (UNLIKELY(g->t >= g->next_ev)) events(g); }
+ 
+@@ -112,12 +107,11 @@ static void apu_write(GB *g, int r, uint8_t v){
+ }
+ 
+ // ------------------------------------------------------------------ PPU
+-static inline void request(GB *g, uint8_t bit){ g->iff |= bit; if (g->t - g->req_t < 2) g->late |= bit; }
+ static void stat_update(GB *g){
+   if (g->lcdc & 0x80) g->coin = g->cmp_valid && g->cmp_ly == g->lyc;   // LCD off: comparator frozen
+   uint8_t e = g->stat_en;
+   uint8_t l = (g->src0 && (e & 8)) || (g->src1 && (e & 0x10)) || (g->src2 && (e & 0x20)) || (g->coin && (e & 0x40));
+-  if (l && !g->statline) request(g, 2);
++  if (l && !g->statline) g->iff |= 2;
+   g->statline = l;
+ }
+ static int mode3_penalty(GB *g){
+@@ -138,31 +132,31 @@ enum { P_START, P_OAM, P_PRE3, P_MODE3, P_HIRQ, P_HVIS, P_V4, P_V8, P_V12 };
+ static void ppu_event(GB *g){
+   switch (g->ph) {
+   case P_START:                                 // dot 0 of a line; g->line already set
+-    g->ly = g->line; if (g->line != 144) g->src0 = 0;        // where the mode changes at dot 4, the old source holds until then
++    g->ly = g->line; g->src0 = 0;
+     if (g->line < 144) {
+-      g->mode = 0; g->oam_rb = 1; g->oam_wb = 0;
++      g->mode = 0; g->src1 = 0; g->oam_rb = 1; g->oam_wb = 0;
+       if (g->line) { g->cmp_valid = 0; g->src2 = 1; } else { g->cmp_valid = 1; g->cmp_ly = 0; }
+-      stat_update(g); NEXT(P_OAM, 2);
++      stat_update(g); NEXT(P_OAM, 4);
+     } else {
+-      if (g->line == 144) { g->mode = 0; g->src2 = 1; }
+-      g->cmp_valid = 0; stat_update(g); NEXT(P_V4, g->line == 153 ? 4 : 2);
++      if (g->line == 144) g->mode = 0; g->cmp_valid = 0;
++      stat_update(g); NEXT(P_V4, 4);
+     }
+     break;
+   case P_OAM:
+-    g->mode = 2; g->cmp_valid = 1; g->cmp_ly = g->line; g->oam_wb = 1; g->src1 = 0; g->src2 = 1; stat_update(g); g->src2 = 0; stat_update(g); NEXT(P_PRE3, 80); break;
++    g->mode = 2; g->cmp_valid = 1; g->cmp_ly = g->line; g->oam_wb = 1; g->src2 = 1; stat_update(g); g->src2 = 0; stat_update(g); NEXT(P_PRE3, 80); break;
+   case P_PRE3: g->oam_wb = 0; g->vram_rb = 1; NEXT(P_MODE3, 84); break;
+   case P_MODE3: g->mode = 3; g->oam_rb = g->oam_wb = g->vram_rb = g->vram_wb = 1; g->src2 = 0; stat_update(g);
+-    g->m3pen = mode3_penalty(g); NEXT(P_HVIS, 253 + g->m3pen); break;
+-  case P_HVIS: g->mode = 0; g->oam_rb = g->oam_wb = g->vram_rb = g->vram_wb = 0; NEXT(P_HIRQ, 254 + g->m3pen); break;
+-  case P_HIRQ: g->src0 = 1; stat_update(g);
++    g->m3pen = mode3_penalty(g); NEXT(P_HIRQ, 252 + g->m3pen); break;
++  case P_HIRQ: g->src0 = 1; stat_update(g); NEXT(P_HVIS, 253 + g->m3pen); break;
++  case P_HVIS: g->mode = 0; g->oam_rb = g->oam_wb = g->vram_rb = g->vram_wb = 0;
+     { uint64_t n = g->line_t0 + 456; g->line_t0 = n; g->line++; g->ph = P_START; g->ppu_ev = n; } break;
+   case P_V4:
+-    if (g->line == 144) { g->mode = 1; g->src0 = 0; g->src1 = 1; request(g, 1); g->vblanks++; g->last_vblank_t = g->t; stat_update(g); g->src2 = 0; }
++    if (g->line == 144) { g->mode = 1; g->src1 = 1; g->src2 = 1; g->iff |= 1; g->vblanks++; g->last_vblank_t = g->t; stat_update(g); g->src2 = 0; }
+     g->cmp_valid = 1; g->cmp_ly = g->line;
+-    if (g->line == 153) { g->ly = 0; stat_update(g); NEXT(P_V8, 6); break; }
++    if (g->line == 153) { g->ly = 0; stat_update(g); NEXT(P_V8, 8); break; }
+     stat_update(g);
+     g->line_t0 += 456; g->line++; g->ph = P_START; g->ppu_ev = g->line_t0; break;
+-  case P_V8: g->cmp_valid = 0; stat_update(g); NEXT(P_V12, 10); break;
++  case P_V8: g->cmp_valid = 0; stat_update(g); NEXT(P_V12, 12); break;
+   case P_V12: g->cmp_valid = 1; g->cmp_ly = 0; stat_update(g);
+     g->line_t0 += 456; g->line = 0; g->ph = P_START; g->ppu_ev = g->line_t0; break;
+   }
+@@ -193,17 +187,17 @@ static void set_slow(GB *g){
+ static void slow_tick(GB *g){
+   uint16_t d1 = gb_div16(g), d0 = d1 - 4;
+   if (g->tima_st == 2) g->tima_st = 0;
+-  if (g->tima_st == 1) { g->tima = g->tma; g->req_t = g->t; request(g, 4); g->tima_st = 2; }
++  if (g->tima_st == 1) { g->tima = g->tma; g->iff |= 4; g->tima_st = 2; }
+   if (tim_sig(g, d0) && !tim_sig(g, d1)) tima_inc(g);
+-  if ((g->sc & 0x81) == 0x81 && (d1 & 0x1FF) == 0) {   // falling edge of divider bit 8
+-    g->sb = g->sb << 1 | 1; if (++g->sc_bits == 8) { g->sc_bits = 0; g->sc &= 0x7F; g->req_t = g->t; request(g, 8); } }
++  if ((g->sc & 0x81) == 0x81 && ((d1 + 4) & 0x1FF) == 0) {   // falling edge of divider bit 8, one M-cycle ahead of what DIV reads show
++    g->sb = g->sb << 1 | 1; if (++g->sc_bits == 8) { g->sc_bits = 0; g->sc &= 0x7F; g->iff |= 8; } }
+   if (g->dma_delay && --g->dma_delay == 0) { g->dma_on = 1; g->dma_idx = 0; g->dma_src = g->dma_reg << 8; }
+   if (g->dma_on) { if (g->dma_idx == 160) g->dma_on = 0; else { g->dma_last = bus_read_dma(g, g->dma_src + g->dma_idx); g->oam[g->dma_idx++] = g->dma_last; } }
+   g->slow = (g->tac & 4) || g->tima_st || g->dma_on || g->dma_delay || (g->sc & 0x81) == 0x81;
+ }
+ static void events(GB *g){
+   if (g->slow) slow_tick(g);
+-  while (g->ppu_ev <= g->t) { g->req_t = g->ppu_ev; ppu_event(g); }
++  while (g->ppu_ev <= g->t) ppu_event(g);
+   while (g->apu_ev <= g->t) { apu_fs_step(g); g->apu_ev += 8192; }
+   uint64_t n = g->ppu_ev < g->apu_ev ? g->ppu_ev : g->apu_ev;
+   if (g->slow && g->t + 4 < n) n = g->t + 4;
+@@ -249,12 +243,13 @@ static void io_write(GB *g, uint16_t a, uint8_t v){
+     set_slow(g); return; }
+   case 0x05: if (g->tima_st == 2) return; if (g->tima_st == 1) g->tima_st = 0; g->tima = v; return;
+   case 0x06: g->tma = v; if (g->tima_st == 2) g->tima = v; return;
+-  case 0x07: { int o = tim_sig(g, gb_div16(g)); g->tac = v & 7; if (o && !tim_sig(g, gb_div16(g))) tima_inc(g);
++  case 0x07: { int o = tim_sig(g, gb_div16(g)); g->tac = v & 7; if (o && !tim_sig(g, gb_div16(g))) { tima_inc(g);
++      if (g->tima_st == 1) { g->tima = g->tma; g->iff |= 4; g->tima_st = 2; } }   // glitch overflow reloads within the same M-cycle (mooneye rapid_toggle)
+     set_slow(g); return; }
+   case 0x0F: g->iff = v & 0x1F; return;
+   case 0x40: lcdc_write(g, v); return;
+-  case 0x41: if (g->lcdc & 0x80) { // DMG quirk: behaves as if all enables were set for one cycle. The mode 2
+-      g->stat_en = 0x78; stat_update(g); }                 // source is only a pulse, so nothing happens during the rest of mode 2 (gambatte m1/lycint_*)
++  case 0x41: if (g->lcdc & 0x80) { // DMG quirk: behaves as if all enables were set for one cycle
++      uint8_t s2 = g->src2; g->stat_en = 0x78; if (g->mode == 2) g->src2 = 1; stat_update(g); g->src2 = s2; }
+     g->stat_en = v & 0x78; stat_update(g); return;
+   case 0x42: g->scy = v; return; case 0x43: g->scx = v; return; case 0x44: return;
+   case 0x45: g->lyc = v; stat_update(g); return;
+@@ -357,30 +352,28 @@ static void cb(GB *g){
+   }
+ }
+ static void dispatch(GB *g){
+-  g->ime = 0; tick(g);                                      // the first M-cycle has already passed
++  g->ime = 0; g->halted = 0; tick(g); tick(g);
+   g->sp--; W(g, g->sp, g->pc >> 8);
+-  uint8_t e = g->ie; g->sp--; tick(g); uint8_t q = e & g->iff & 0x1F; wr(g, g->sp, (uint8_t)g->pc);
++  uint8_t q = g->ie & g->iff & 0x1F;
++  g->sp--; W(g, g->sp, (uint8_t)g->pc);
+   if (q) { int n = __builtin_ctz(q); g->iff &= ~(1 << n); g->pc = 0x40 + 8*n; } else g->pc = 0;
+   tick(g);
+ }
+ void gb_step(GB *g){
+-  g->late = 0; tick(g);                                     // first M-cycle of whatever comes next
+-  if (UNLIKELY(g->locked)) return;
++  if (UNLIKELY(g->locked)) { tick(g); return; }
+   if (UNLIKELY(g->halted)) {
+-    if (g->halted == 2) {                                    // the end of the HALT opcode's own M-cycle: not asleep yet
+-      g->halted = 1; if (!(g->ie & g->iff & 0x1F)) return;
+-      if (g->ime) g->pc--; else g->halt_bug = 1;             // HALT is not completed: the handler returns to it, or the next opcode is read twice
+-    } else if (!(g->ie & g->iff & ~g->late & 0x1F)) return;
++    if (!(g->ie & g->iff & 0x1F)) { tick(g); return; }
+     g->halted = 0;
+   }
+   if (UNLIKELY(g->ime && (g->ie & g->iff & 0x1F))) { dispatch(g); return; }
+   if (UNLIKELY(g->ei_delay)) { g->ei_delay = 0; g->ime = 1; }   // EI takes effect after the instruction that follows it
+-  uint8_t op = rd(g, g->pc);
++  uint8_t op = R(g, g->pc);
+   if (UNLIKELY(g->halt_bug)) g->halt_bug = 0; else g->pc++;
+   int x = op >> 6, y = (op >> 3) & 7, z = op & 7;
+   if (x == 1) {
+     if (op == 0x76) {
+-      g->halted = 2; return; }
++      if (!g->ime && (g->ie & g->iff & 0x1F)) g->halt_bug = 1; else g->halted = 1;
++      return; }
+     if (op == 0x40) g->brk = 1;
+     uint8_t v = g8(g, z); s8(g, y, v); return;
+   }
+diff --git a/gb.h b/gb.h
+index ae45c08..9d843f7 100755
+--- a/gb.h
++++ b/gb.h
+@@ -34,7 +34,7 @@ typedef struct {
+ typedef struct GB {
+   // --- CPU
+   uint8_t r[8]; uint16_t sp, pc;
+-  uint8_t ime, ei_delay, halted, halt_bug, locked;   // halted: 2 = HALT opcode just read, 1 = asleep
++  uint8_t ime, ei_delay, halted, halt_bug, locked;
+   // --- clocks. Only differences between these matter to the machine.
+   uint64_t t;             // clocks since hand-off
+   uint64_t next_ev;       // earliest pending event
+@@ -65,7 +65,6 @@ typedef struct GB {
+   // --- memory
+   uint8_t vram[0x2000], wram[0x2000], oam[0xA0], hram[0x7F];
+   // --- not machine state
+-  uint64_t req_t; uint8_t late;   // time of the event being handled; requests made in the last 2 clocks
+   uint64_t vblanks;       // number of vblank interrupts requested so far
+   uint64_t last_vblank_t; // time of the last one
+   uint32_t div_reads;     // reads of FF04 since cleared by the host

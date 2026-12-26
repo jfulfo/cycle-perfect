@@ -1,0 +1,10 @@
+// coins MOVIE: replays a movie to its last energizer eaten with a ghost, then tries coin timings and other legal inputs that leave play unchanged; prints the range of T
+#include "pm.h"
+static int T,ate,ie,c8,c19; static void frame(M*m){ int en=0; T=ate=0; ie=c8=c19=0; while(m->cyc<FRAME_END){ if(m->irq_pend&&m->z.iff1&&!m->z.ei){ m->irq_pend=0; m->cyc+=z80_im2(m); } u16 pc=m->z.pc.w; if(pc==0x23A7){ int k=m->z.af.b.h; en=(k==0x19&&m->z.bc.b.h==1); if(!ie) ie=m->cyc; if(k>=8&&k<=11&&!c8) c8=m->cyc; if(k==0x19) c19=m->cyc; } else if(pc==0x2A6E){ if(en){ T=m->cyc; en=0; } } else if(pc==0x1780) ate=1; m->cyc+=z80_step(m); } m->cyc-=FRAME_CYC; m->frame++; m->irq_pend=m->irq_mask; }
+static u8 b[90000][2]; static int h[200];
+int main(int c,char**v){ rom_load(); FILE*f=fopen(v[1],"rb"); int n=fread(b,2,90000,f); M m,mid; pm_reset(&m,0xED); int last=-1,LT=0,li=0,l8=0,l19=0,pt=0; for(int i=0;i<n;i++){ pm_in(&m,b[i][0],b[i][1]); frame(&m); if(ate&&pt&&!(b[i][0]&RACK)){ last=i-1; } pt=T; }
+  if(last<0){ printf("no event\n"); return 1; } pm_reset(&m,0xED); int st=last-140; for(int i=0;i<=last;i++){ if(i==st) mid=m; pm_in(&m,b[i][0],b[i][1]); frame(&m); } printf("event frame %d: T %d (interrupt end %d, text %d, directions %d), score %d\n",last,T,ie,c8-ie,c19-c8,pm_score(&m,0)); int T0=T;
+  // finer: every pair of coin start times and widths; T values from 50400 up, and which patterns land in 50676..50686
+  int mx=0; long cnt=0,win=0; static int hh[2000]; M cp[130]; m=mid; for(int i=st;i<=last;i++){ if(last-i<130) cp[last-i]=m; pm_in(&m,b[i][0],b[i][1]); frame(&m); }
+  for(int k=1;k<120;k++) for(int wd=1;wd<=8;wd++) for(int k2=0;k2<k;k2+=(k2?3:1)){ int S0=k; m=cp[k]; for(int i=last-k;i<=last;i++){ int j=last-i,co=0; if(j<=k&&j>k-wd) co=COIN1; if(k2&&j<=k2&&j>k2-wd) co|=COIN2; pm_in(&m,(b[i][0]&~(COIN1|COIN2))|co,b[i][1]); frame(&m); } cnt++; if(T>mx) mx=T; if(T>50300&&T<50900) hh[T-50300]++; if(T>=50676&&T<=50686){ win++; if(win<6) printf("  window: coins %d,%d width %d T %d\n",k,k2,wd,T); } }
+  printf("%ld patterns, largest T %d, in 50676..50686: %ld\n",cnt,mx,win); }

@@ -97,6 +97,6 @@ sh play.sh whole NEWFOLDER            # both whole games, no window: 4 minutes
 
 ## How it was made
 
-A search program played level 9 with only such pushes and looked for a moment in which an energizer, a ghost and enough work for the processor come together. The work comes from the ghosts: how far each of them moves in that frame. Finds were played back in our own emulator with many times for the coin, then in MAME.
+A search program played level 9 with only such pushes and looked for a moment in which an energizer, a ghost and enough work for the processor come together. The work comes from the ghosts: how far each of them moves in that frame. Finds were played back in our own emulator with many times for the coin, then in MAME. The programs are in [search](search/README.md).
 
 A project by jfulfo and Claude. jfulfo chose the direction and the game, supplied their own copy of it and made the decisions. Claude, an AI model by Anthropic working as several agents, found the bug, wrote the emulator and the search, and made the game, the kit and this text. The project is independent: Anthropic and the makers of Pac-Man and MAME have nothing to do with it.

@@ -1,0 +1,22 @@
+#include "play.hpp"
+#include <map>
+#include <set>
+#include <thread>
+#include <mutex>
+// what really happens: acts, ends of counts, cells written, damage sizes, odd events. args: threads fights seed
+static std::mutex mu; static std::map<std::string,long> ev; static std::map<int,long> acts,macts; static std::map<int,std::set<int>> endT,endM; static std::map<int,long> dmg; static long pics=0; static std::set<int> written;
+struct W:Hook{ bool w[2048]={0}; bool on=false; void wr(u16 a,u8 v,u16 pc)override{ if(on) w[a&0x7ff]=true; } };
+int main(int c,char**v){ loadrom("../roms/punchout.nes"); Nes base=bellstate(1715); int TH=atoi(v[1]),N=atoi(v[2]); std::vector<std::thread> th; for(int t=0;t<TH;t++) th.emplace_back([&,t]{ G g(atoi(v[3])*100+t); W hk; for(int k=0;k<N;k++){ Nes n=base; int sk=g()%4?8:0; Actor a(g(),sk?4:g()%5,sk); bool god=g()%3>0; n.hk=0; std::map<std::string,long> e; std::map<int,long> A,M,D; std::map<int,std::set<int>> ET,EM; u8 pr[2048]; int who=0; long pc=0;
+   for(int i=0;i<7000;i++){ memcpy(pr,n.ram,2048); if(god&&n.ram[0x391]<0x20&&n.ram[5]==0)n.ram[0x391]=g()%3?0x60:0x30; if(g()%500==0&&n.ram[5]==0&&n.ram[0x398]>8)n.ram[0x398]=1+g()%8; memcpy(pr,n.ram,2048); if(!a.plan(n))break; n.hk=&hk; hk.on=true; bool ok=n.ff(a.bt); n.hk=0; if(!ok||n.ram[6]!=1) break; const u8*r=n.ram; pc++; if(r[0]!=1){ char s[40]; snprintf(s,40,"fight over 00=%02X M%02X T%02X",r[0],r[0x50],r[0x90]); e[s]++; break; }
+     A[r[0x90]&0x7f]++; M[r[0x50]&0x7f]++; if(r[0xba])e["BA not 0"]++; if(r[0x342])e["star held"]++; if(r[0x3cb])e["3CB not 0"]++; if(r[0x3b0]==0xe)e["3B0=0E"]++; if(r[0x4c]&1)e["combination"]++; if(r[0x55]>=0x9e&&r[5]==0&&!(r[0x301]&1))e["Mac script in subroutine, clock running"]++; if(r[0x54]<0&&0)e[""]++;
+     if(r[0x59]&&r[0x50]==1)e["59 not 0 while standing"]++;
+     if(r[0x398]<pr[0x398]) D[pr[0x398]-r[0x398]]++; if(r[0x398]<pr[0x398]&&r[0x391]<pr[0x391])e["both hurt in one picture"]++; if((pr[0x301]&1)&&r[0x398]<pr[0x398]&&r[5]==0)e["Tyson hurt while the clock stands"]++;
+     if((r[0x301]&1)&&!(pr[0x301]&1)&&r[5]==0) e["clock stopped without a fall"]++;
+     if(r[5]&&!pr[5]){ who=r[5]; char s[60]; snprintf(s,60,"fall of %s 3C1=%02X 3C9=%02X 3CA=%02X 8F=%d",who==1?"Tyson":"Mac",pr[0x3c1],pr[0x3c9],pr[0x3ca],pr[0x8f]); e[s]++; if(r[0x4a])e[who==1?"4A not 0 at fall of Tyson":"4A not 0 at fall of Mac"]++; }
+     if(who&&r[5]==0&&!(r[0x301]&1)&&r[0]==1){ static const int cl[]={0x50,0x51,0x53,0x54,0x55,0x90,0x91,0x93,0x94,0x95,0x36,0x342,0xbc,0x328,0x329,0x32a,0x4a,0x4b,0x4c,0xac,0x4fd,0x4fe,0x4ff,0x6a,0x6b,0xbb,0x68,0xab,0xba,0x96,0x56,0x58,0x98,0x343,0x347,0x391,0x398,0x3c5,0x9a,0x97,0x8e,0x3cb,0x3c1,0x323,0x324,0xb6,0xb7,0xb8,0xb9}; auto&E=who==1?ET:EM; for(int q:cl)E[q].insert(r[q]); e[who==1?"count over Tyson ended":"count over Mac ended"]++; who=0; } }
+   std::lock_guard<std::mutex> l(mu); pics+=pc; for(auto&x:e)ev[x.first]+=x.second; for(auto&x:A)acts[x.first]+=x.second; for(auto&x:M)macts[x.first]+=x.second; for(auto&x:D)dmg[x.first]+=x.second; for(auto&x:ET)endT[x.first].insert(x.second.begin(),x.second.end()); for(auto&x:EM)endM[x.first].insert(x.second.begin(),x.second.end()); }
+   std::lock_guard<std::mutex> l(mu); for(int i=0;i<2048;i++)if(hk.w[i])written.insert(i); }); for(auto&x:th)x.join();
+ printf("pictures %ld\nTyson acts:",pics); for(auto&x:acts)printf(" %02X(%ld)",x.first,x.second); printf("\nMac acts:"); for(auto&x:macts)printf(" %02X(%ld)",x.first,x.second); printf("\ndamage to Tyson:"); for(auto&x:dmg)printf(" %d(%ld)",x.first,x.second); puts(""); for(auto&x:ev)printf(" %s: %ld\n",x.first.c_str(),x.second);
+ for(int q=0;q<2;q++){ printf("%s:",q?"after count over Mac":"after count over Tyson"); for(auto&x:q?endM:endT){ printf(" %X={",x.first); int k=0; for(int y:x.second)if(k++<14)printf("%02X ",y); if(k>14)printf("..%d",k); printf("}"); } puts(""); }
+ static bool L[2048]; { const char*s="0 5 30-32 36-3D 4A-4D 50-56 58-5B 68 6A 6B 70 71 74-77 7D-7F 8E-9B 9D-9F AB AC AF-B1 B4-BD C0-CA CF 300 301 320-324 328-32A 340-344 347 348 390 391 397 398 39E 3B0 3B1 3C0-3C5 3C9-3CB 3D2 3E5 4D0-4D3 4FD-4FF 500-50D 520-52D 560-56D 580-58F 5AF 5B8-5BC 5C5 5D2"; while(*s){ char*e; int a=strtol(s,&e,16),b=a; if(*e=='-')b=strtol(e+1,&e,16); for(;a<=b;a++)L[a]=true; s=e; while(*s==' ')s++; } }
+ printf("written in the fight, not in section 3:"); int st=-1; for(int i=0;i<=2048;i++){ bool on=i<2048&&written.count(i)&&!L[i]&&!(i>=0x100&&i<0x300); if(on&&st<0)st=i; if(!on&&st>=0){ if(st==i-1)printf(" %X",st); else printf(" %X-%X",st,i-1); st=-1; } } puts(""); }

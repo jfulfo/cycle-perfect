@@ -1,0 +1,4 @@
+// exact contra.nes contra.starts file.ev : plain step-by-step runner only; no byte set by hand unless the file says so
+#include "common.hpp"
+int main(int c,char**v){ load_rom(v[1]); loadlegal(v[2]); auto in=loadev(v[3]); static Nes n; boot(n); int hand=0,deep=0; for(size_t i=0;i<in.size();i++){ if(in[i].k) hand++; frame(n,in[i]); if(nested&&n.ram[0x2c]>=2) deep=max(deep,0xFC-nestS); if(offl||(n.trip&~T_MISALIGN)){ printf("frame %zu of %zu: off list %d pc %04X from %04X bank %d S %02X | trip %02X pc %04X from %04X\n",i+1,in.size(),offl,offpc,offfrom,offbank,offS,n.trip,n.trip_pc,n.trip_from); break; } }
+ printf("frames %zu, frames with bytes set by hand %d, deepest nested %d, S %02X, level %d screen %d weapons %02X/%02X lives %d/%d\n",in.size(),hand,deep,n.s,n.ram[0x30]+1,n.ram[0x64],n.ram[0xaa],n.ram[0xab],n.ram[0x32],n.ram[0x33]); }

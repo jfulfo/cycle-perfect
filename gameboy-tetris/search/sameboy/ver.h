@@ -1,0 +1,2 @@
+#define GB_VERSION "1.0.5"
+#define GB_COPYRIGHT_YEAR "2026"

@@ -61,4 +61,6 @@ It should print `NO END BY FRAME 2382`. We ran this in an empty folder, and it d
 
 The folders `build/` and `local/` then hold parts of the game. Do not pass them on.
 
+The further tests, the attempts to refute the result and the search on a graphics card are in [search](search/README.md).
+
 Search, programs and text were made by AI agents (Claude).

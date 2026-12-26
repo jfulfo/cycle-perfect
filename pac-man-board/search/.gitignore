@@ -1,0 +1,13 @@
+# Everything without a dot in its name is made by build.sh or by the searches.
+/logs/
+/fast/*
+!/fast/*.*
+/gate/*
+!/gate/*.*
+/chip/*
+!/chip/*.*
+/zex/*
+!/zex/*.*
+/rob/*
+!/rob/*.*
+*.o

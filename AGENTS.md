@@ -9,6 +9,7 @@ This repository holds results about old video games: recordings of button presse
 | What exactly is claimed, and how sure is it? | [STATEMENTS.md](STATEMENTS.md): every claim in one sentence, with its status and its main limit |
 | How was one result made and tested? | the `README.md` in its folder; some folders also have a `paper.pdf` |
 | What is the exact statement of a proof? | `Statement.lean` in its folder. If a text differs from it, that file counts |
+| With which programs was it searched? | `search/README.md` in its folder; shared programs are in [tools/search](tools/search) |
 | Are the models right? | [MODELS.md](MODELS.md) |
 | Size and SHA-256 of a recording or table? | [FILES.md](FILES.md) |
 | What went wrong on the way? | [history.md](history.md) |
@@ -45,6 +46,8 @@ Good first steps, each a few minutes at most. `NEWFOLDER` is a folder that does 
 | Contra, from the first level to the ending, about a minute; BizHawk 2.11.1 and your own copy of the American version, on Windows in Git Bash | `cd contra && BIZHAWK=/path/to/EmuHawk.exe ROM=/path/to/contra.nes sh play.sh check NEWFOLDER` | the ending begins in frame 3487, and `OK` at the end. With `control-shot` after `NEWFOLDER` no ending comes, and it must say `FAILED` |
 | Game Boy Tetris, the simple case, 2 to 4 minutes; needs [elan](https://github.com/leanprover/elan) | `cd gameboy-tetris && sh check.sh simple` | the last line `OK: ReportSimple is as published` |
 
+The programs in the `search` folders are working tools, and no check needs them. Some take hours, several gigabytes of memory or a graphics card: ask before you start one.
+
 The other proofs take from 3 minutes to over an hour. The table under "How to check a proof" in [README.md](README.md) gives the command, time and memory of each. Look at the memory before you start one, and do not start several at once.
 
 ## If a check fails
@@ -56,7 +59,7 @@ The other proofs take from 3 minutes to over an hour. The table under "How to ch
 
 ## If you change something
 
-- **Never commit a game or parts of it:** no ROM, no memory dump, no save state, no `.lake/` folder (the build puts the bytes of the game there).
+- **Never commit a game or parts of it:** no ROM, no memory dump, no save state, no `.lake/` folder (the build puts the bytes of the game there), and nothing that a program in a `search` folder makes from the game.
 - Do not edit recordings, movies, tables or files named `*.expected`. If one really has to change, check it again from the start and update [FILES.md](FILES.md).
 - Keep each claim the same in the folder's `README.md`, in [README.md](README.md) and in [STATEMENTS.md](STATEMENTS.md).
 - A new claim needs a command that checks it, a control that must fail, and its limits.

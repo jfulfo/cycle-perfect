@@ -1,0 +1,4 @@
+// vfy MOVIE: the energizer frame of the last event as counted by the emulator: score, lives, players, thousands before and after each frame from 2 before to 6 after; coins used in the last 130 frames
+#include "pm.h"
+#define MX 400000
+static u8 b[MX][2]; int main(int c,char**v){ rom_load(); static M m; FILE*f=fopen(v[1],"rb"); int n=fread(b,2,MX,f); if(n<1000) return 2; int from=n-atoi(v[2]); pm_reset(&m,0xED); int L=0; long mn=99; for(int i=0;i<n;i++){ pm_step(&m,b[i][0],b[i][1]); int l=MB(&m,0x4E14); if(i>2000&&l<L) printf("life lost at frame %d\n",i); L=l; if(i>=from) printf("frame %d in %02X score %d lives %d players-1 %d level %d dots %d blue %d ghost states %d%d%d%d\n",i,b[i][0],pm_score(&m,0),l,MB(&m,0x4E70),MB(&m,0x4E13)+1,MB(&m,0x4E0E),MB(&m,0x4DA6),MB(&m,0x4DAC),MB(&m,0x4DAD),MB(&m,0x4DAE),MB(&m,0x4DAF)); } }

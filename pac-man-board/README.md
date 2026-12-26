@@ -92,5 +92,6 @@ Each check prints `OK` or `FAILED`. Tested on Debian under Windows (WSL); not tr
 - [recordings](recordings): A, its control and B, two bytes for each picture, packed with gzip
 - [play.c](play.c), `pm.h`, `z80.h`, `z80core.inc`: the fast model
 - [gate](gate): the slow model of the gates and the program that compares the two
+- [search](search/README.md): the programs that looked for the event and the levels, and further tests of the model
 
 A project by jfulfo and Claude. jfulfo chose the direction and the game, supplied their own copy of it and made the decisions. Claude, an AI model by Anthropic working as several agents, read the diagram, wrote the models and the search, and made the games, the tests and this text. The project is independent: Anthropic and the makers of Pac-Man, MAME and MiSTer have nothing to do with it.

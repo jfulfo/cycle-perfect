@@ -78,7 +78,7 @@ with `export DKROM=$PWD/../rom`: `lake build ctl startcond cover`, then `.lake/b
 ### The search before the proof
 
 An exhaustive search had given the same answer earlier: 57,065,041 states without enemies, with the exact timer, repeated by a second program with the same count, and at most seven rivets. A second search without the two squares beside Kong went through 71,547,521
-states, again at most seven. The programs of these searches are not in this folder; the theorem does not use them. An earlier Lean theorem rested on an assumption that was false for the real game and was withdrawn, see [history.md](../history.md).
+states, again at most seven. The programs of these searches are in [search](search/README.md); the theorem does not use them. An earlier Lean theorem rested on an assumption that was false for the real game and was withdrawn, see [history.md](../history.md).
 
 ## The recording
 

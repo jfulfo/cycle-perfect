@@ -1,0 +1,4 @@
+# made from the game: never commit
+build/
+local/
+__pycache__/

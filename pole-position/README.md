@@ -73,7 +73,7 @@ At the end it prints the correct sum, MAME's own total and the comparison with o
 
 ## How it was made
 
-Our emulator of the two Z8002 programs was compared with MAME tick by tick. From it we made exact models of the car and of the traffic. A search over wheel, pedals and lever then looked for the fastest race that still passes many cars. The emulator and the search are not in this repository.
+Our emulator of the two Z8002 programs was compared with MAME tick by tick. From it we made exact models of the car and of the traffic. A search over wheel, pedals and lever then looked for the fastest race that still passes many cars. The emulator and the search are in [search](search/README.md); the search does not compile without our models of the car and of the traffic, which follow the game's program too closely to be published.
 
 ## What is not ours
 

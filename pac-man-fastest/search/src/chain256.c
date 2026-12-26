@@ -1,0 +1,6 @@
+// chain256 START.bin OUT.mov TURN1.mov TURN2.mov ...: plays the turns one after the other from the first frame of play of level 256; after each movie the stick is left alone until the next turn starts. Saves tmp/after.bin at the last start of a turn.
+#include "pm.h"
+static u8 o[200000][2]; int main(int c,char**v){ rom_load(); static M m; FILE*f=fopen(v[1],"rb"); fread(&m,sizeof m,1,f); fclose(f); int n=0,s0=pm_score(&m,0),last=0;
+ for(int i=3;i<c;i++){ static u8 b[20000][2]; f=fopen(v[i],"rb"); int k=fread(b,2,20000,f),st=n,li=MB(&m,0x4E14),c0=MB(&m,0x4E0E),dead=0,fr=pm_score(&m,0); fclose(f); int e=0; for(int j=0;j<20000;j++){ int o0=MB(&m,0x4E0E),sc=pm_score(&m,0); o[n][0]=j<k?b[j][0]:0; o[n][1]=0; pm_step(&m,o[n][0],0); n++; if(MB(&m,0x4E0E)!=o0) last=n; if(pm_score(&m,0)-sc>=5000) printf("   fruit at %d\n",j+1); if(MB(&m,0x4DA5)&&!dead) dead=j+1; if(MB(&m,0x4E04)==3&&e&&MB(&m,0x4E00)==3) break; if(MB(&m,0x4E04)!=3) e=1; if(i==c-1&&j>=k-1&&!dead) break; }
+  printf("turn %d: from %d, movie %d, caught %d, dots %d -> %d, lives %d -> %d, next turn from %d, score %+d\n",i-2,st,k,dead,c0,MB(&m,0x4E0E),li,MB(&m,0x4E14),n,(pm_score(&m,0)-s0+1000000)%1000000); }
+ printf("last dot eaten in frame %d, points %d\n",last,(pm_score(&m,0)-s0+1000000)%1000000); f=fopen(v[2],"wb"); fwrite(o,2,n,f); fclose(f); f=fopen("tmp/after.bin","wb"); fwrite(&m,sizeof m,1,f); }

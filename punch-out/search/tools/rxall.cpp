@@ -1,0 +1,17 @@
+// All 14 fights: the relaxed model (Rx), given the real buttons and the real random decisions, against the exact simulator. The model runs on by itself;
+// after a difference in a byte that is not picture, sound, score or random numbers it is set back. usage: rxall frames seed [wrong] [lo hi]
+// wrong: 1 = one decision in 50 is turned round (must be noticed).
+#include "../src/simrec.hpp"
+#include "../src/boot.hpp"
+#include "../src/key.hpp"
+#include <map>
+#include <random>
+int main(int c,char**v){ load_rom(ROMFILE); Sim::init(); Rx::init(); mkkey(); static bool isk[2048]; for(u16 k:KEY) isk[k]=true; isk[0x42]=isk[0x43]=false; /* background */ int N=atoi(v[1]),wrong=c>3?atoi(v[3]):0; int lo=c>4?atoi(v[4]):0,hi=c>5?atoi(v[5]):13; static Nes n; static SimR s,s0; static Rx m; m.breath=s.breath=false;
+  for(int k=lo;k<=hi;k++){ std::mt19937 r(atoi(v[2])+k); if(bootfight(n,k)<0){ puts("no bell"); continue; } s.from(n); s.breath=false; s0=s; m.from(n); static u8 TP0[2048]; memcpy(TP0,m.ram,2048); const bool KO=getenv("KEYONLY"); /* the model keeps nothing but the key bytes from one picture to the next */ std::map<int,long> D,D2; long cmp=0,keyd=0,bad=0,used=0,luckdiff=0,hits=0,kd=0,mk=0,ends=0,rest=0,cs=0,f3=0; std::map<int,int> up; u8 b=0; int hold=0; long life=0; std::map<int,long> special;
+    for(long i=0;i<N;i++){ if(hold--<=0){ hold=r()%10; static const u8 B[]={0,0x80,0x40,0x88,0x48,1,2,4,8,0x10,0x90,0x18,0,0}; b= r()%10? B[r()%14] : r()&255; if(r()%4==0) hold=0; } int hp=s.ram[0x398],mh=s.ram[0x391],st=s.ram[0x301];
+      if(s.ram[0]!=1||++life>9000){ rest++; if(s.ram[0]!=1) ends++; s=s0; s.ram[0x18]=r(); s.ram[0x19]=r(); s.ram[0x1E]=r(); m.load(s.ram); m.s=s.s; m.prg=s.prg; m.pb=s.pb; life=0; continue; }
+      if(r()%400==0){ int q=r()%4; int a=q==0?0x342:q==1?0x391:q==2?0x398:0x391; int w= q==0? r()%4 : q==1?0x60: q==2? 1+r()%0x60 : 1+r()%0x60; if(!s.ram[0x301]&&s.ram[0x391]&&s.ram[0x398]){ s.ram[a]=m.ram[a]=w; } hp=s.ram[0x398]; mh=s.ram[0x391]; }
+      if(!s.frame(b)){ bad++; s=s0; m.load(s.ram); m.s=s.s; continue; } u8 lk[24]; int nl=s.nl; memcpy(lk,s.lk,24); if(wrong&&nl&&r()%50==0) lk[r()%nl]^=1; if(KO){ static u8 z[2048]; memcpy(z,TP0,2048); for(u16 q:KEY) z[q]=m.ram[q]; memcpy(m.ram,z,2048); memcpy(m.ram+0x302,s.ram+0x302,0x10); memcpy(m.ram+0x1C0,s.ram+0x1C0,0x40); } m.OV=s.ov; bool ok=m.frame(INT[0],lk,nl); if(s.ram[0]!=1){ m.load(s.ram); m.s=s.s; continue; } cmp++; used+=nl; if(m.usedluck!=nl) luckdiff++;
+      if(s.ram[0x398]<hp) hits++; if(!s.ram[0x398]&&hp) kd++; if(!s.ram[0x391]&&mh) mk++; if(hp==0&&s.ram[0x398]) up[s.ram[0x398]]++; if(s.ram[0x68]==3) f3++; if(s.ram[0x342]) special[0x342]++; if(s.ram[0xBA]) special[0xBA]++; if(s.ram[0x3CB]) special[0x3CB]++;
+      if(st==0&&s.ram[0x301]) cs++; bool d=false; for(int j=0;j<2048;j++) if(s.ram[j]!=m.ram[j]&&!(j>=0x1C0&&j<0x200)){ if(isk[j]){ D[j]++; d=true; } else D2[j]++; } if(!ok||m.usedluck!=nl) d=true; if(d){ keyd++; m.load(s.ram); m.s=s.s; } }
+    printf("%2d %-7s frames %ld, different %ld (decisions asked differently %ld, refused %ld) | decisions %ld hits %ld knockdowns %ld, of Mac %ld, clock stops %ld, ends %ld, $68=3 %ld, stars %ld BA %ld 3CB %ld | key bytes:",k,OPN[k],cmp,keyd,luckdiff,bad,used,hits,kd,mk,cs,ends,f3,special[0x342],special[0xBA],special[0x3CB]); for(auto&x:D) printf(" %03X:%ld",x.first,x.second); printf(" | got up with:"); for(auto&x:up) printf(" %d(%d)",x.first,x.second); if(c>6){ printf(" | other bytes:"); for(auto&x:D2) printf(" %03X:%ld",x.first,x.second); } puts(""); fflush(stdout); } }

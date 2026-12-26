@@ -1,0 +1,13 @@
+// Power-on states that tools/align.cpp does not vary. Compares the GAME position with the reference at every frame, and says where it
+// stays equal; "shifted" = equal to the reference one frame later or earlier. usage: power2 ROM in.bin FRAMES
+#include "nes.hpp"
+#include <vector>
+static u32 dig(const Nes&n){ u32 h=0; for(int i=0x400;i<0x4C8;i++) h=h*31+n.ram[i]; static const u8 z[]={0x17,0x18,0x19,0x1A,0x62,0x64,0x68,0x70,0x71,0x73,0x74,0x75,0xB1,0xB2,0xBF,0xC0,0xD8,0xD9,0xDA,0xDB}; for(u8 a:z) h=h*31+n.ram[a]; for(int i=0x3F0;i<0x3FE;i++) h=h*31+n.ram[i]; return h; }
+static void rnd(u8*p,int k,u32 s){ for(int i=0;i<k;i++){ s=s*1664525u+1013904223u; p[i]=s>>24; } }
+int main(int c,char**v){ load_rom(v[1]); FILE*f=fopen(v[2],"rb"); long N=atol(v[3]); std::vector<u8> in(N); if(fread(in.data(),1,N,f)!=(size_t)N) return 1; std::vector<u32> ref(N); static Nes n;
+  printf("first byte of the ROM: bit 7 is %s by adding 1\n",((PRG[0]^(PRG[0]+1))&0x80)?"CHANGED":"not changed"); printf("byte at $E000: bit 7 is %s by adding 1\n",((PRG[0x6000]^(PRG[0x6000]+1))&0x80)?"CHANGED":"not changed");
+  Nes::brq=0; n.power(0,0); for(long i=0;i<N;i++){ n.frame_run(in[i]); ref[i]=dig(n); }
+  struct V{ const char*name; int par,al,q,kind; } T[]={{"other sprite-copy parity",1,0,0,0},{"other sprite-copy parity",1,-1,0,0},{"other sprite-copy parity",1,1,0,0},{"other sprite-copy parity",1,0,1,0},{"other sprite-copy parity",1,-1,1,0},{"other sprite-copy parity",1,1,1,0},{"video RAM, palette and sprites random",0,0,0,1},{"early picture register writes lost",0,0,0,2},{"mapper control $1F, banks random",0,0,0,3},{"blank flag up at power-on",0,0,0,4},{"blank flag up, movie without its first byte",0,0,0,5},{"blank flag up, movie without its first byte",0,-1,1,5},{"blank flag up, movie without its first byte",0,1,1,5}};
+  for(V&t:T){ Nes::parx=t.par; Nes::brq=t.q; Nes::warm=t.kind==2?29658:0; n.power(0,t.al); if(t.kind==1){ rnd(n.vram,2048,5); rnd(n.pal,32,6); for(int i=0;i<32;i++) n.pal[i]&=63; rnd(n.oam,256,7); } if(t.kind==3){ n.mctl=0x1F; n.mchr0=9; n.mchr1=22; n.mprg=0; n.banks(); } if(t.kind>=4) n.vbl=1; int o=t.kind==5;
+    long first=-1,cnt=0,sh=0,last=-1; for(long i=o;i<N;i++){ n.frame_run(in[i]); u32 d=dig(n); if(n.ram[0xC0]==4&&i>700&&d!=ref[i]){ if(first<0) first=i; cnt++; last=i; if((i&&d==ref[i-1])||(i+1<N&&d==ref[i+1])) sh++; } if(n.viol&V_RAMEXEC) break; }
+    printf("%s, picture %+d dot, branch rule %d: ",t.name,t.al,t.q); if(t.kind==2) printf("(%u writes lost) ",n.lost); if(n.viol&V_RAMEXEC) printf("CRASH at pc %04X; ",n.viol_pc); if(first<0) printf("same game position in all %ld frames\n",N); else printf("%ld frames differ (%ld of them shifted by one), first %ld, last %ld\n",cnt,sh,first,last); fflush(stdout); } }

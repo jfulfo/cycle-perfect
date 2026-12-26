@@ -1,0 +1,9 @@
+// prog ROM CLOSED.inp PROG.bin OUT.inp [frames after]: writes the loader and the program with the pads from the closed loop
+#include "pokes.hpp"
+int main(int c,char**v){ load_rom(v[1]); static Run r; vector<u8> in; int len; if(!loadhit(v[2],r,in,len)) return 1; Nes&n=r.n; int N=in.size()/2; vector<u8> B=readinp(v[3]); int I0=B[0],LL=B[1]; u8*LD=&B[2],*PR=&B[2+LL]; int PL=B.size()-2-LL;
+ n.pad=in[2*len];n.pad2=in[2*len+1]; r.toboundary(); for(int i=len+1;i<N;i++){ n.pad=in[2*i];n.pad2=in[2*i+1]; r.toboundary(); } char w=in[2*N-2]==0x84?'Y':in[2*N-2]==0x86?'X':'?'; if(w=='?'){ puts("bad end pad"); return 1; }
+ r.L.clear(); bool ok=settle(r,w); auto put=[&](u8 z,u8 b){ for(int t=0;t<4&&ok;t++){ ok=poke(r,w,z,b); if(ok&&n.ram[z]==b) return true; } printf("write %02X=%02X failed\n",z,b); return ok=false; };
+ for(int i=0;i<LL;i++) if(!put(0xA0+i,LD[i])) return 1; if(!put(0xC6,I0)) return 1; for(int i=0;i<LL;i++) if(n.ram[0xA0+i]!=LD[i]){ printf("loader byte %d changed\n",i); return 1; } printf("loader stands after %zu frames\n",r.L.size());
+ w=='Y'? r.step(0xA0,0xA0)&&r.step(0x84,0xFA) : r.step(0xA2,0xA0)&&r.step(0x86,0xFA); printf("FA=%02X pc %04X\n",n.ram[0xFA],n.pc);
+ auto fr=[&](u8 a,u8 b){ n.pad=a;n.pad2=b; r.L.push_back({a,b}); return r.toboundary(); }; bool st=false; int f=0; for(;f<400;f++){ int k=n.ram[0xC6]; if(k!=I0) st=true; if(st&&k==0) break; if(st&&((k-I0)&1)) puts("odd index at a boundary"); if(!st){ if(!fr(0xEA,0xEA)) break; } else if(!fr(PR[k-I0-2],PR[k-I0-1])) break; } int bad=0; for(int i=0;i<PL;i++) bad+=n.ram[0x600+I0+2+i]!=PR[i]; printf("loaded in %d frames, wrong bytes %d, jam %d pc %04X\n",f,bad,n.jam,n.pc);
+ saveinp(v[4],in,N,r.L,20); int T=c>5?atoi(v[5]):1500; for(int i=0;i<T;i++){ if(!fr(0,0)) break; if(i%150==0||i==T-1) printf(" +%d (frame %zu) pc %04X 18=%02X 38=%02X 3E=%02X 1B=%02X mask %02X\n",i,N+r.L.size(),n.pc,n.ram[0x18],n.ram[0x38],n.ram[0x3E],n.ram[0x1B],n.mask); } printf("jam %d\n",n.jam); }

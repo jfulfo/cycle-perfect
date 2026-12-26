@@ -1,1 +1,4 @@
 A project by jfulfo and Claude. The work of others is described in THIRD_PARTY.md.
+The emulators in tempest/search/engine, tools/search/donkey-kong-emulator and pole-position/search/emulator are written after source files of MAME,
+which are under the BSD-3-Clause license. The LICENSE-MAME.txt in each of these folders names the files, their copyright holders and the conditions.
+Parts of the emulator in tools/search/nes are written after the source of BizHawk and are under the MIT License of the BizHawk team, see LICENSE-BIZHAWK.txt there.

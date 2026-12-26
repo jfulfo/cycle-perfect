@@ -1,0 +1,19 @@
+// Inventory made by the machine. usage: inv ROM in.bin A0 E
+// 1. which state bytes are written between the anchor A0 and E; 2. at A0 disturb every byte alone (4 ways), replay the first 14
+// pieces, and see whether anything still differs: such a byte is PERSISTENT and needs an argument. 3. disturb all others together.
+#define WLOG
+#include "nes.hpp"
+#include "flat.hpp"
+static std::vector<u8> in; static bool same(const FS&a,const FS&b){ return a.b==b.b; }
+int main(int c,char**v){ load_rom(v[1]); Nes::brq=0; FILE*f=fopen(v[2],"rb"); int b; while((b=fgetc(f))!=EOF) in.push_back(b); long A0=atol(v[3]),E=std::min(atol(v[4]),(long)in.size()); static Nes n,s,q; n.power(0,0); long k=0; while(k<A0) n.frame_run(in[k++]);
+  s=n; int cnt=n.ram[0x1A],pc=0; long A=A0; { q=s; while(pc<14){ int o=q.ram[0x1A]; q.frame_run(in[A++]); if(q.ram[0x1A]!=o) pc++; } (void)cnt; } printf("anchor %ld, 14 pieces later %ld, end %ld\n",A0,A,E); FS ref,fs; flat(q,ref);
+  std::vector<char> per(ref.b.size(),0); size_t ns=2048+2048+32+256; u8*base[4]; size_t len[4]={2048,2048,32,256}; auto cell=[&](Nes&z,size_t i)->u8*{ base[0]=z.ram; base[1]=z.vram; base[2]=z.pal; base[3]=z.oam; for(int j=0;j<4;j++){ if(i<len[j]) return base[j]+i; i-=len[j]; } return 0; };
+  static u8 X[4]={0xFF,1,0x80,0x35}; auto test=[&](Nes&z)->bool{ z.viol=0; for(long i=A0;i<A;i++){ z.frame_run(in[i]); if(z.viol&(V_RAMEXEC|V_JAM)) return false; } flat(z,fs); return same(fs,ref); };
+  for(size_t i=0;i<ns;i++) for(int x=0;x<4&&!per[i];x++){ q=s; *cell(q,i)^=X[x]; if(!test(q)) per[i]=1; }
+  // registers and the like
+  std::string rp; struct R{ const char*n; u8 Nes::*m; }; R rs[]={{"ctrl",&Nes::ctrl},{"mask",&Nes::mask},{"oamaddr",&Nes::oamaddr},{"fx",&Nes::fx},{"rbuf",&Nes::rbuf},{"ppudb",&Nes::ppudb},{"mchr0",&Nes::mchr0},{"mchr1",&Nes::mchr1},{"mctl",&Nes::mctl},{"mprg",&Nes::mprg},{"msh",&Nes::msh},{"sh1",&Nes::sh1},{"sh2",&Nes::sh2},{"strobe",&Nes::strobe},{"a",&Nes::a},{"x",&Nes::x},{"y",&Nes::y}}; for(auto&r:rs){ bool bad=false; for(int x=0;x<4&&!bad;x++){ q=s; q.*(r.m)^=X[x]; if(!test(q)) bad=true; } if(bad){ rp+=" "; rp+=r.n; } } for(int i=0;i<0x18;i++){ bool bad=false; for(int x=0;x<4&&!bad;x++){ q=s; q.apu[i]^=X[x]; if(i==0x15) continue; if(!test(q)) bad=true; } if(bad){ char t[20]; sprintf(t," apu%02X",i); rp+=t; } }
+  int j=0,jr=0; std::vector<std::vector<u8>> fails; for(u32 sd=1;sd<=20;sd++){ q=s; u32 r=sd*7919; for(size_t i=0;i<ns;i++) if(!per[i]){ r=r*1664525u+1013904223u; *cell(q,i)=r>>24; } j++; bool ok=test(q); jr+=ok; if(!ok){ std::vector<u8> z(ns); for(size_t i=0;i<ns;i++) z[i]=*cell(q=s,i); r=sd*7919; for(size_t i=0;i<ns;i++) if(!per[i]){ r=r*1664525u+1013904223u; z[i]=r>>24; } fails.push_back(z); } } printf("all non-persistent memory bytes set to random values together: %d of %d trials end in the same complete state\n",jr,j);
+  for(auto&z:fails){ std::vector<size_t> set; for(size_t i=0;i<ns;i++) if(!per[i]) set.push_back(i); auto fail=[&](const std::vector<size_t>&t){ q=s; for(size_t i:t) *cell(q,i)=z[i]; return !test(q); };
+    size_t g=2; while(set.size()>1){ bool red=false; size_t L=(set.size()+g-1)/g; for(size_t p=0;p<set.size()&&!red;p+=L){ std::vector<size_t> t(set.begin()+p,set.begin()+std::min(set.size(),p+L)); if(fail(t)){ set=t; g=2; red=true; break; } std::vector<size_t> u(set.begin(),set.begin()+p); u.insert(u.end(),set.begin()+std::min(set.size(),p+L),set.end()); if(g>2&&fail(u)){ set=u; g=std::max(g-1,(size_t)2); red=true; } } if(!red){ if(g>=set.size()) break; g=std::min(g*2,set.size()); } }
+    printf("smallest failing set:"); for(size_t i:set) printf(" %s=%02X(was %02X)",ref.nm[i].c_str(),z[i],*cell(s,i)); fail(set); int d=0; printf(" ; still different at the end:"); for(size_t i=0;i<ref.b.size()&&d<12;i++) if(fs.b[i]!=ref.b[i]){ printf(" %s",ref.nm[i].c_str()); d++; } puts(""); }
+}

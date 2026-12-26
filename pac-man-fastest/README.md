@@ -95,6 +95,6 @@ A model of the game in C plays one board: Pac-Man, the ghosts, the dots, the fru
 
 From level 21 to level 255 the rules and speeds stay the same, and play begins in the same state but for the score, the level number and the clock. The clock only changes how long a fruit stays, and our board eats each fruit in time. So one board serves for 235 levels.
 
-The search programs are not in this repository yet, because they are still being changed. The recording does not need them.
+The search programs are in [search](search/README.md). The recording does not need them.
 
 A project by jfulfo and Claude. jfulfo chose the direction and the game, supplied their own copy of it and made the decisions. Claude, an AI model by Anthropic working as several agents, wrote the emulator, the model and the search, and made the game, the tests and this text. The project is independent: Anthropic and the makers of Pac-Man and MAME have nothing to do with it.

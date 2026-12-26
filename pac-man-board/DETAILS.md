@@ -130,7 +130,7 @@ Only level 9 was simulated, with another route than in recording A: 50 pushes of
 | typical error 3 pictures, the exact push always hit | 45 (1.5 %) |
 | typical error 2 pictures, 1 picture for the exact push | 24 (0.8 %) |
 
-That the clock is right only about once in ten times is already in these numbers. The chance to reach level 9 as planned is not. The programs for this simulation are not in this folder.
+That the clock is right only about once in ten times is already in these numbers. The chance to reach level 9 as planned is not. The programs for this simulation are `hum2.c` and `humA.sh` in [search/fast](search/README.md).
 
 ## The diagrams
 

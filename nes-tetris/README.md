@@ -160,7 +160,7 @@ The tests in the other rows are the author's and were not repeated by a second a
 ## Files
 
 `NesLean/` the model and the proofs that do not depend on the ROM; `Machine.lean` is the console. `NesLean/Starts.lean` is the part for all starts. `tools/` cuts the movie, writes the Lean files of the replay and makes the tables in `starts/`. `emulator/` is our C++
-emulator, which found the movie together with programs that are not in this folder. `tests/` the comparisons; they need published test files and traces that are not included.
+emulator, which found the movie together with the programs in [search](search/README.md). `tests/` the comparisons; they need published test files and traces that are not included.
 
 ## Earlier work
 

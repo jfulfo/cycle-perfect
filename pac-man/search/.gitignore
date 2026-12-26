@@ -1,0 +1,6 @@
+# Made by build.sh and by the searches.
+/bin/
+/local/
+/gpu/local/
+/.tmp/
+/src/multigame2.c

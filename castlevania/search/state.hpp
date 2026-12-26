@@ -1,0 +1,6 @@
+#pragma once
+#include "nes.hpp"
+static int DPH=154;
+static bool load_state(Nes&n,const char*dir,int fr,int skew=2){ char p[300]; u8 b[12576]; sprintf(p,"%s/st%d.bin",dir,fr); FILE*f=fopen(p,"rb"); if(!f||fread(b,1,12576,f)!=12576) return false; fclose(f); n.power(0); memcpy(n.ram,b,2048); memcpy(n.vram,b+2048,2048); memcpy(n.pal,b+4096,32); memcpy(n.oam,b+4128,256); sprintf(p,"%s/vr%d.bin",dir,fr); f=fopen(p,"rb"); if(!f||fread(n.chrram,1,8192,f)!=8192) return false; fclose(f);
+  sprintf(p,"%s/dump.txt",dir); f=fopen(p,"r"); char l[2000]; bool ok=false; while(fgets(l,2000,f)){ int q; if(sscanf(l,"frame %d",&q)==1&&q==fr){ auto g=[&](const char*k){ char*z=strstr(l,k); return z?atoi(z+strlen(k)):0; }; n.a=g(" A="); n.x=g(" X="); n.y=g(" Y="); n.s=g(" S="); n.pc=g(" PC="); n.p=(g("C=")?1:0)|(g("Flag Z=")?2:0)|(g("Flag I=")?4:0)|(g("Flag D=")?8:0)|0x20|(g("Flag V=")?0x40:0)|(g("Flag N=")?0x80:0); ok=true; } } fclose(f);
+  if(n.pc>=0xC032&&n.pc<=0xC040) n.pc=0xC032; n.ctrl=n.ram[0xFF]|0x80; n.mask=n.ram[0xFE]; n.m2p=6; n.map(); n.fs=3000000; n.cyc=(n.fs+241*341+1)/3; n.vbl=1; n.nmi_at=n.cyc-2; n.fs-=skew; n.at(261,1); n.ln=240; n.evk=3; n.at(261,1); n.frame=fr; n.smin=255; n.odd=1; n.dreg[0]=15; n.dbits=8; n.dt=1000000+80*341/3+DPH; return ok; }

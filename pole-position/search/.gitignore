@@ -1,0 +1,5 @@
+# Programs without a dot in their names, and recordings of the memory: never commit.
+/emulator/check
+/race/*
+!/race/*.*
+*.ram

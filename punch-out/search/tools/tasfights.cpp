@@ -1,0 +1,16 @@
+// Plays a whole input file from power-on and writes for every fight FOLDER/NN_name.txt (all hits), .in (buttons from the bell), .bell and .end (2 KB of memory).
+// Clock frames are counted as pictures in which the clock went on, from the bell. usage: tasfights in folder
+#include "../src/nes.hpp"
+#include "../src/boot.hpp"
+#include <string>
+static void wr(std::string f,const void*p,size_t n){ FILE*g=fopen(f.c_str(),"wb"); fwrite(p,1,n,g); fclose(g); }
+int main(int c,char**v){ load_rom(ROMFILE); auto in=readf(v[1]); std::string O=v[2]; static Nes n; n.power(0,0); bool on=false; u8 p[2048]; FILE*T=0; int bell=0,cf=0,k=0,hits=0,kdn=0; std::vector<u8> bt; std::string base; int lastkd=0,lastcf=0; static u8 kr[2048]; long firstbell=0;
+  static const char*DEC[7]={"00","25","48","61","82","97","99"};
+  for(int i=0;i<(int)in.size()+2500;i++){ u8 b=i<(int)in.size()?in[i]:0; memcpy(p,n.ram,2048); n.frame_run(b); auto&r=n.ram;
+    if(!on&&bellnow(n)&&p[0x300]==0){ on=true; k=r[1]; bell=i+1; cf=0; hits=kdn=0; bt.clear(); char z[40]; sprintf(z,"/%02d_%s",k,OPN[k]); base=O+z; wr(base+".bell",r,2048); T=fopen((base+".txt").c_str(),"w"); fprintf(T,"# %s, bell at the end of picture %d of the input file, clock step %d/256 hundredths, hearts %d%d, $19 %02X $1E %02X\n# picture clockframe | opponent's health before -> after | Mac's health hearts stars | Mac's action, opponent's action | note\n",OPN[k],bell,r[0x308]<<8|r[0x309],r[0x323],r[0x324],r[0x19],r[0x1E]); continue; }
+    if(!on) continue; bt.push_back(b); int c0=((p[0x302]*60+p[0x304]*10+p[0x305])*100+p[0x306])<<8|p[0x307],c1=((r[0x302]*60+r[0x304]*10+r[0x305])*100+r[0x306])<<8|r[0x307]; if(c1!=c0&&c1>c0) cf++; bool line=false; const char*note=""; 
+    if(r[0x398]!=p[0x398]){ line=true; if(r[0x398]<p[0x398]){ hits++; if(!r[0x398]){ note="KNOCKDOWN"; kdn++; lastkd=i+1; lastcf=cf; memcpy(kr,r,2048); } } else note="gets up"; } else if(r[0x391]!=p[0x391]){ line=true; note=r[0x391]?"Mac's health changes":"MAC DOWN"; } else if(r[0x342]!=p[0x342]&&r[0x342]>p[0x342]){ line=true; note="star"; } else if((r[0x301]&1)!=(p[0x301]&1)){ line=true; note=(r[0x301]&1)?"clock stops":"clock goes on"; }
+    if(c1!=c0&&c1-c0!=(r[0x308]<<8|r[0x309])&&c1>c0) fprintf(T,"%d %d | CLOCK SET: %d:%d%d.%02d -> %d:%d%d.%02d opponent action %02X script %02X%02X at %02X\n",i+1,cf,p[0x302],p[0x304],p[0x305],p[0x306],r[0x302],r[0x304],r[0x305],r[0x306],r[0x90],r[0x95],r[0x94],r[0x93]);
+    if(line) fprintf(T,"%d %d | %d -> %d | %d %d%d %d | %02X %02X | %s\n",i+1,cf,p[0x398],r[0x398],r[0x391],r[0x323],r[0x324],r[0x342],p[0x50]&0x7F,p[0x90]&0x7F,note);
+    if(r[0]!=1){ int raw=c0>>8; const u8*q=kr; int h=q[0x306]; printf("%2d %-8s bell %d  last knockdown picture %d  clock frames %d  exact %d:%d%d.%02d +%d/256  shown %d:%d%d.%s  hits %d knockdowns %d  Mac %d  result %02X  pictures bell-knockdown %d\n",k,OPN[k],bell,lastkd,lastcf,q[0x302],q[0x304],q[0x305],h,q[0x307],q[0x302],q[0x304],q[0x305],DEC[h>>4],hits,kdn,r[0x391],r[0],lastkd-bell); fprintf(T,"# last knockdown: picture %d, clock frame %d, end picture %d result %02X\n",lastkd,lastcf,i+1,r[0]); fclose(T); wr(base+".in",bt.data(),bt.size()); wr(base+".end",kr,2048); on=false; } }
+  printf("still in a fight: %d; viol %X\n",on,n.viol); }

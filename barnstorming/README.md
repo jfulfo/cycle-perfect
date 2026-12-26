@@ -81,7 +81,7 @@ To watch the runs, open `runs/*.bk2` in BizHawk 2.11.1 with your own ROM.
 | `tools/tables/` | the emulator and the program that makes the tables |
 | `checks/`, `tools/` | tests and generators |
 
-The searches that came before the proof are not included, since the proof replaces them.
+The searches that came before the proof are in [search](search/README.md). The proof replaces them.
 
 ## Tests
 

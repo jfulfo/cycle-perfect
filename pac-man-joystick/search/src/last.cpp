@@ -1,0 +1,19 @@
+// last MOVIE:LEVEL N W K CAP: every way to move the stick from frame N-W on with at most K changes (any direction, any frame, also back; equal positions with equal stick are joined and the one with fewer changes is kept), up to frame N+40.
+// For each energizer eaten with a ghost on it: T without any coin in the exact emulator, best stick in the last frames. Prints the highest T by number of changes, and whether anything is in the windows 50,641-50,651 or 50,676-50,686 (+-20 for other coin times).
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <vector>
+#include <string>
+#include <unordered_map>
+#include "play.h"
+#include "conv.h"
+#include "hrule.h"
+extern "C" { int o_seed(const char*fn,int lev,G*g,u8*in,int max); void o_sticks(int lev,const u8*in,int n,int tail,int*t,int*past); void o_init(void); void o_save(int lev,const char*fn,const u8*in,int n); }
+static Tab T; static u8 in[400000]; struct Q{ S s; int par; u8 d,k; }; struct P{ int par; u8 d; }; static u64 hs(const S&s,int d){ const u8*p=(const u8*)&s; u64 h=1469598103934665603ull^d; for(size_t i=0;i<sizeof(S);i++){ h^=p[i]; h*=1099511628211ull; } return h; }
+int main(int c,char**v){ o_init(); std::string m=v[1]; size_t p=m.rfind(':'); int L=atoi(m.c_str()+p+1); m.resize(p); int N=atoi(v[2]),W=atoi(v[3]),K=atoi(v[4]); size_t CAP=atol(v[5]); static G g; static S st; int n=o_seed(m.c_str(),L,&g,in,400000); if(n<0||!toS(g,st)) return 1; mktab(T,g); int F=N-W; for(int f=0;f<F;f++){ Ev e; step(st,&T,in[f]&15,e); } int d0=in[F-1]&15; static const u8 J[4]={1,2,4,8};
+ std::vector<Q> A(1),B; A[0].s=st; A[0].par=0; A[0].d=d0; A[0].k=0; std::vector<std::vector<P>> pa(W+41); long ev=0,all=0,evt=0,tot=0; int best[8]={0}; std::string bs[8]; bool cut=false; std::unordered_map<u64,int> se;
+ for(int i=0;i<W+40&&!A.empty();i++){ B.clear(); std::unordered_map<u64,int> H; H.reserve(A.size()*2); for(size_t a=0;a<A.size();a++) for(int o=0;o<4;o++){ int ch=J[o]!=A[a].d; if(A[a].k+ch>K) continue; Q q=A[a]; q.par=a; q.d=J[o]; q.k+=ch; bool gh=ghoston(A[a].s,&T,J[o]); Ev e; gh=false; int d=step(q.s,&T,J[o],e); if(d) continue; if(e.en){ tot++; bool g2=ghoston(q.s,&T,J[o]); if(g2){ ev++; if(e.t0==15) all++; std::vector<u8> z(in,in+F+i+1); z[F+i]=J[o]; int x=a; for(int y=i-1;y>=0;y--){ z[F+y]=pa[y][x].d; x=pa[y][x].par; } int t[5],ps[5]; u64 h=1469598103934665603ull; const u8*pp=(const u8*)&q.s; for(size_t r=0;r<sizeof(S);r++){ h^=pp[r]; h*=1099511628211ull; } h=h*31+i; int tb=0,ts=0; auto it=se.find(h); if(it!=se.end()&&it->second<=q.k) continue; se[h]=q.k; if(e.t0==15||evt<20000){ evt++; o_sticks(L,&z[0],F+i+1,6,t,ps); for(int r=0;r<5;r++) if(t[r]>tb) tb=t[r],ts=r; if(tb>best[q.k]){ best[q.k]=tb; char w[400]; int l=sprintf(w,"T %d frame %d tasks %d ways %d%d%d%d steps %d Pac %d dots %d stick %d changes:",tb,F+i+1,e.t0,e.ways&3,e.ways>>2&3,e.ways>>4&3,e.ways>>6&3,e.mv,e.pm,q.s.dots,ts); int l0=d0; for(int y=0;y<=i;y++) if(z[F+y]!=l0) l+=sprintf(w+l," %d:%s",F+y,z[F+y]==1?"up":z[F+y]==2?"left":z[F+y]==4?"right":"down"),l0=z[F+y]; bs[q.k]=w; if(tb>=50600){ char fn[300]; sprintf(fn,"../local/nat/last_%d_%s",tb,m.substr(m.rfind('/')+1).c_str()); z.push_back(ts==1?1:ts==2?2:ts==3?4:ts==4?8:0); o_save(L,fn,&z[0],z.size()); } } } } continue; }
+   u64 h=hs(q.s,q.d); auto it=H.find(h); if(it!=H.end()){ Q&z=B[it->second]; if(q.k<z.k) z.k=q.k,z.par=q.par,z.d=q.d; continue; } if(B.size()>=CAP){ cut=true; continue; } H[h]=B.size(); B.push_back(q); }
+  pa[i].resize(B.size()); for(size_t b=0;b<B.size();b++) pa[i][b].par=B[b].par,pa[i][b].d=B[b].d; A.swap(B); }
+ printf("%s n %d, last %d frames, up to %d changes%s: energizer eaten %ld, with a ghost %ld, all four choose %ld\n",m.substr(m.rfind('/')+1).c_str(),N,W,K,cut?" (LIST FULL, not all)":"",tot,ev,all); for(int k=0;k<=K;k++) if(best[k]) printf("  %d changes: %s\n",k,bs[k].c_str()); }

@@ -1,0 +1,76 @@
+The emulator in this folder (core.h, ops.h, load.h) is our own code. The behaviour of the hardware in it is
+written after the source files of MAME 0.289 listed here, in the mathbox and the vector generator step by step
+(https://github.com/mamedev/mame, tag mame0289). Each of them says "license:BSD-3-Clause" in its first lines and
+names the copyright holders given above it. The notice, the conditions and the disclaimer below belong to them.
+The holders and MAME have not endorsed this project.
+
+Copyright holders: Brad Oliver, Bernd Wiebelt, Allard van der Bas
+    src/mame/atari/tempest.cpp
+
+Copyright holders: Eric Smith
+    src/mame/atari/mathbox.cpp
+    src/mame/atari/mathbox.h
+
+Copyright holders: Mathis Rosenhauer
+  (thanks to Eric Smith, Brad Oliver, Bernd Wiebelt, Aaron Giles, Andrew Caldwell)
+    src/devices/video/avgdvg.cpp
+    src/devices/video/avgdvg.h
+
+Copyright holders: Brad Oliver, Eric Smith, Juergen Buchmueller
+    src/devices/sound/pokey.cpp
+    src/devices/sound/pokey.h
+
+Copyright holders: Olivier Galibert
+    src/devices/cpu/m6502/m6502.cpp
+    src/devices/cpu/m6502/m6502.h
+    src/devices/cpu/m6502/om6502.lst
+    src/devices/cpu/m6502/dm6502.lst
+    src/devices/cpu/m6502/m6502make.py
+
+Copyright holders: Aaron Giles
+    src/devices/machine/er2055.cpp
+    src/devices/machine/watchdog.cpp
+    src/emu/schedule.cpp
+    src/emu/diexec.cpp
+    src/emu/diexec.h
+    src/emu/ioport.cpp
+    src/emu/ioport.h
+    src/emu/screen.cpp
+    src/emu/screen.h
+    src/emu/video.cpp
+    src/emu/attotime.h
+
+Copyright holders: O. Galibert, Aaron Giles
+    src/emu/sound.cpp
+    src/emu/sound.h
+
+------------------------------------------------------------------------
+
+Copyright (c) the copyright holders named above
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

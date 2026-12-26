@@ -5,7 +5,7 @@ The [LICENSE](LICENSE) covers our own files. Content that comes from others is n
 ## Pac-Man
 
 **Read, not copied.** Our emulator follows the hardware description in MAME's sources. The annotated disassemblies in [BleuLlama/GameDocs](https://github.com/BleuLlama/GameDocs) and on [cubeman.org](https://cubeman.org) helped us to read the program.
-The emulator and the searches are not in this repository; the recordings do not need them.
+The emulator is in `tools/search/pacman-emulator`, the searches are in the `search` folders; the recordings do not need them.
 
 **The game.** No ROM, disassembly or memory dump is included; one short clip ([pac-man/score-jump.gif](pac-man/score-jump.gif)) shows the screen of the game. The license does not cover the game's graphics in it. The recordings are lists of coin, button and joystick inputs, and contain no bytes of the game.
 Pac-Man is a trademark of its owner. The name is used only to say what the results are about.
@@ -28,6 +28,12 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **The game.** No ROM, disassembly, memory dump or picture is included. The recordings are lists of coin, button and joystick inputs. The model names a few addresses in the memory of the game, among them those of the score and the level.
 
+## The NES emulator of the searches
+
+The searches for Castlevania, Castlevania III, Super C and Contra use it.
+
+**Written after the source of others.** Parts of the NES emulator in [tools/search/nes](tools/search/nes) follow the public source of [BizHawk](https://github.com/TASEmulators/BizHawk) 2.11.1. They are marked there and are under the MIT License of the BizHawk team, [included beside them](tools/search/nes/LICENSE-BIZHAWK.txt). For tests we also used rules written after the source of [Mesen](https://github.com/SourMesen/Mesen2); that part is not in this repository, because Mesen is under the GPL 3.
+
 ## Castlevania
 
 **The two Castlevania recordings**, [castlevania/recordings/ending.bk2](castlevania/recordings/ending.bk2) and its control, are changed versions of ["warps" in 4:34.431](https://toolassisted.run/runs/M100196/) by eien86, sharkface and Challenger (file `castlevania-warps-16493.bk2`). The [archive of toolassisted.run](https://github.com/ToolAssisted-run/archive/blob/main/LICENSE.md) has it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) (read on 26 December 2026). Our recordings are under the same license, not under Apache-2.0.
@@ -37,17 +43,23 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **Used for a test.** We changed a copy of `tools/clocked` of [ratnes](https://github.com/mikolalysenko/ratnes) by Mikola Lysenko for one of the checks; it is not in this repository.
 
+**The emulator** of the searches: [see above](#the-nes-emulator-of-the-searches).
+
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons. The page names a few addresses and instructions. The picture [castlevania/ending.png](castlevania/ending.png) was made with the running game; no license here covers the game's graphics in it. Castlevania is a trademark of its owner. The name is used only to say what the result is about.
 
 ## Castlevania III
 
 **Known before us.** Running the buttons of both controllers as a program in this game: scrimpeh, [post](https://tasvideos.org/Forum/Posts/532426) and [recording](https://www.youtube.com/watch?v=B3HiJJ_jZSQ) of 20 October 2024. And the way out of the stairs into rooms that do not exist. We do not know who found that; [the page](castlevania-3/README.md#what-was-known-before) names the earliest descriptions that we found, by David Wonn and Flying Omelette, ThomasMLittle, and KarmaJolt. For the comparison we counted the frames of the movie by zggzdydp and scrimpeh and read the authors' notes on it. We found scrimpeh's post after our recordings were finished. No buttons, files or texts of any of them are in this repository.
 
+**The emulator** of the searches: [see above](#the-nes-emulator-of-the-searches).
+
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons, all our own. The page names a few addresses and instructions. The picture [castlevania-3/ending.png](castlevania-3/ending.png) was made with the running game; no license here covers the game's graphics in it. Castlevania is a trademark of its owner. The name is used only to say what the result is about.
 
 ## Super C
 
-**Read, not copied.** The [commented disassembly by vermiceli](https://github.com/vermiceli/nes-super-c) helped us to understand the game and to find the bug, and the public source of [BizHawk](https://github.com/TASEmulators/BizHawk) to correct our emulator, which is not in this repository. The buttons are our own; no run by others is in the recordings.
+**Read, not copied.** The [commented disassembly by vermiceli](https://github.com/vermiceli/nes-super-c) helped us to understand the game and to find the bug. The buttons are our own; no run by others is in the recordings.
+
+**The emulator** of the searches: [see above](#the-nes-emulator-of-the-searches).
 
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons. The page names a few addresses and instructions. Two pictures, [super-c/text.png](super-c/text.png) and [super-c/credits.png](super-c/credits.png), were made with the running game; the license does not cover the game's graphics in them. Super C is a trademark of its owner. The name is used only to say what the result is about.
 
@@ -55,11 +67,15 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 **Read, not copied.** The [commented disassembly by vermiceli](https://github.com/vermiceli/nes-contra-us) helped us to read the game. The description of [contra-ace](https://github.com/Cattn/contra-ace) by Cattn, which jumps to the ending by another glitch, was read for the comparison, not by the agent that searched; nothing of it is used here. The buttons are our own; no run by others is in the recordings.
 
+**The emulator** of the searches: [see above](#the-nes-emulator-of-the-searches).
+
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons. The page names a few addresses and instructions. The picture [contra/ending.png](contra/ending.png) was made with the running game; the license does not cover the game's graphics in it. Contra is a trademark of its owner. The name is used only to say what the result is about.
 
 ## Tempest
 
-**Read, not copied.** Atari's program text at [historicalsource/tempest](https://github.com/historicalsource/tempest), the [disassembly by tcottrill](https://github.com/tcottrill/Tempest-Full-Disassembly-and-C-Port), Rob Hogan's [TempestVsTempest](https://github.com/mwenge/TempestVsTempest) and the hardware description in MAME's sources helped us to understand the game and to write our emulator, which is not in this repository. The page names who found what about the bug.
+**The emulator** in `tempest/search/engine` (`core.h`, `ops.h`, `load.h`) was written for this project after source files of [MAME](https://github.com/mamedev/mame) 0.289; the mathbox and the vector generator follow MAME's code step by step. These files are under the BSD-3-Clause license; their copyright holders are Brad Oliver, Bernd Wiebelt, Allard van der Bas, Eric Smith, Mathis Rosenhauer, Juergen Buchmueller, Olivier Galibert and Aaron Giles. The list of files with their holders, the conditions and the disclaimer are in [tempest/search/engine/LICENSE-MAME.txt](tempest/search/engine/LICENSE-MAME.txt).
+
+**Read, not copied.** Atari's program text at [historicalsource/tempest](https://github.com/historicalsource/tempest), the [disassembly by tcottrill](https://github.com/tcottrill/Tempest-Full-Disassembly-and-C-Port) and Rob Hogan's [TempestVsTempest](https://github.com/mwenge/TempestVsTempest) helped us to understand the game. The page names who found what about the bug.
 
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of inputs, and `tempest/programs.txt` has only our own programs. They use addresses in the game, among them those of 11 letters and the space. Two pictures, [tempest/text.png](tempest/text.png) and [tempest/spikes.png](tempest/spikes.png), were made with the running game; the license does not cover the game's graphics and letter shapes in them. Tempest is a trademark of its owner; the name is used only to say what the result is about.
 
@@ -97,13 +113,15 @@ Game Boy and Tetris are trademarks of their owners. The names are used only to s
 
 ## Donkey Kong 22-6
 
-**Read, not copied.** The model follows the hardware description in MAME's sources and SingleStepTests, which are not included. The disassembly furrykef/dkdasm was a reading aid.
+**Written after MAME.** The model and our emulator (`tools/search/donkey-kong-emulator`) were written for this project; the hardware behaviour in them follows MAME's `dkong.cpp`, `dkong.h`, `dkong_v.cpp` (Couriersud), `i8257.cpp` (Curt Coder, Carl) and `mcs48.cpp`, `mcs48.h` (Dan Boris, Mirko Buffoni, Aaron Giles, Couriersud), all BSD-3-Clause, see [LICENSE-MAME.txt](tools/search/donkey-kong-emulator/LICENSE-MAME.txt). SingleStepTests were used for tests and are not included. The disassembly furrykef/dkdasm was a reading aid.
 
 **The game.** No ROM is included; you need your own copy for the check. The two recordings contain inputs, no bytes of the game. Donkey Kong is a trademark of its owner; the name is used only to say what the results are about.
 
 ## Donkey Kong, the first screen
 
 **Known before us.** The idea of staying on the first screen, and the way to hold the barrels back, were named by Jeffw in 2013; Kosmic tried it in 2025, and the way is also described in [pastebin.com/WXR5iy7t](https://pastebin.com/WXR5iy7t); see [the README](donkey-kong-score/README.md#what-is-not-ours). No text or program of theirs is here.
+
+**The emulator** of the searches is the one of [Donkey Kong 22-6](#donkey-kong-22-6), written after MAME.
 
 **The drawing of the board**, Nintendo TKG4-13 (sheets CPU and VIDEO), was read [at the Internet Archive](https://archive.org/details/arcademanual_Donkey_Kong_Schematics_TKG4) for the model in `donkey-kong-score/loop/real.cpp`. No part of it is here.
 
@@ -132,7 +150,9 @@ with adapted buttons. The author line in the file says so. McHazard has not endo
 
 ## Pole Position
 
-**Used, not copied.** That MAME 0.289 adds wrongly was found and corrected by tpaxia: [the change in MAME](https://github.com/mamedev/mame/pull/15866), [the measurements](https://github.com/tpaxia/z8000_test) and [z8000_emu](https://github.com/tpaxia/z8000_emu). We compared our adding with them. None of that code or data is here.
+**Used, not copied.** That MAME 0.289 adds wrongly was found and corrected by tpaxia: [the change in MAME](https://github.com/mamedev/mame/pull/15866), [the measurements](https://github.com/tpaxia/z8000_test) and [z8000_emu](https://github.com/tpaxia/z8000_emu). We compared our adding with them. Their code and data are not here; `pole-position/search/dabtest.py` has the corrected rule, written again.
+
+**Written after MAME.** Our Z8002 emulator (`pole-position/search/emulator`) was written for this project; its behaviour follows MAME's z8000 files, and the clock counts in `cycles.inc` are numbers from MAME's `z8000tbl.hxx` (Juergen Buchmueller, Ernesto Corvi), BSD-3-Clause, see [LICENSE-MAME.txt](pole-position/search/emulator/LICENSE-MAME.txt).
 
 **The game.** No ROM is included. One picture ([pole-position/end-screen.png](pole-position/end-screen.png)) shows the screen of the game; the license does not cover the game's graphics in it. The other files contain inputs, settings and the numbers of our own model. Pole Position is a trademark of its owner; the name is used only to say what the result is about.
 

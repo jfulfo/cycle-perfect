@@ -76,6 +76,6 @@ We did not search TASVideos, speedrun.com, tcrf.net or Reddit directly.
 
 ## How it was made
 
-An emulator of our own played on from frame 9,000 of the 4:34.431 run and looked for crashes of this kind that reach the buttons. For about 290 of them a program then tried all 1,366,875 combinations of buttons that two controllers can give there. It counts only because BizHawk plays it from power-on.
+An emulator of our own played on from frame 9,000 of the 4:34.431 run and looked for crashes of this kind that reach the buttons. For about 290 of them a program then tried all 1,366,875 combinations of buttons that two controllers can give there. It counts only because BizHawk plays it from power-on. The programs are in [search](search/README.md).
 
 A project by jfulfo and Claude. jfulfo chose the direction, supplied their own copy of the game and made the decisions. Claude, an AI model by Anthropic working as several agents, found the way from the crash to the ending, wrote the emulator and the searches, and made the last 377 frames, the tests and this text. The project is independent: Anthropic, Konami, the makers of BizHawk and the authors of the earlier runs have nothing to do with it.

@@ -1,0 +1,4 @@
+#!/bin/sh
+# learns the rule on with new seeds: learn.sh FIRSTSEED ROUNDS SECONDS (local/x/rule is improved in place; - instead of it at the first start)
+# local/x/s*.rec: single pictures of the published run (2,050 bytes each, cut out of its all.ram), so that later parts of the fight occur too
+s=$1; e=$(($1+$2)); while [ $s -lt $e ]; do r=local/x/rule; [ -s $r ] || r=-; nice -n 10 build/tycong $s $3 local/x/key $r local/x/rule.new local/tybell.rec local/x/s60300.rec local/x/s60700.rec local/x/s61000.rec local/x/s61600.rec local/x/s62000.rec local/x/s62850.rec local/x/s63020.rec local/x/s63300.rec > local/x/learn.last; cp local/x/rule.new local/x/rule; grep 'fails' local/x/learn.last >> local/x/learn.log; echo "seed $s $(grep pairs local/x/learn.last | tail -1)" >> local/x/learn.log; s=$((s+1)); done; echo done >> local/x/learn.log

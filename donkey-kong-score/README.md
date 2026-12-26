@@ -129,4 +129,6 @@ We found no earlier round that repeats exactly, in any model. That does not prov
 
 The rivet screen of level 22, which cannot be completed, by our proof for a model of the machine, is the subject of [another result here](../donkey-kong-22-6/README.md).
 
+The search programs are in [search](search/README.md).
+
 A project by jfulfo and Claude. jfulfo chose the direction and the game, supplied their own copy of it and made the decisions. Claude, an AI model by Anthropic working as several agents, wrote the emulator and the search, and made the game, the tests and this text. The project is independent: Anthropic and the makers of Donkey Kong and MAME have nothing to do with it.

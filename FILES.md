@@ -1,6 +1,6 @@
 # Recordings, movies and tables
 
-Everything that you need to replay the games and check the proofs, except your own copies of the games. None of these files contains bytes of a game. The headers of the MAME recordings (`.inp`) contain the
+Everything that you need to replay the games and check the proofs, except your own copies of the games. The programs in the `search` folders are not listed. None of these files contains bytes of a game. The headers of the MAME recordings (`.inp`) contain the
 date and time of the recording.
 
 To compare the hashes: `awk '$1 == "|" && $6 ~ /^[0-9a-f]+$/ && length($6) == 64 {print $6 "  " $2}' FILES.md | sha256sum -c -`
@@ -56,6 +56,14 @@ Recordings for MAME 0.289 (`.inp`) and inputs as plain files (`.inputs`, two byt
 | pac-man/recordings/pacman-minus-10000.inputs | 72350 | 0aba97203bc41d7ed0926709b0fe9fb8c99888fd9fec729bd804a637f2db1c40 | plain inputs |
 | pac-man/recordings/pacman-plus-9800.inp | 322692 | 8c93ecc6ada2fd94c0bcbf7274e7c67230900efffb537e9db3e7cb87c785ae97 | recording |
 | pac-man/recordings/pacman-plus-9800.inputs | 77510 | ecfda269fe50cc55ee86d286bb7eca61321a8bf175b049ac4a43f1d98f2566ab | plain inputs |
+| pac-man/search/sources/level2.mov | 26366 | 8c736f5e4fde6ca197b75efa288ad7cbfa36fab3e1a25f255a629d28c00160f9 | plain inputs, two bytes for each frame: the play from which level 2 of the game with 3,379,260 points is taken |
+| pac-man/search/sources/level9.mov | 108974 | 324cd5def8c7d6404ac9f649e5b1665b41e0e461aa2780139d4e560b35e92db1 | plain inputs, two bytes for each frame: the play from which level 9 of the game with 3,379,260 points is taken |
+| pac-man/search/sources/level12.mov | 146846 | 9db16a983b6f248a519ea5eec39578011712515633ae0073941ba91b3f6a91fe | plain inputs, two bytes for each frame: the play from which level 12 of the game with 3,379,260 points is taken |
+| pac-man/search/sources/level13.mov | 152318 | eaa0278fc8d64b232d37224c48b52ef5f82b3f3d174b09a77c428fa1f44ec762 | plain inputs, two bytes for each frame: the play from which level 13 of the game with 3,379,260 points is taken |
+| pac-man/search/sources/level14.mov | 181610 | 473a6cdf6b031aa1cb13ce5847c8a09c15cb0cb7d272348f67a9eaf0cd802962 | plain inputs, two bytes for each frame: the play from which level 14 of the game with 3,379,260 points is taken |
+| pac-man/search/sources/level15.mov | 181406 | 7ffeb5944058b03f46a60738a5efa6629ee2d6cc804fb74fef1ca0b279e547d8 | plain inputs, two bytes for each frame: the play from which level 15 of the game with 3,379,260 points is taken |
+| pac-man/search/sources/level16.mov | 194042 | d84bdbf160bb6a3e3e550439712d45de9ebdf20778538c399414bdefeb2f0716 | plain inputs, two bytes for each frame: the play from which level 16 of the game with 3,379,260 points is taken |
+| pac-man/search/sources/level18.mov | 211430 | 72ddbc9512887a88b4a707b1eee354464ee35a1e4ddd71398847bcbaeee8ef1b | plain inputs, two bytes for each frame: the play from which level 18 of the game with 3,379,260 points is taken |
 | pac-man/score-jump.gif | 915220 | 354d410b182634c18275a1ad9b07f18ea88b4f96b867b984aef6d1610fbd136b | a short clip, not needed for a replay: the nine wrong additions of the game with 3,379,260 points, one after the other, by MAME's snapshot function, with captions; it stops for a moment before and after each jump |
 
 ## Pac-Man, a fast perfect game

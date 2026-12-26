@@ -1,0 +1,7 @@
+// pw rom file : the same buttons with other RAM contents and other clock phases at power-on; is the ending running 700 frames later?
+#include "nes.hpp"
+#include "nesfast.hpp"
+#include <vector>
+using namespace std;
+static bool fr(Nes&n,int a,int b){ n.pad=a; n.pad2=b; n.boundary=0; u64 lim=n.cyc+60000; int g=0; while(!n.boundary&&n.cyc<lim){ nf::run_trip(n,lim); if(n.jam) return false; if(n.trip&~T_MISALIGN){ n.trip=0; n.one(); n.trip=0; if(n.jam) return false; if(++g>20000) return false; } } return n.boundary; }
+int main(int c,char**v){ load_rom(v[1]); FILE*f=fopen(v[2],"rb"); vector<pair<u8,u8>> x; int a,b; while((a=fgetc(f))!=EOF&&(b=fgetc(f))!=EOF) x.push_back({a,b}); static Nes n; for(int t=0;t<12;t++){ static const u8 F[4]={0,0xFF,0x55,0xA5}; n.power(t<4?F[t]:0); unsigned r=t*7919+1; if(t>=4) for(int i=0;i<2048;i++){ r=r*1103515245+12345; n.ram[i]=r>>16; } if(t==11) for(int i=0;i<2048;i++) n.ram[i]=(i&4)?0xFF:0; int at=-1; bool lost=false; int k=0; for(;k<(int)x.size()+700;k++){ bool ok=true; if(k<(int)x.size()-1){ nf::frame_run(n,x[k].first,x[k].second); if((n.trip&~T_MISALIGN)&&at<0) at=k+1; n.trip=0; } else ok=fr(n,k<(int)x.size()?x[k].first:0,k<(int)x.size()?x[k].second:0); if(!ok) break; if(n.jam) break; } printf("fill %d: wild code in frame %d, end main %02X.%02X room %02X cam %02X%02X %s\n",t,at,n.ram[0x18],n.ram[0x19],n.ram[0x34],n.ram[0x57],n.ram[0x56],n.jam?"HALT":""); } }

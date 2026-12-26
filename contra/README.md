@@ -87,6 +87,6 @@ sh mesen.sh check NEWFOLDER control-shot    # the controls work here too
 
 ## How it was made
 
-An emulator of our own, compared with BizHawk byte by byte, played the first level again and again. One search looked for the shots that write the five bytes. A second one took the moments with the most to do, tried button after button to make one more frame overlap, and kept the best ones; its last series tried about 1,145 million frames in two hours. The recording counts only because emulators by others play it from power-on.
+An emulator of our own, compared with BizHawk byte by byte, played the first level again and again. One search looked for the shots that write the five bytes. A second one took the moments with the most to do, tried button after button to make one more frame overlap, and kept the best ones; its last series tried about 1,145 million frames in two hours. The recording counts only because emulators by others play it from power-on. The programs are in [search](search/README.md).
 
 A project by jfulfo and Claude. jfulfo chose the direction, supplied their own copy of the game and made the decisions. Claude, an AI model by Anthropic working as several agents, found the way, wrote the emulator and the searches, and made the recordings, the tests and this text. The project is independent: Anthropic, Konami, the makers of BizHawk and Mesen, Cattn and the authors of the earlier runs have nothing to do with it.

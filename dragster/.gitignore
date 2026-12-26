@@ -4,3 +4,4 @@
 /testdata/
 *.a26
 *.log
+/search/xs

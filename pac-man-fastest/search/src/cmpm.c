@@ -1,0 +1,5 @@
+// cmpm START.bin MOVIE: model3 against the emulator along one movie
+#include "model3.h"
+static u8 b[100000][2]; int main(int c,char**v){ rom_load(); M m; FILE*f=fopen(v[1],"rb"); fread(&m,sizeof m,1,f); fclose(f); f=fopen(v[2],"rb"); int n=fread(b,2,100000,f); m3_init(&m); G g; g_load(&g,&m); static u8 ign[256]; for(int a=0;a<256;a++) ign[a]=(a>=0x3b&&a<=0x3b)||(a>=0x3d&&a<=0x45)||a==0xc7||a==0xc8||a==0xb5||a==0xce||a==0xcf||(a>=0xd2&&a<=0xd4);
+ for(int i=0;i<n;i++){ EV ev; int d4=g.d[0xd4]; int r=gframe(&g,b[i][0],&ev); if(ev.fruit) g.d[0xd4]=0; pm_step(&m,b[i][0],0); if(ev.fruit) printf("fruit eaten in frame %d\n",i+1); if(!d4&&g.d[0xd4]) printf("fruit shown in frame %d\n",i+1); if(r){ printf("model dead at %d\n",i+1); return 0; } int k=0; for(int a=0;a<256;a++) if(!ign[a]&&g.d[a]!=MB(&m,0x4D00+a)){ if(k++<8) printf(" 4D%02X model %02X game %02X",a,g.d[a],MB(&m,0x4D00+a)); } if(k){ printf(" at frame %d dots %d\n",i+1,g.e[0x0e]); return 0; } }
+ printf("same to the end, dots %d\n",g.e[0x0e]); }

@@ -1,0 +1,11 @@
+// syn MOVIE MODE SEED [DIP [COIN]]: as ans, but the stick of each level (and of each life on level 256) begins at the first frame of play of that level, whenever that comes: a replayer that waits for the start of play. MODE as in ans. COIN: other coin frame. Frames by which a level begins earlier or later than in the movie are listed when they change.
+#include <stdio.h>
+#include <stdlib.h>
+static int mode; static long cnt,c1b; static unsigned long long rs; static unsigned long long xr(void){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return rs; } static int an(void*m,int a);
+#define UNMANS an
+#include "pm.h"
+static int an(void*m,int a){ int q=mode==0?0xBF:mode==1?0x1B:mode==2?pm_lastvideo(m):mode==3?pm_lastvideo(m)|(int)(xr()>>20&xr()>>30&255):mode==4?((xr()>>20)%33?0xBF:0x1B):(xr()>>30&1?0x1B:0xBF); cnt++; c1b+=q==0x1B; return q; }
+static u8 mv[8000000]; static M m; static int A[400],E[400],ns;
+static int play(M*m){ return MB(m,0x4E00)==3&&MB(m,0x4E04)==3; }
+int main(int c,char**v){ rom_load(); int md=atoi(v[2]); mode=0; rs=88172645463325252ull+atoll(v[3])*0x9E3779B97F4A7C15ull; for(int i=0;i<20;i++) xr(); FILE*f=fopen(v[1],"rb"); int n=fread(mv,1,sizeof mv,f)/2,dip=c>4?strtol(v[4],0,16):0xCD,cf=0; while(!(mv[2*cf]&0xE0)) cf++; pm_reset(&m,dip); int wp=0; for(int i=0;i<n;i++){ pm_step(&m,mv[2*i],mv[2*i+1]); int p=play(&m)&&i>cf; if(p&&!wp) A[ns++]=i+1; if(!p&&wp) E[ns-1]=i+1; wp=p; } if(!E[ns-1]) E[ns-1]=n;
+  mode=md; cnt=c1b=0; int LL=getenv("L")?atoi(getenv("L")):3; int C=c>5?atoi(v[5]):cf,k=0,j=0,sc=0,ps=0,b9=0,ro=0,sh=C-cf,L=0; wp=0; pm_reset(&m,dip); m.cyc=LL-3; for(int i=0;i<n+60000;i++){ int x=0,y=0; if(i>=C&&i<C+(A[0]-cf)&&i-C+cf<A[0]) x=mv[2*(i-C+cf)],y=mv[2*(i-C+cf)+1]; if(wp&&k<=ns&&k>0&&A[k-1]+j<E[k-1]) x|=mv[2*(A[k-1]+j)]&15,j++; { static FILE*w; if(!w&&getenv("OUT")) w=fopen(getenv("OUT"),"wb"); if(w){ fputc(x,w); fputc(y,w);  } } pm_step(&m,x,y); int p=play(&m)&&i>C; if(p&&!wp){ k++; j=0; if(k<=ns&&i+1-A[k-1]!=sh){ sh=i+1-A[k-1]; printf(" [level %d: %+d]",MB(&m,0x4E13)+1,sh); } } wp=p; if(MB(&m,0x4E00)==3){ int s=pm_score(&m,0); if(s-ps>9000&&s-ps<11000) b9++; if(s<ps-900000) ro++; ps=sc=s; L=MB(&m,0x4E13)+1; } else if(i>C+2000) break; } printf(" L %d mode %d seed %s coin %d: total %d, level %d, jumps of 10,000: %d, reads %ld, 1B %ld\n",LL,md,v[3],C,ro*1000000+sc,L,b9,cnt,c1b); }

@@ -58,9 +58,9 @@ Here the two programs did not agree at first sight. The second one played every 
 It used our rules and our kind of check numbers. A mistake in either could be in both.
 
 ## The model against a full emulator
-- **Second program:** 23,006 fights, 56,570,832 pictures. 33,715,190 of them were looked up in our set, and none was missing. 305,102 hits were looked up in the lists, none was missing. No fight was faster than its lower bound.
+- **Second program** ([its fights and controls](search/second)): 23,006 fights, 56,570,832 pictures. 33,715,190 of them were looked up in our set, and none was missing. 305,102 hits were looked up in the lists, none was missing. No fight was faster than its lower bound.
 - **Our own test:** 716 fights, 741,740 pictures (682,703 of them in counts). Every step was one that the model allows.
-- **The agent that tried to refute the search:** 5,510,459 pictures. Every step was one that the model allows.
+- **The agent that tried to refute the search:** 5,510,459 pictures. Every step was one that the model allows ([its programs](search/refute)).
 - **The emulator itself:** ours has the same code as the one used for [our whole-game run](../punch-out/README.md). That one agreed with BizHawk 2.11.1 in all 14 last knockdowns and clock times of the whole game, the Tyson fight included.
 
 These are samples. They show no gap; they do not prove that there is none.
@@ -69,4 +69,4 @@ These are samples. They show no gap; they do not prove that there is none.
 The search starts at clock frame 3, without buttons before that. We played every one of the 2,592 button settings in each picture from the bell on, and looked for random decisions (`tools/first3.cpp`). Up to picture 38 there is only one possible memory, apart from the buttons themselves, the random numbers, the stack and the sprites. No random decision is made. At picture 39 there are 18. Both starts gave the same.
 
 ## A search on a graphics card
-A fourth agent searched the fight on a graphics card, with its own rules for what counts as equal. It found knockdowns at 1,045, 1,682 and 2,383 and nothing earlier. It had to drop many situations on the way, so this is evidence and no full search.
+A fourth agent searched the fight on a graphics card, with its own rules for what counts as equal. It found knockdowns at 1,045, 1,682 and 2,383 and nothing earlier. It had to drop many situations on the way, so this is evidence and no full search. [The programs](search/card).

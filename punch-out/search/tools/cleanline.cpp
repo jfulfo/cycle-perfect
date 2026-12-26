@@ -1,0 +1,8 @@
+// Takes button presses out of a line (tools/bfs.cpp LINE=) that change nothing: same state after the picture without them. usage: cleanline FILE.ram PICTURE LINE OUT
+#include "../src/relax.hpp"
+#include "../src/boot.hpp"
+#include "../src/canon.hpp"
+int main(int c,char**v){ load_rom(ROMFILE); Rx::init(); static u8 z[2050]; FILE*g=fopen(v[1],"rb"); fseek(g,2050L*(atol(v[2])-1),SEEK_SET); if(fread(z,1,2050,g)!=2050) return 1; fclose(g); static Nes n; n.power(0,0); memcpy(n.ram,z,2048); n.s=z[2048]; n.prg=z[2049]; auto ln=readf(v[3]); initkey(n.ram); size_t R=12+KN+6; int L=ln.size()/R,gone=0,left=0,bad=0; static u8 b[2048],q[2048]; memcpy(b,n.ram,2048); canon(b); static Rx m; m.from(n);
+  for(int l=0;l<L;l++){ u8*r=&ln[l*R]; auto run=[&](int ii){ m.load(b); m.s=n.s; m.prg=n.prg; m.pb=PRG+(m.prg<<13); u8 lk[24]={0}; memcpy(lk,r+2,10); bool ok=m.frame(INT[ii],lk,r[1]); memcpy(q,m.ram,2048); canon(q); return ok&&m.usedluck==r[1]; }; auto same=[&]{ for(int i=0;i<KN;i++) if(q[KEY[i]]!=r[12+i]&&!(KEY[i]>=0x4FD&&KEY[i]<=0x4FF)&&!(KEY[i]>=0xB6&&KEY[i]<=0xB9)) return false; return !memcmp(q+0x302,r+12+KN,5); };
+    if(!run(r[0])||!same()) bad++; static const int S[]={0,8,9,7,6,1,3}; if(r[0]){ int was=r[0]; for(int s:S){ if(s==was) break; if(run(s)&&same()){ r[0]=s; if(r[1]<9) r[11]=was; /* only his guard sees it */ if(!s) gone++; break; } } if(r[0]) left++; } for(int i=0;i<KN;i++) q[KEY[i]]=r[12+i]; memcpy(b,q,2048); }
+  FILE*f=fopen(v[4],"wb"); fwrite(ln.data(),1,ln.size(),f); fclose(f); printf("%d pictures, %d presses taken out, %d left, %d pictures did not repeat\n",L,gone,left,bad); }

@@ -1,0 +1,8 @@
+-- BizHawk 2.11.1, environment variable OUT = an existing folder; start it with the movie loaded: EmuHawk.exe --movie=MOVIE.bk2 --lua=rec.lua ROM
+-- unchanged movie from power-on: per frame stage/mode/step/camera and the sprite table 0200-02FF; every 300 frames in play a full state for my emulator
+local D=os.getenv("OUT").."/"; client.unpause(); client.speedmode(6400); local function rb(a) return mainmemory.readbyte(a) end
+local bin=io.open(D.."oam.bin","wb"); local g=io.open(D.."dump.txt","w"); local lg=io.open(D.."log.txt","w"); local L=movie.length()
+local function dom(f,name,n) local t=memory.read_bytes_as_array(0,n,name); local o={}; local b=t[0]==nil and 1 or 0; for i=0,n-1 do o[#o+1]=string.char(t[i+b]) end f:write(table.concat(o)) end
+while emu.framecount()<L-3 do local n=emu.framecount(); if n%300==0 and rb(0x18)==5 and rb(0x19)==6 then local r=emu.getregisters(); g:write("frame "..n); for k,v in pairs(r) do g:write(" "..k.."="..tostring(v)) end g:write(" stage="..rb(0x28).."\n"); g:flush(); local f=io.open(D.."st"..n..".bin","wb"); dom(f,"RAM",2048); dom(f,"CIRAM (nametables)",2048); dom(f,"PALRAM",32); dom(f,"OAM",256); dom(f,"VRAM",8192); f:close(); f=io.open(D.."vr"..n..".bin","wb"); dom(f,"VRAM",8192); f:close() end
+ emu.frameadvance(); bin:write(string.char(rb(0x18),rb(0x19),rb(0x28),rb(0x41),rb(0x40),rb(0x46),rb(0x1B),rb(0x1A))); local t=memory.read_bytes_as_array(0x200,256,"RAM"); local o={}; local b=t[0]==nil and 1 or 0; for i=0,255 do o[#o+1]=string.char(t[i+b]) end bin:write(table.concat(o)) end
+bin:close(); g:close(); lg:write("done "..emu.framecount().."\n"); lg:close(); client.exit()

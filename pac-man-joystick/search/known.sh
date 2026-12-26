@@ -1,0 +1,2 @@
+# known.sh: TEST that must pass before counts mean anything: does the card search find the known level 7 event (frame 2,730) when it starts on its own path f frames earlier?
+mkdir -p local/hits/known; for f in ${*:-2700 2650 2600 2500 2400}; do echo "== from frame $f"; ROOTAT=$f GRP=64 flock ${CARDLOCK:-local/card.lock} timeout 100 nice -n 10 ${BIN:-./dfs6r} $EVENT:7 0 2740 40 0 local/hits/known ${R:-2} | grep 'root:\|event\|\] roots\|positions by\|REPEAT\|FULL\|DONE' | cut -c1-420; done

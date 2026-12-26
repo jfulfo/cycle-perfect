@@ -1,0 +1,3 @@
+// Counterpart of mesen/pieces.lua: one line per piece from this project's emulator.  usage: pieces ROM movie ALIGN RULE
+#include "nes.hpp"
+int main(int c,char**v){ load_rom(v[1]); Nes::findwaits(); FILE*f=fopen(v[2],"rb"); Nes::brq=atoi(v[4]); static Nes n; n.power(0,atoi(v[3])); int b,last=-1,num=0; long k=0,over=0; while((b=fgetc(f))!=EOF){ if(n.ram[0xC0]==4){ if(n.ram[0x68]==10) over++; if(n.ram[0x1A]!=last){ last=n.ram[0x1A]; num++; unsigned h=0; for(int a=0x400;a<0x4C8;a++) h=h*31+n.ram[a]; printf("%d %d %02X%02X %d %d %08X\n",num,n.ram[0x64],n.ram[0x71],n.ram[0x70],n.ram[0x62],n.ram[0xBF],h); } } n.frame_run(b); k++; } printf("end: pictures %ld game over seen %ld mode %d state %d level %d\n",k,over,n.ram[0xC0],n.ram[0x68],n.ram[0x64]); }

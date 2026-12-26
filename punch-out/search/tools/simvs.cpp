@@ -1,0 +1,5 @@
+// Plays an input file; from picture P on the exact simulator runs beside the full emulator: first difference in the key bytes. usage: simvs INPUT P
+#include "../src/sim.hpp"
+#include "../src/boot.hpp"
+#include "../src/canon.hpp"
+int main(int c,char**v){ load_rom(ROMFILE); Sim::init(); Sim::lean=c<4; auto o=readf(v[1]); long P=atol(v[2]); mkkey(); for(int x:{0x18,0x19,0x1E,0xD0,0xD1,0xD2,0xD3,0xD4,0xD5,0xD6,0xD7}) KEY.push_back(x); static Nes n; n.power(0,0); static Sim z; int shown=0; for(size_t i=0;i<o.size();i++){ if((long)i==P) z.from(n); n.frame_run(o[i]); if((long)i>=P){ bool g=z.frame(o[i]); int d=0; for(u16 q:KEY) if(z.ram[q]!=n.ram[q]) d++; if(d||!g){ printf("picture %zu (+%zu) pad %02X sim %s:",i+1,i+1-P,o[i],g?"ok":"GAVE UP"); int e=0; for(u16 q:KEY) if(z.ram[q]!=n.ram[q]&&e++<14) printf(" %03X:%02X/%02X",q,z.ram[q],n.ram[q]); puts(""); if(++shown>=3) break; } } } printf("end: emulator health %d stars %d Mac %d clock %d:%d%d.%02d\n",n.ram[0x398],n.ram[0x342],n.ram[0x391],n.ram[0x302],n.ram[0x304],n.ram[0x305],n.ram[0x306]); }

@@ -1,0 +1,37 @@
+// beam256 START.bin OUT.mov B SEED NOISE: one turn on level 256, decisions in every frame, exact play model. Environment: NEED=R only the nine right dots, else all dots; FRUIT=1 the fruit has to be eaten; END=1 stop at the last dot (last turn), else on until Pac-Man is caught.
+// Rank: frames so far + walk over a least spanning tree of what is left. Way lengths between tiles with the cost of turns in pixels (straight 8, turn 4 or 5, back 1).
+#include <cstdio>
+#include <cstdint>
+#include <cstring>
+#include <cstdlib>
+#include <vector>
+#include <algorithm>
+#include <unordered_map>
+#include <cmath>
+#include "m3cpp.h"
+using namespace std;
+static const int dl[4]={0,1,0,-1},dh[4]={-1,0,1,0}; static int id[64][64]; static vector<pair<int,int>> T; static vector<vector<short>> D; // D[target][tile*4+dir]: pixels from having entered tile in direction dir to entering the target
+static int nt; static vector<int> tg; // targets: tile numbers; the last one is the fruit
+static int tdot[130];
+struct St{ G g; float h; int act; short tf; u8 ate,j; };
+struct A{ int par; u8 j; };
+static vector<A> acts;
+static float LW=8,FPP=60;
+static vector<vector<float>> TT;
+struct Tree{ float s; }; static unordered_map<u64,float> tree;
+static float mst(const int*k,int n){ static float best[130]; static int par[130],deg[130]; static bool in[130]; for(int i=0;i<n;i++) best[i]=1e9,par[i]=-1,deg[i]=0,in[i]=0; best[0]=0; float s=0; for(int c=0;c<n;c++){ int x=-1; for(int i=0;i<n;i++) if(!in[i]&&(x<0||best[i]<best[x])) x=i; in[x]=1; s+=best[x]; if(par[x]>=0){ deg[x]++; deg[par[x]]++; } for(int i=0;i<n;i++) if(!in[i]&&TT[k[x]][k[i]]<best[i]) best[i]=TT[k[x]][k[i]],par[i]=x; } int od=0; for(int i=0;i<n;i++) od+=deg[i]&1; return s+LW*max(0,od-2)/2; }
+static float rest(const G&g,int tile,int dir,bool fr,int sub){ int k[130],n=0; u64 q=fr; for(int i=0;i<31;i++) q=(q^g.dots[i])*1099511628211ull; for(int i=0;i<nt-1;i++) if(g.dots[tdot[i]>>3]>>(tdot[i]&7)&1) k[n++]=i; int dots=n; if(fr) k[n++]=nt-1; if(!n) return 0; auto it=tree.find(q); float s; if(it!=tree.end()) s=it->second; else { if(tree.size()>2000000) tree.clear(); tree[q]=s=mst(k,n); } int nr=9999; for(int i=0;i<n;i++) nr=min(nr,(int)D[k[i]][tile*4+dir]); return (s+nr-sub)*16/18+dots; }
+int main(int c,char**v){ static M m; rom_load(); FILE*f=fopen(v[1],"rb"); fread(&m,sizeof m,1,f); fclose(f); m3_init(&m); int B=atoi(v[3]); srand(atoi(v[4])); float noise=atof(v[5]); bool needR=getenv("NEED")&&*getenv("NEED")=='R',fruit=getenv("FRUIT"),END=getenv("END"); if(getenv("FP")) FPP=atof(getenv("FP")); if(getenv("LW")) LW=atof(getenv("LW")); float CW=getenv("CW")?atof(getenv("CW")):0.3;
+ St s0; memset(&s0,0,sizeof s0); g_load(&s0.g,&m); s0.act=-1; s0.tf=-1;
+ auto op=[&](int l,int h){ return (tl(0,l,h)&0xC0)!=0xC0; }; memset(id,-1,sizeof id); id[0x38][0x2e]=0; T.push_back({0x38,0x2e}); for(size_t i=0;i<T.size();i++){ auto [l,h]=T[i]; for(int k=0;k<4;k++){ int a=l+dl[k],b=h+dh[k]; if(a<0x20||a>0x3f||b<0x21||b>0x3a||!op(a,b)||id[a][b]>=0) continue; id[a][b]=T.size(); T.push_back({a,b}); } }
+ for(size_t i=0;i<T.size();i++){ int a=taddr(T[i].first,T[i].second); if(a<0x400&&DOTI[a]>=0&&(s0.g.dots[DOTI[a]>>3]>>(DOTI[a]&7)&1)&&(!needR||T[i].second<0x2e)){ tdot[tg.size()]=DOTI[a]; tg.push_back(i); } } tdot[tg.size()]=-1; tg.push_back(id[0x32][0x2e]); nt=tg.size(); printf("%zu tiles, %d dots to eat, counter %d, start %d,%d\n",T.size(),nt-1,s0.g.e[0x0e],s0.g.d[8],s0.g.d[9]);
+ { vector<vector<pair<int,int>>> rev(T.size()*4); for(size_t i=0;i<T.size();i++) for(int d=0;d<4;d++) for(int e=0;e<4;e++){ int a=T[i].first+dl[e],b=T[i].second+dh[e]; if(b<0x21||b>0x3a||a<0x20||a>0x3f||id[a][b]<0) continue; int w=d==e?8:(d^2)==e?1:(e==1||e==2)?4:5; rev[id[a][b]*4+e].push_back({(int)i*4+d,w}); }
+   D.assign(nt,vector<short>(T.size()*4,9999)); for(int t=0;t<nt;t++){ vector<vector<int>> q(4000); for(int d=0;d<4;d++){ D[t][tg[t]*4+d]=0; q[0].push_back(tg[t]*4+d); } for(int w=0;w<3990;w++) for(size_t i=0;i<q[w].size();i++){ int x=q[w][i]; if(D[t][x]!=w) continue; for(auto [y,k]:rev[x]) if(w+k<D[t][y]){ D[t][y]=w+k; q[w+k].push_back(y); } } } }
+ TT.assign(nt,vector<float>(nt)); for(int a=0;a<nt;a++) for(int b=0;b<nt;b++){ int m=9999; for(int e=0;e<4;e++){ int x=T[tg[b]].first+dl[e],y=T[tg[b]].second+dh[e]; if(y<0x21||y>0x3a||x<0x20||x>0x3f||id[x][y]<0) continue; m=min(m,8+(int)D[a][id[x][y]*4+e]); } TT[a][b]=a==b?0:m; }
+ auto ev=[&](St&s){ const u8*d=s.g.d; int l=d[0x39],h=d[0x3a]; if(h<0x21||h>0x3a||id[l][h]<0){ s.h=9999; return; } int dir=d[0x1c]==0?(d[0x1d]==0xff?0:2):(d[0x1c]==1?1:3); int p=dir==0?7-(d[9]&7):dir==2?(d[9]&7):dir==1?(d[8]&7):7-(d[8]&7); bool fr=fruit&&!s.ate; s.h=rest(s.g,id[l][h],dir,fr,p)+(d[0x9d]!=0xff?(d[0x9d]+1)*.5f:0); if(!END){ int mn=999; for(int n=0;n<4;n++) if(d[0xa0+n]==1){ int q=abs(d[2*n]-d[8])+abs(d[2*n+1]-d[9]); mn=min(mn,q); } s.h+=mn>=900?60:mn*CW; } if(noise>0) s.h+=noise*rand()/RAND_MAX; };
+ int T0=0,lim=1<<30; if(getenv("PRE")){ FILE*w=fopen(getenv("PRE"),"rb"); vector<u8> J; u8 x[2]; while(fread(x,1,2,w)==2) J.push_back(x[0]==J_R?0:x[0]==J_D?1:x[0]==J_L?2:3); fclose(w); lim=J.size()+atoi(getenv("SIDE")); int PT=atoi(getenv("PT")); static const u8 JJ[4]={J_R,J_D,J_L,J_U}; for(T0=0;T0<PT;T0++){ EV e; gframe(&s0.g,JJ[J[T0]],&e); if(e.fruit) s0.ate=1; if(fruit&&!s0.ate&&s0.tf<0&&s0.g.d[0xd4]) s0.tf=T0; acts.push_back({s0.act,J[T0]}); s0.act=acts.size()-1; } }
+ vector<St> cur{s0},nx; static const u8 J[4]={J_R,J_D,J_L,J_U}; const char*nm=v[2]; auto need=[&](const G&g){ for(int i=0;i<nt-1;i++) if(g.dots[tdot[i]>>3]>>(tdot[i]&7)&1) return true; return false; };
+ for(int t=T0;t<min(6000,lim-1)&&!cur.empty();t++){ nx.clear(); int fin=-1; u8 fj=0; for(size_t i=0;i<cur.size()&&fin<0;i++) for(int j=0;j<4;j++){ St x=cur[i]; EV e; int r=gframe(&x.g,J[j],&e); if(e.fruit) x.ate=1; bool dn=!need(x.g)&&(!fruit||x.ate); if(r==1){ if(dn&&!END){ fin=i; fj=j; break; } continue; } if(r==2) continue; if(dn&&END){ fin=i; fj=j; break; } if(fruit&&!x.ate){ if(x.tf<0&&x.g.d[0xd4]) x.tf=t; if(x.tf>=0&&t-x.tf>535) continue; } x.act=cur[i].act; ev(x); if(fruit&&!x.ate&&x.tf>=0){ int q=D[nt-1][id[x.g.d[0x39]][x.g.d[0x3a]]*4]*8/9; if(t-x.tf+q>545) continue; x.h+=FPP*(t-x.tf+q)/540.f; } if(x.h>9000) continue; if(dn&&!END) x.h-=0; x.act=cur[i].act; x.j=j; nx.push_back(x); }
+   if(fin>=0){ vector<u8> o{fj}; for(int a=cur[fin].act;a>=0;a=acts[a].par) o.push_back(acts[a].j); reverse(o.begin(),o.end()); FILE*w=fopen(nm,"wb"); for(u8 j:o){ u8 x[2]={J[j],0}; fwrite(x,2,1,w); } fclose(w); printf("best %d\n",t+1); return 0; }
+   vector<int> ix(nx.size()); for(size_t i=0;i<ix.size();i++) ix[i]=i; sort(ix.begin(),ix.end(),[&](int a,int b){ return nx[a].h<nx[b].h; }); unordered_map<u64,int> seen,grp; vector<St> k; for(int i:ix){ const G&g=nx[i].g; u64 h=1469598103934665603ull,q; for(int a=0;a<0x100;a++) if(!(a>=0x3b&&a<=0x45||a==0xc4||a==0xc0||a==0xce||a==0xcf)) h=(h^g.d[a])*1099511628211ull; for(int a=0;a<32;a++) h=(h^g.dots[a])*1099511628211ull; for(int a=0x0c;a<=0x12;a++) h=(h^g.e[a])*1099511628211ull; if(seen[h]++) continue; q=g.d[8]*131+g.d[9]*7919+nx[i].ate; for(int a=0;a<32;a++) q=(q^g.dots[a])*1099511628211ull; if(grp[q]++>=6) continue; k.push_back(nx[i]); acts.push_back({k.back().act,k.back().j}); k.back().act=acts.size()-1; if((int)k.size()>=B) break; } cur.swap(k);
+   if(t%100==0&&!cur.empty()) printf("frame %d: %zu states, %d dots, estimate %.0f to %.0f\n",t,cur.size(),cur[0].g.e[0x0e],t+cur[0].h,t+cur.back().h); if(acts.size()>60000000) break; fflush(stdout); } printf("best 0\n"); }

@@ -107,6 +107,6 @@ sh play.sh check NEWFOLDER text-control     # a control, which must end with FAI
 
 ## How it was made
 
-An emulator of our own played level 1 again and again and looked for frames with so much work that the interruption falls between the two steps. It played every game twice, with the timing of BizHawk and with that of Mesen, and went on only where both agreed. A second program tried button bytes for the circle, and a third one turned our program into buttons. Everything counts only because BizHawk and Mesen play it from power-on.
+An emulator of our own played level 1 again and again and looked for frames with so much work that the interruption falls between the two steps. It played every game twice, with the timing of BizHawk and with that of Mesen, and went on only where both agreed. A second program tried button bytes for the circle, and a third one turned our program into buttons. Everything counts only because BizHawk and Mesen play it from power-on. The programs are in [search](search/README.md).
 
 A project by jfulfo and Claude. jfulfo chose the direction, supplied their own copy of the game and made the decisions. Claude, an AI model by Anthropic working as several agents, found the way, wrote the emulator and the searches, and made the recordings, the tests and this text. The project is independent: Anthropic, Konami and the makers of BizHawk have nothing to do with it.

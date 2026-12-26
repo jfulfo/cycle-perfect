@@ -51,7 +51,7 @@ Status: **TESTED**. All games here run on the original 1980 program, MAME set `p
 
 **Limits, for all of these games:**
 
-- **A computer made them.** Search programs found the presses. Nobody played them.
+- **A computer made them.** [Search programs](search/README.md) found the presses. Nobody played them.
 - **The timing is that of MAME 0.289.** The error needs an interrupt between two particular instructions. A real board makes the processor wait where MAME does not, so these recordings would not work there as they are.
   The only published measurement on Puck Man boards that we found ([zzzaccaria.com](http://www.zzzaccaria.com/arcade/ArduinoMegaICT.htm)) reports that reads of the RAM meet the WAIT signal and that writes and ROM reads do not, but it gives its widths without a unit, so it does not settle the exact timing. In [our model of the board](../pac-man-board/README.md), which has the waits of Midway's circuit diagram, the game with 3,379,260 points goes wrong on level 1. Another game on one coin, made for that timing, gets the wrong addition on level 9 there and scores 3,337,680. That is a model.
   **No original board was tried.**

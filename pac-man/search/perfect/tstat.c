@@ -1,0 +1,10 @@
+// tstat ROUTE EVENT FROM STEP COUNT PROCS: lateness T of the event (no coins) at the start of every level of ROUTE, for start delays FROM, FROM+STEP ... (shifts the clock). Prints per level: number of delays, quantiles, how many are within reach of the coins (>= 49,046).
+#include "pm.h"
+#include <unistd.h>
+#include <sys/wait.h>
+#include <sys/mman.h>
+static int T,ate; static void frame(M*m){ int en=0; T=ate=0; while(m->cyc<FRAME_END){ if(m->irq_pend&&m->z.iff1&&!m->z.ei){ m->irq_pend=0; m->cyc+=z80_im2(m); } u16 pc=m->z.pc.w; if(pc==0x238D){ u16 p=MB(m,0x4C82)|MB(m,0x4C83)<<8; if(!m->irq_pend&&(MB(m,p)&0x80)){ int k=(FRAME_END-1-m->cyc)/37; if(k>0){ m->cyc+=k*37; m->z.hl.w=p; } } } else if(pc==0x23A7) en=(m->z.af.b.h==0x19&&m->z.bc.b.h==1); else if(pc==0x2A6E){ if(en){ T=m->cyc; en=0; } } else if(pc==0x1780) ate=1; m->cyc+=z80_step(m); } m->cyc-=FRAME_CYC; m->frame++; m->irq_pend=m->irq_mask; }
+static u8 r[4000000][2],ev[4000][2]; static int cmp(const void*a,const void*b){ return *(int*)a-*(int*)b; }
+int main(int c,char**v){ rom_load(); FILE*f=fopen(v[1],"rb"); int n=fread(r,2,4000000,f); fclose(f); f=fopen(v[2],"rb"); int ne=fread(ev,2,4000,f); fclose(f); int F=atoi(v[3]),S=atoi(v[4]),N=atoi(v[5]),P=atoi(v[6]); int*R=mmap(0,N*20*4,3,MAP_SHARED|MAP_ANONYMOUS,-1,0);
+ for(int p=0;p<P;p++) if(!fork()){ for(int i=p;i<N;i+=P){ static M m,q; pm_reset(&m,0xED); for(int j=0;j<F+S*i;j++) pm_step(&m,0,0); int L=0; for(int j=0;j<n;j++){ pm_step(&m,r[j][0],r[j][1]); if(MB(&m,0x4E00)==3&&MB(&m,0x4E04)==3&&MB(&m,0x4E13)+1!=L&&!MB(&m,0x4E0E)){ L=MB(&m,0x4E13)+1; if(L<5||L>19) continue; q=m; int pt=0; for(int k=0;k<ne;k++){ pm_in(&q,ev[k][0],ev[k][1]); if(k<1600) pm_frame(&q); else { frame(&q); if(ate){ R[i*20+L]=pt; break; } pt=T; } } } } } _exit(0); }
+ while(wait(0)>0); for(int L=5;L<20;L++){ int a[5000],k=0,g=0; for(int i=0;i<N;i++) if(R[i*20+L]>0){ a[k++]=R[i*20+L]; g+=R[i*20+L]>=49046&&R[i*20+L]<50688; } if(!k) continue; qsort(a,k,4,cmp); printf("level %2d: %d delays, T min %d median %d 90%% %d max %d, within reach of coins %d\n",L,k,a[0],a[k/2],a[k*9/10],a[k-1],g); } }

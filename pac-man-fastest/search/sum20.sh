@@ -1,0 +1,3 @@
+#!/bin/bash
+# sum20.sh: best plays of levels 1-20, each checked in the emulator from the start of its own level; sum of the frames from play start to play start
+declare -A eq=([8]=7 [13]=12 [16]=15 [18]=15 [20]=19); t=0; for l in $(seq 1 20); do s=${eq[$l]:-$l}; c=$(DIP=CD ./chk data/L$l.bin lv/best$s.mov | tail -1); T=$(echo "$c" | sed -n 's/.*last dot frame \([0-9]*\),.*/\1/p'); P=$(echo "$c" | sed -n 's/points \([0-9]*\),.*/\1/p'); N=$(echo "$c" | sed -n 's/.*from frame \([0-9]*\).*/\1/p'); w=$(awk -v l=$l '$1==l{print $2}' data/points.txt); [ "$P" = "$w" ] || echo "level $l: WRONG POINTS $P instead of $w"; t=$((t+N)); echo -n "$l:$T/$N "; done; echo; echo "levels 1-20: $t frames = $(awk "BEGIN{s=$t/60.606061; printf \"%d:%05.2f\",s/60,s-60*int(s/60)}")"

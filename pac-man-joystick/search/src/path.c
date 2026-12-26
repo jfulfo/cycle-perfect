@@ -1,0 +1,4 @@
+// path MOVIE DIP LEVEL N OUT: Pac-Man's place (4D08, 4D09) and the dots after every frame of the level, and the input number of its first frame of play; CSV "n x y dots" for the practice script and the picture
+#include "pm.h"
+#include <stdlib.h>
+static u8 b[400000][2]; int main(int c,char**v){ rom_load(); static M m; FILE*f=fopen(v[1],"rb"); int n=fread(b,2,400000,f),L=atoi(v[3]),N=atoi(v[4]),s=-1; fclose(f); pm_reset(&m,strtol(v[2],0,16)); f=fopen(v[5],"w"); for(int i=0;i<n;i++){ pm_step(&m,b[i][0],b[i][1]); if(s<0){ if(i>700&&MB(&m,0x4E13)+1==L&&MB(&m,0x4E00)==3&&MB(&m,0x4E04)==3){ s=i+1; printf("first frame of play: input %d, Pac-Man at %d,%d\n",s,MB(&m,0x4D08),MB(&m,0x4D09)); } continue; } int k=i-s; if(k>=N+5) break; fprintf(f,"%d %d %d %d\n",k,MB(&m,0x4D08),MB(&m,0x4D09),MB(&m,0x4E0E)); } fclose(f); }

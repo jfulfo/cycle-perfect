@@ -189,6 +189,10 @@ You need [elan](https://github.com/leanprover/elan), which installs the right Le
 
 The build folders `.lake/` contain the bytes of your game. Git ignores them; do not share them.
 
+## The search programs
+
+The programs with which the results were found and tested are in the folder of each result under `search/`, and those that several results share in [tools/search](tools/search). They are working tools as we used them, not polished. Each folder has a README that says what the programs do, in what order, and what is missing. You need your own copy of the game, and for a few of them a graphics card. No recording and no proof depends on them.
+
 ## Files for all results
 
 | | |
@@ -205,4 +209,4 @@ The build folders `.lake/` contain the bytes of your game. Git ignores them; do 
 A project by jfulfo and Claude. jfulfo chose the direction and the games, supplied their own copies of the games and made the decisions. Claude, an AI model by Anthropic working as several agents, wrote the emulators, the searches, the proofs, the tests and the texts. The project is independent: Anthropic and the makers of the games and of MAME have nothing to do with it.
 Thanks to the authors of MAME; each folder names the others whose work we used.
 
-Our own files are under [Apache-2.0](LICENSE). Recordings that are built on the work of others have other licenses, see [THIRD_PARTY.md](THIRD_PARTY.md). The games belong to their owners. How to cite: [CITATION.cff](CITATION.cff).
+Our own files are under [Apache-2.0](LICENSE). Recordings that are built on the work of others, and parts of four emulators that are written after MAME or BizHawk, have other licenses, see [THIRD_PARTY.md](THIRD_PARTY.md). The games belong to their owners. How to cite: [CITATION.cff](CITATION.cff).

@@ -1,0 +1,2 @@
+# one.sh FILE N "BACK:WAITS ...": the full tree around one event, only the same event frame, each piece up to 52 s of card time (stop file obeyed), result log/one_BACK.WAITS.txt, hits/one
+F=$1; N=$2; shift 2; mkdir -p local/hits/one; for x in $*; do [ -e local/STOP ] && exit; k=${x%:*}; w=${x#*:}; ROOTAT=$((N-k)) ONLY=1 WAITS=$w CUT=2 STRICT=0 MISS=0 SAVEM=0 EXTRA=2 GRP=64 STACK=5000000 flock ${CARDLOCK:-local/card.lock} timeout 58 nice -n 15 ./dfs6r $F:16 0 $N 50 0 local/hits/one 2 > local/log/one_$k.$w.txt 2>&1; sleep 15; done; echo done > local/log/one.done

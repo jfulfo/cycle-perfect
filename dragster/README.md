@@ -54,6 +54,7 @@ Without a ROM, `lake build` proves everything about the written rules (`Dragster
 | `Cartridge/` | the cartridge follows the rules, and the main theorem |
 | `CartridgeRuns/` | two whole races run by the kernel |
 | `checks/`, `tools/` | tests and generators (`gen_cert.py` and `gen_best.py` need not be trusted) |
+| [`search/`](search/README.md) | the comparisons with the emulators Stella and MAME |
 
 ## Tests
 

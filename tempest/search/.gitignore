@@ -1,0 +1,24 @@
+# made from the game or by a run: never commit
+rom.bin
+prom.bin
+aot.h
+local/
+run/
+st[0-5].txt
+variants.txt
+*.o
+__pycache__/
+all.txt
+w32start.txt
+ready.txt
+/filter
+/fire
+/free
+/movhash
+/pclist
+/replay
+/shape
+/spk2
+/timeline
+/wavechg
+/wavetab

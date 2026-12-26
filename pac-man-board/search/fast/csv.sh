@@ -1,0 +1,1 @@
+D=$1; O=$2; shift 2; rm -f logs/$O.*; for L in $*; do for p in $D/o.*; do (TL=1 DIP=CD PMWAIT=0 nice -n 15 ./fast/evcsv $L 1 $PERFECT 735 $p 2>/dev/null | grep '\.mov' > logs/$O.$L.${p##*.}) & done; wait; done; cat logs/$O.[0-9]*.* > logs/$O.csv; rm logs/$O.[0-9]*.*; echo done > logs/$O.done

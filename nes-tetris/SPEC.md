@@ -1,6 +1,6 @@
 # The machine, in words
 
-This is the author's text from the source project. Programs that it names and that are not in this folder (`facts.cpp`, `merge.cpp`, `align.cpp`, `power2.cpp`, the script for Mesen) are in that project.
+This is the author's text from the source project. The programs that it names (`facts.cpp`, `merge.cpp`, `align.cpp`, `power2.cpp`, the scripts for Mesen) are in [search](search/README.md).
 In this folder the name `Tetris` stands for the source project's `TetrisRule1`. The theorem for rule 0 is not in this folder.
 
 What the theorem talks about: an NTSC NES (processor RP2A03G, picture unit 2C02G) with the unmodified Tetris cartridge (MMC1 board,

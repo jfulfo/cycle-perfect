@@ -1,0 +1,6 @@
+// enstat MOVIE...: T (cycle at which the main loop reads the middle score byte for an energizer) at every energizer of the movies: level, which energizer, dots, ghosts eaten at the one before, frames since, T
+#include "pm.h"
+#define MX 2600000
+static u8 b[MX][2]; static M m; static int T,ate; static void frame(M*m){ int en=0; T=ate=0; while(m->cyc<FRAME_END){ if(m->irq_pend&&m->z.iff1&&!m->z.ei){ m->irq_pend=0; m->cyc+=z80_im2(m); } u16 pc=m->z.pc.w; if(pc==0x23A7) en=(m->z.af.b.h==0x19&&m->z.bc.b.h==1); else if(pc==0x2A6E){ if(en){ T=m->cyc; en=0; } } else if(pc==0x1780) ate=1; m->cyc+=z80_step(m); } m->cyc-=FRAME_CYC; m->frame++; m->irq_pend=m->irq_mask; }
+static int ens(M*m){ int n=0; static const int A[4]={0x4064,0x4078,0x4384,0x4398}; for(int i=0;i<4;i++) n+=MB(m,A[i])==0x14; return n; }
+int main(int c,char**v){ rom_load(); int mxl=v[1][0]=='-'?atoi(v[1]+1):300; for(int z=mxl<300?2:1;z<c;z++){ FILE*f=fopen(v[z],"rb"); if(!f) continue; int n=fread(b,2,MX,f); fclose(f); pm_reset(&m,0xED); int g=0,k=0,L=0,last=0; for(int i=0;i<n;i++){ int d0=MB(&m,0x4E0E),e0=ens(&m); pm_in(&m,b[i][0],b[i][1]); frame(&m); int l=MB(&m,0x4E13)+1; if(l>mxl&&i>900) break; if(l!=L){ L=l; k=g=0; } if(ate) g++; if(MB(&m,0x4E00)==3&&MB(&m,0x4E0E)==d0+1&&T&&ens(&m)<e0){ k++; printf("%d %d %d %d %d %d\n",L,k,MB(&m,0x4E0E),g,i-last,T); g=0; last=i; } } } }

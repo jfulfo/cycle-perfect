@@ -102,6 +102,7 @@ lake build anytest && .lake/build/bin/anytest rom/tetris.gb movies/tetris-loop.g
 | `movies/tetris-loop.gbfm` | the buttons of the movie: 1,281,808 frames, then 4,096 that repeat; format in [MOVIE_FORMAT.md](MOVIE_FORMAT.md) |
 | `tables/edges.txt`, `cover.txt` | 4,094 resets (input phase, wait, frames after it, new phase, change of the divider), and which two serve each of the 16,384 divider values. Measurements, no bytes of the game |
 | `tools/routes/` | the emulator and search that made the tables; not trusted |
+| [`search/`](search/README.md) | the search that made the movie, and tests of the emulator against others; not trusted |
 | `checks/`, `tools/`, `demo/` | tests, a small assembler for the test programs, the demo game |
 
 ## Tests

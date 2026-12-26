@@ -1,0 +1,4 @@
+# Made from your own ROM or large: never commit.
+/build/
+/.tmp/
+/console/short.cpp
