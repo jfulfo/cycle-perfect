@@ -52,6 +52,14 @@ Before this result was published, on 26 December 2026.
 - **Two of our tests hid the way.** They gave up before the routine had finished loading, and so threw away every case that goes through it. The searches made with them do not count.
 - **One of four failed in BizHawk.** Of the first four recordings that led to the ending in our emulator, one hung in BizHawk.
 
+## Castlevania III
+
+Before this result was published, on 26 December 2026.
+
+- **The first way was too slow.** The first recording from a new game to the ending needed 14:34.3, longer than the known run. It needed a dagger that Grant throws, and a long wait for enemies to drop it; the candle needs neither.
+- **297 endings that were none.** In our emulator the number of the ending stood in the memory, but the crash had also switched off the interruption that draws the pictures, so nothing more would come; the one that we played in BizHawk showed a frozen picture. None of them was counted.
+- **A recording that we took back before publishing.** One in 9:26.28 played the whole ending in BizHawk. But it depended on what BizHawk answers for the empty lines of the controller port, and a console probably answers something else. In the recording that is here now the last buttons are chosen so that the ending comes, in our emulator, with either answer.
+
 ## Super C
 
 Before this result was published, on 26 December 2026, except the last line.

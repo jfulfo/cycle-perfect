@@ -2,7 +2,7 @@
 
 This project looks at the original programs of video games, byte by byte, for things that players have not reached or seen, and shows them with recordings that you can replay, or proves something about them. Everything here was made by AI agents (Claude). As far as we know, nobody outside the project has repeated or reviewed the results yet ([how results are checked](STATEMENTS.md#how-results-are-checked)).
 
-The scores, the full games, the jump to the ending of Castlevania and our own programs in Tempest and Super C ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
+The scores, the full games, the jumps to the endings of Castlevania and Castlevania III and our own programs in Tempest and Super C ran in emulators that other people wrote, MAME and BizHawk, and rest on no model of ours. The proofs, and the results that say "our model", are about our own models: [How we know that our models are right](MODELS.md) shows what each of them was compared with.
 
 ## Arcade Pac-Man: 3,379,260 points on one coin
 
@@ -45,6 +45,14 @@ This is the beginning of another of our games, which ends with 3,335,360 points.
 Ours is the way on from there: in stage 5 the game loses its place, runs the buttons of the two controllers as a program of four bytes, and lands in its own ending. Everything after stage 5 is skipped, Dracula too.
 
 [All about it](castlevania/README.md) | [the recordings](castlevania/recordings)
+
+### Castlevania III (NES): from the clock tower straight to the ending, last button after 8:38.40, tool-assisted
+
+![Four pictures: block 2-04 in the clock tower with Trevor; a room of wrong pieces that does not exist in the game; Trevor and Grant on a cliff, with the story text; the words THANK YOU VERY MUCH FOR PLAYING](castlevania-3/ending.png)
+
+**From a new game, the last button is pressed 8 minutes and 38.40 seconds after power-on, 5 minutes and 27.3 seconds sooner than in the fastest tool-assisted run we know of, [14:05.691 by zggzdydp and scrimpeh](https://www.youtube.com/watch?v=tW0LiSZqpzs), and the whole ending follows.** Status: TESTED, in BizHawk 2.11.1 only. In the second stage the player leaves the clock tower through a staircase, into rooms that do not exist. This way out was known long before us, and the 14:05.691 uses it too. Ours is what happens there: a broken candle makes the game run its own memory as a program, buttons included, and it lands in its own ending. Everything after the clock tower is skipped, Dracula too, and a few letters in the ending are damaged.
+
+[All about it](castlevania-3/README.md) | [the recordings](castlevania-3/recordings)
 
 ### Super C (NES): the credits after 80 seconds, and a program of our own, typed with two controllers, tool-assisted
 

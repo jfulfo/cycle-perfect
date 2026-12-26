@@ -105,6 +105,16 @@ Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at t
 | castlevania/recordings/control.bk2 | 3216 | 3a36a32c098eb68c1f81d6e56c68d573acf7bcc78abed8de93a2d8a478007edd | its control: without Up on controller 1 in frame 9,377; no ending |
 | castlevania/ending.png | 9877 | 0e6f90a20706d58d8ce8b629d3d1ef0db7575f0f24b02c4d963a344b4d01fef5 | four pictures by BizHawk from ending.bk2, frames 9,376, 9,379, 9,700 and 13,300; not needed for a replay |
 
+## Castlevania III
+
+Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at the end. All buttons are ours.
+
+| file | bytes | SHA-256 | what |
+|---|---:|---|---|
+| castlevania-3/recordings/ending.bk2 | 11534 | 1009d20a4225d03781e4658a1f12d5b0935ff714d9c543b7b0276ee00ea7c2ea | from a new game to the ending; the last button is in frame 31,155; 41,155 frames |
+| castlevania-3/recordings/control.bk2 | 11572 | ac2dd3946e74dba30682dae2a64531227f58dc90cacf381606b5fbef4588dee4 | its control: without Up on controller 1 in frame 31,155; no ending |
+| castlevania-3/ending.png | 16577 | 3b9feb321c65f4e014ec8c330ab337bc0964c2e5c9ed31750611aa06ca3bb266 | four pictures by BizHawk from ending.bk2, frames 24,500, 26,300, 31,905 and 39,605; not needed for a replay |
+
 ## Super C
 
 Movies for BizHawk 2.11.1, core NesHawk, two controllers, with empty frames at the end.
