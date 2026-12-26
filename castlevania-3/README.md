@@ -4,9 +4,9 @@
 
 **Tool-assisted: from a new game, the last button is pressed 8 minutes and 38.40 seconds after power-on, 5 minutes and 27.3 seconds sooner than in the fastest tool-assisted run we know of, and the whole ending follows.** In the second stage Trevor and Grant leave the clock tower through a staircase, into rooms that do not exist. A broken candle there makes the game run its own memory as a program, buttons included, and it lands in the game's ending: the castle falls, the story is told, the cast appears, THANK YOU VERY MUCH FOR PLAYING.
 
-**The way out of the stairs is not ours; players have known it since 2007 at the latest** ([more below](#what-was-known-before)). That fastest run uses it too: [14:05.691 by zggzdydp and scrimpeh](https://www.youtube.com/watch?v=tW0LiSZqpzs) (2026) jumps from stage 4 to stage A and fights Dracula there. Ours is what happens in the rooms behind the stairs, the candle and the jump to the ending, and every button in this recording.
+**The way out of the stairs is not ours; players have known it since 2007 at the latest** ([more below](#what-was-known-before)). That fastest run uses it too: [14:05.691 by zggzdydp and scrimpeh](https://www.youtube.com/watch?v=tW0LiSZqpzs) (2026) jumps from stage 4 to stage A, and there it goes into rooms of wrong pieces once more and beats Dracula in them. Ours are the candle, the jump to the ending, and every button in this recording.
 
-**Status: TESTED**, in BizHawk 2.11.1 only, from power-on. We count up to the last button: frame 31,155, at 60.0988 frames a second. The 14:05.691 is timed, as far as we can tell, in the same way.
+**Status: TESTED**, in BizHawk 2.11.1 only, from power-on. We count up to the last button: frame 31,155, at 60.0988 frames a second. The 14:05.691 is counted in the same way, from power-on to the last button: its movie has 50,825 frames.
 
 ## How it works
 
@@ -68,7 +68,7 @@ sh play.sh check NEWFOLDER control    # a control, which must end with FAILED
 
 ## What was known before
 
-On 26 December 2026 we searched the public toolassisted.run archive, YouTube (through web search), GitHub, the Castlevania speedrunning wiki and the web in English, Japanese, Chinese and Spanish. We found no tool-assisted run from a new game faster than 14:05.691 (zggzdydp and scrimpeh, March 2026), and no earlier jump to the ending or code execution in this game. We could not read TASVideos, speedrun.com, tcrf.net, Reddit, GameFAQs or Bilibili.
+On 26 December 2026 we searched the public toolassisted.run archive, YouTube (through web search), GitHub, the Castlevania speedrunning wiki and the web in English, Japanese, Chinese and Spanish. We found no tool-assisted run from a new game faster than 14:05.691 (zggzdydp and scrimpeh, March 2026), and no earlier jump to the ending or code execution in this game. We have read the authors' [notes on the 14:05.691](https://tasvideos.org/10249S), which mention no such jump. We could not read the rest of TASVideos, speedrun.com, tcrf.net, Reddit, GameFAQs or Bilibili.
 
 **The stairs trick is not ours, and we do not know who found it.** The earliest description that we found is "Hidden Worlds Glitch" on [David Wonn's page](https://web.archive.org/web/20070421114923/http://davidwonn.kontek.net/nes.html) (copy of 2007), sent in by Flying Omelette, who did not claim to have found it. ThomasMLittle showed [the warp to stage A](https://www.youtube.com/watch?v=OgtZ62hqRZw) in a run in 2013. KarmaJolt showed in 2020 that [Trevor alone can leave the stairs](https://www.youtube.com/watch?v=pf05MNH9VSw) by climbing back and forth, the way that we use.
 

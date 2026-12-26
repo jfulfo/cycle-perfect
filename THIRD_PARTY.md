@@ -41,7 +41,7 @@ Pac-Man is a trademark of its owner. The name is used only to say what the resul
 
 ## Castlevania III
 
-**Known before us.** The way out of the stairs into rooms that do not exist. We do not know who found it; [the page](castlevania-3/README.md#what-was-known-before) names the earliest descriptions that we found, by David Wonn and Flying Omelette, ThomasMLittle, and KarmaJolt. No buttons, files or texts of theirs or of the run by zggzdydp and scrimpeh are in this repository.
+**Known before us.** The way out of the stairs into rooms that do not exist. We do not know who found it; [the page](castlevania-3/README.md#what-was-known-before) names the earliest descriptions that we found, by David Wonn and Flying Omelette, ThomasMLittle, and KarmaJolt. For the comparison we counted the frames of the movie by zggzdydp and scrimpeh and read the authors' notes on it. No buttons, files or texts of any of them are in this repository.
 
 **The game.** No ROM, disassembly or memory dump is included; you need your own copy. The recordings are lists of buttons, all our own. The page names a few addresses and instructions. The picture [castlevania-3/ending.png](castlevania-3/ending.png) was made with the running game; no license here covers the game's graphics in it. Castlevania is a trademark of its owner. The name is used only to say what the result is about.
 
